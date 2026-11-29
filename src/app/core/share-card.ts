@@ -1,6 +1,6 @@
 import { Service } from '@angular/core';
 
-export type CardKind = 'kronkorken' | 'muenze' | 'alter' | 'reise';
+export type CardKind = 'kronkorken' | 'muenze' | 'alter' | 'reise' | 'geburtsstern';
 
 /** Width and height of a card image (portrait, fits most social feeds). */
 export const CARD_WIDTH = 1080;
@@ -13,6 +13,13 @@ export interface CardData {
   readonly age?: string;
   /** For the travel card: the current journey of "Reisen mit Lichtgeschwindigkeit". */
   readonly journey?: JourneyCard;
+  /** For the birth-star card: the star and how its light relates to the birth (never the year or the age). */
+  readonly birthStar?: BirthStarCard;
+}
+
+export interface BirthStarCard {
+  readonly name: string;
+  readonly sentence: string;
 }
 
 /** A picture shown on a card above the sentence, e.g. the destination of a journey. */
@@ -99,6 +106,8 @@ export function cardText(kind: CardKind, data: CardData = {}): string {
       return `Auf ${data.planetDative ?? 'dem Mars'} wäre ich ${data.age ?? ''}.`;
     case 'reise':
       return data.journey ? journeyText(data.journey) : 'Reisen mit Lichtgeschwindigkeit';
+    case 'geburtsstern':
+      return data.birthStar ? `Mein Geburtsstern: ${data.birthStar.name}.${PARAGRAPH}${data.birthStar.sentence}` : 'Mein Geburtsstern';
   }
 }
 

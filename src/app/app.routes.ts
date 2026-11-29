@@ -39,6 +39,11 @@ export const routes: Routes = [
     loadComponent: () => import('./galactic-year/galactic-year-page').then((m) => m.GalacticYearPage),
   },
   {
+    path: 'module/zeitmaschine',
+    title: pageTitle('Licht als Zeitmaschine'),
+    loadComponent: () => import('./time-machine/time-machine-page').then((m) => m.TimeMachinePage),
+  },
+  {
     path: 'module/:slug',
     canActivate: [knownModule],
     resolve: { heading: moduleHeading },

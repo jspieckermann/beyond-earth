@@ -39,7 +39,6 @@ export interface Stage {
   readonly alt: string;
   /** Credit entries of the pictures and data shown at this stage. */
   readonly credits: readonly CreditId[];
-  readonly branch?: Branch;
   /** Branches offered inside the fact sheet instead of next to the texts. */
   readonly factBranches?: readonly Branch[];
 }
@@ -153,7 +152,6 @@ export const STAGES: readonly Stage[] = [
     earthOffset: CENTRE,
     alt: 'Über 80 Galaxien als leuchtende Flecken, die Milchstrasse und Andromeda als die grössten, dazu die Dreiecksgalaxie und die Magellanschen Wolken.',
     credits: ['local-group'],
-    branch: { label: 'Licht als Zeitmaschine', slug: 'zeitmaschine' },
   },
   {
     id: 'universum',

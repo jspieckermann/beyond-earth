@@ -96,7 +96,7 @@ Orion-Arm, Zentrum und Andromeda sind keine eigenen Stufen mehr, sondern Ziele z
 - **Die Erde bleibt markiert:** Die Erde bleibt bis zum Rand des Universums als kleiner, leuchtender Punkt markiert, auch wenn sie längst unsichtbar wäre. Sie ist der Weg zurück, und sie lässt sich auf jeder Stufe antippen.
 - **Die Leere spüren:** Zwischen dem Sonnensystem und dem nächsten Stern zieht sich der Zoom bewusst lang durch fast nichts.
 - **Antippen und vertiefen:** Planeten, Monde, Sterne, Teile der Milchstrasse, Galaxien und Orte des Universums öffnen beim freien Erkunden eine Nahansicht.
-- **Abzweige:** Die Milchstrasse führt zum Unsichtbaren (F) und zum galaktischen Jahr (C), die Lokale Gruppe zu Licht als Zeitmaschine (D). Jede Nahansicht bietet „Wie lange bräuchte ich dorthin?“ und öffnet damit Reisen mit Lichtgeschwindigkeit (B) mit diesem Ziel.
+- **Abzweige:** Die Milchstrasse führt zum Unsichtbaren (F) und zum galaktischen Jahr (C). Licht als Zeitmaschine (D) steht für sich und hat keine Abzweige. Jede Nahansicht bietet „Wie lange bräuchte ich dorthin?“ und öffnet damit Reisen mit Lichtgeschwindigkeit (B) mit diesem Ziel.
 
 ### B) Reisen mit Lichtgeschwindigkeit
 
@@ -124,7 +124,12 @@ Details stehen im Konzept zu Modul C.
 
 Jeder Stern am Himmel ist ein Blick in die Vergangenheit. Licht aus dem galaktischen Zentrum ist losgeflogen, als in Europa Eiszeitjäger lebten.
 
-- **Dein Geburtsstern:** Sterne, die so viele Lichtjahre entfernt sind, wie die Nutzer alt sind. Ihr Licht ist im Geburtsjahr losgeflogen und kommt heute an.
+Das Modul ist eine ruhige Seite mit zwei Abschnitten:
+
+- **Dein Geburtsstern:** Aus dem Geburtsjahr wird der Stern, dessen Licht heute ankommt und im Jahr der Geburt losgeflogen ist, gezeigt in seinem Sternbild und als Bild zum Teilen.
+- **Die Lichtleiste:** eine Leiste zum Hinunterscrollen, vom Mond (1,3 Sekunden) bis zum ältesten Licht (13,8 Milliarden Jahre). Jede Station zeigt, was auf der Erde geschah, als ihr Licht losflog. Eine feine Linie markiert den Beginn des eigenen Lebens.
+
+Details stehen im Konzept zu Modul D.
 
 ### E) Sterne zählen
 

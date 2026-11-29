@@ -2,7 +2,7 @@
 
 ## About the project
 
-Die Milchstrasse erleben is a web app that lets laypeople feel the scale of our galaxy instead of just looking at it, from a zoom out to the edge of the universe and journeys at light speed to the history of the Earth told in rounds around the galaxy, and then sends them outside: Heute Nacht shows what they can see tonight from their own place with the naked eye. Above all, the project evaluates the AI-assisted interplay of vision, rough concept, detailed concept and spec-driven design.
+Die Milchstrasse erleben is a web app that lets laypeople feel the scale of our galaxy instead of just looking at it, from a zoom out to the edge of the universe and journeys at light speed and the history of the Earth told in rounds around the galaxy to their own birth star, whose light set off the year they were born, and then sends them outside: Heute Nacht shows what they can see tonight from their own place with the naked eye. Above all, the project evaluates the AI-assisted interplay of vision, rough concept, detailed concept and spec-driven design.
 
 ### Concepts
 
@@ -13,6 +13,7 @@ The app is written in German, and so are its concepts:
 - [Modul A: Die Reise nach draussen](concepts/Modul%20A%20Die%20Reise%20nach%20draussen.md): detailed concept of the zoom from the Earth to the universe
 - [Modul B: Reisen mit Lichtgeschwindigkeit](concepts/Modul%20B%20Reisen%20mit%20Lichtgeschwindigkeit.md): detailed concept of the light-speed travel planner
 - [Modul C: Das galaktische Jahr](concepts/Modul%20C%20Das%20galaktische%20Jahr.md): detailed concept of the Sun's journey around the galactic centre and the Earth of the past
+- [Modul D: Licht als Zeitmaschine](concepts/Modul%20D%20Licht%20als%20Zeitmaschine.md): detailed concept of the birth star and the light ladder from the Moon to the oldest light
 - [Heute Nacht](concepts/Heute%20Nacht.md): detailed concept of what can be seen tonight with the naked eye, and how to find it
 
 The specifications derived from them live in [openspec/specs](openspec/specs), the archived changes in [openspec/changes/archive](openspec/changes/archive).
@@ -81,6 +82,22 @@ The whole Solar System races around the centre of the Milky Way at about 230 km/
 | --- | --- | --- |
 | ![The part "Eine Runde" on a phone](docs/screenshots/c-runde-phone.jpg) | ![Three rounds back on a tablet: Snowball Earth](docs/screenshots/c-schneeball-tablet.jpg) | ![Twenty rounds back on a phone: the Sun and the Earth form](docs/screenshots/c-entstehung-phone.jpg) |
 
+### Modul D: Licht als Zeitmaschine
+
+Light needs time for its way, so every look at the stars is a look into the past. One quiet page explains this first and then finds the user's birth star. From the birth year (optional, kept only on the device and shared with Modul A) it picks the naked-eye star whose light set off about the year they were born, draws it in its constellation and says honestly how its light relates to the birth. Below, the light ladder runs from the Moon (1,3 seconds) through stars and galaxies to the oldest light there is. Each station tells what happened on Earth when its light set off, a line marks where the user's life begins, and „Und andersherum?“ turns the view round: someone on Arktur would see the Earth of 1989 today. One „Wie genau weiss man das?“ below „Bild teilen“ explains light-years, parallax and the uncertain distances.
+
+| Desktop: Arktur for the birth year 1989, the light ladder beside it |
+| --- |
+| ![Modul D on a desktop: Arktur in Bootes on the left, the light ladder with Sirius, Arktur, the life line 1989 and Aldebaran on the right](docs/screenshots/d-desktop.jpg) |
+
+| The entry, without a birth year (phone) | Dein Geburtsstern (phone) | The life line and „Und andersherum?“ (phone) |
+| --- | --- | --- |
+| ![The entry and the part "Dein Geburtsstern" without a birth year, with Arktur as an example](docs/screenshots/d-einstieg-phone.jpg) | ![Arktur in the constellation Bootes with its sentence, the birth-year field, "Bild teilen" and "Wie genau weiss man das?"](docs/screenshots/d-geburtsstern-phone.jpg) | ![The light ladder at Arktur with the reversal open, then the line "Dein Leben beginnt · 1989"](docs/screenshots/d-lichtleiste-phone.jpg) |
+
+| The oldest light, from the galactic centre to the cosmic microwave background (tablet) | Sharing the birth star (phone) |
+| --- | --- |
+| ![The end of the light ladder on a tablet: the galactic centre, the Large Magellanic Cloud, Andromeda, JADES-GS-z14-0 and the cosmic microwave background](docs/screenshots/d-andromeda-tablet.jpg) | ![Share dialog with the birth-star card: "Mein Geburtsstern: Arktur."](docs/screenshots/d-share-card-phone.jpg) |
+
 ### Heute Nacht
 
 What can I see tonight from here with the naked eye, and how do I find it? Everything is on one page: the place and how dark it is there on top, below it the conditions of the night, three moments (Abends, Mitternacht, Morgens) and the objects visible at the chosen moment, from the Moon and the planets to bright stars, constellations and, on good nights, the Milky Way. Each object shows where it stands (compass direction and height in fists), a dark night photo as the eye sees it with the object marked, a sentence on what the eye really sees and three or four steps to find it. Below follows what is not visible tonight and why, and the next good night for the Milky Way. Sun, Moon, planets and stars are calculated on the device with [astronomy-engine](https://github.com/cosinekitty/astronomy); the place list (towns in Germany, Austria and Switzerland and the dark-sky places) ships with the app, so no place ever leaves the device.
@@ -101,7 +118,7 @@ Night mode turns the whole app red on black so that the phone does not spoil dar
 
 ![Home screen with the Heute-Nacht card for Hamburg: 7 Dinge mit blossem Auge, zum Beispiel Saturn im Süden](docs/screenshots/hn-home-desktop.jpg)
 
-Sources and licences of the pictures shown in the screenshots are listed in the app under "Bildnachweise"; for Heute Nacht they are credited below each picture and in its fact sheet „Wie genau weiss man das?“.
+Sources and licences of the pictures shown in the screenshots are listed in the app under "Bildnachweise"; for Licht als Zeitmaschine and Heute Nacht they are credited below each picture and in the fact sheet „Wie genau weiss man das?“.
 
 ---
 

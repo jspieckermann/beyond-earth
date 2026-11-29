@@ -10,6 +10,7 @@ import { LightSpeedPage } from './light-speed-journey/light-speed-page';
 import { OutwardJourneyPage } from './outward-journey/outward-journey-page';
 import { PlaceholderPage } from './placeholder/placeholder-page';
 import { SettingsPage } from './settings/settings-page';
+import { TimeMachinePage } from './time-machine/time-machine-page';
 import { TonightPage } from './tonight/tonight-page';
 
 describe('routes', { timeout: 30_000 }, () => {
@@ -68,6 +69,13 @@ describe('routes', { timeout: 30_000 }, () => {
     expect(await harness.navigateByUrl('/module/galaktisches-jahr')).toBeInstanceOf(GalacticYearPage);
     expect(title()).toBe('Das galaktische Jahr · Die Milchstrasse erleben');
     expect(heading()).toBe('Das galaktische Jahr');
+  });
+
+  it('opens Modul D "Licht als Zeitmaschine"', async () => {
+    expect(await harness.navigateByUrl('/module/zeitmaschine')).toBeInstanceOf(TimeMachinePage);
+    expect(title()).toBe('Licht als Zeitmaschine · Die Milchstrasse erleben');
+    expect(heading()).toBe('Licht als Zeitmaschine');
+    expect(await harness.navigateByUrl('/module/sterne-zaehlen')).toBeInstanceOf(PlaceholderPage);
   });
 
   it('titles module placeholders from the catalog', async () => {

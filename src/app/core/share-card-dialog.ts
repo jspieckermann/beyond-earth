@@ -3,13 +3,14 @@ import { formatAge, planetAge } from '../outward-journey/engine/age';
 import { PlanetId, findPlanet } from '../outward-journey/data/planets';
 import { BirthYear } from './birth-year';
 import { CLOCK } from './clock';
-import { CardKind, CardPicture, DEFAULT_FILE_NAME, JourneyCard, ShareCard, ShareResult, cardFileName, cardText } from './share-card';
+import { BirthStarCard, CardKind, CardPicture, DEFAULT_FILE_NAME, JourneyCard, ShareCard, ShareResult, cardFileName, cardText } from './share-card';
 
 const KIND_LABEL: Record<CardKind, string> = {
   kronkorken: 'Kronkorken',
   muenze: 'Münze',
   alter: 'Mein Alter',
   reise: 'Reise',
+  geburtsstern: 'Mein Geburtsstern',
 };
 
 /** Preview of a picture card with "Teilen" (share sheet) or "Herunterladen". */
@@ -59,6 +60,8 @@ export class ShareCardDialog {
   readonly planet = input<PlanetId | null>(null);
   /** The journey of the travel card. */
   readonly journey = input<JourneyCard | null>(null);
+  /** The birth star of the birth-star card. */
+  readonly birthStar = input<BirthStarCard | null>(null);
   /** A picture above the sentence (travel card: the destination). */
   readonly picture = input<CardPicture | null>(null);
   readonly closed = output<void>();
@@ -73,6 +76,9 @@ export class ShareCardDialog {
     const kind = this.kind();
     if (kind === 'reise') {
       return cardText('reise', { journey: this.journey() ?? undefined });
+    }
+    if (kind === 'geburtsstern') {
+      return cardText('geburtsstern', { birthStar: this.birthStar() ?? undefined });
     }
     if (kind !== 'alter') {
       return cardText(kind);
@@ -89,12 +95,16 @@ export class ShareCardDialog {
     return `${head}${this.text().replaceAll('\n', ' ').replace(/ +/g, ' ')} Die Milchstrasse erleben.`;
   });
 
-  /** The travel card is named after its destination ("proxima-centauri.png"), the others "milchstrasse.png". */
+  /** The travel card is named after its destination ("proxima-centauri.png"), the birth-star card after its star ("geburtsstern-arktur.png"), the others "milchstrasse.png". */
   protected readonly fileName = computed(() => {
     const journey = this.journey();
     const kind = this.kind();
     if (kind === 'reise' && journey) {
       return cardFileName(journey.destination);
+    }
+    const birthStar = this.birthStar();
+    if (kind === 'geburtsstern' && birthStar) {
+      return cardFileName(`geburtsstern ${birthStar.name}`);
     }
     return DEFAULT_FILE_NAME;
   });

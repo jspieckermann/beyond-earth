@@ -139,7 +139,6 @@ Weitere Vertiefungen an den Planeten:
 - **Text:** *„Unsere Nachbarschaft. Und zum ersten Mal ist es hier nicht leer.“*
 - **Aha:** Wäre die Milchstrasse eine Münze, läge Andromeda nur gut einen halben Meter entfernt.
 - **Zusatz:** Wäre die Sonne eine Münze, läge der nächste Stern Hunderte Kilometer weit weg. Sterne stehen einsam, Galaxien fast dicht.
-- **Abzweig:** Licht als Zeitmaschine (D).
 - **Faktenebene:** Durchmesser der Lokalen Gruppe ca. 10 Millionen Lichtjahre, über 80 bekannte Mitglieder, die meisten davon Zwerggalaxien. Das Bild ist eine schematische Darstellung, keine Aufnahme.
 - **Galaxien antippen:** Jede benannte Galaxie öffnet eine Nahansicht mit Foto:
 
@@ -191,7 +190,7 @@ In der Hauptreise ist Modul A kurz und straff, beim freien Erkunden darf es tief
 | Fassung | Stufen | Dauer | Faktenebene | Abzweige und Vertiefungen |
 | --- | --- | --- | --- | --- |
 | Hauptreise | alle 7 Stufen, ohne Nahansichten | ca. 4–5 min | zugeklappt, aber erreichbar | keine, der Bogen bleibt geschlossen |
-| Freies Erkunden | alle 7 Stufen; Planeten, Monde, Sonne, Erde, Voyager 1, Nachbarsterne, Teile der Milchstrasse, Galaxien und Orte des Universums antippbar | offen | sichtbar angeboten | zu B (Lichtzeit im Sonnensystem und „Wie lange bräuchte ich dorthin?“ in jeder Nahansicht), C und F (Milchstrasse), D (Lokale Gruppe) |
+| Freies Erkunden | alle 7 Stufen; Planeten, Monde, Sonne, Erde, Voyager 1, Nachbarsterne, Teile der Milchstrasse, Galaxien und Orte des Universums antippbar | offen | sichtbar angeboten | zu B (Lichtzeit im Sonnensystem und „Wie lange bräuchte ich dorthin?“ in jeder Nahansicht), C und F (Milchstrasse) |
 
 Beim freien Erkunden kann man über die Massstabsleiste von Anfang an direkt zu einer Stufe springen. Das Erlebnis der Leere entsteht aber nur beim durchgehenden Zoomen.
 
@@ -223,7 +222,7 @@ Modul A braucht keinen Standort und keine persönlichen Daten. Der persönliche 
 - [ ] Europa-Vergleich: Verwenden alle Sprachfassungen Europa, oder wird der eigene Kontinent eingesetzt? Bei Nordamerika (ca. 5.000 km) wäre das Sonnensystem etwa 5 cm gross.
 - [ ] Wie lange darf die Leere vor den benachbarten Sternen dauern, ohne zu langweilen? Das sollte mit Testpersonen geklärt werden.
 - [ ] Rückweg: Zoomen die Nutzer selbst zurück, oder gibt es den automatischen Rückflug? Ein automatischer Rückflug widerspricht der Regel „nie von allein“. (Umgesetzt: beides, der Rückflug startet nur auf Tipp.)
-- [ ] Alter auf anderen Planeten: Wird das Geburtsjahr schon in Modul A abgefragt, oder erst in Modul D und danach wiederverwendet?
+- [x] Alter auf anderen Planeten: Wird das Geburtsjahr schon in Modul A abgefragt, oder erst in Modul D und danach wiederverwendet? (Umgesetzt: Beide Module fragen danach. Es ist ein gemeinsamer Wert auf dem Gerät, „Vergessen“ löscht ihn für beide.)
 - [ ] Soll die drehende Erde angehalten werden können (WCAG: bewegte Inhalte über 5 Sekunden), etwa mit einem Tipp?
 - [x] ~~Wie wechselt das Bild vom Orion-Arm zum Zentrum, ohne dass die Erde aus dem Blick gerät?~~ Entfallen: Orion-Arm und Zentrum sind keine eigenen Stufen mehr.
 - [x] ~~Erzählstimme: Gilt die Regel „nur der poetische Satz“ für alle Module?~~ Entfallen: Es gibt keine Erzählstimme.

@@ -117,6 +117,16 @@ test.describe('home screen', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Das galaktische Jahr' })).toBeFocused();
   });
 
+  test('opens Modul D "Licht als Zeitmaschine" instead of a placeholder', async ({ page }) => {
+    await page.goto('/');
+    await star(page, 'Licht als Zeitmaschine').click();
+    await preview(page).getByRole('link', { name: 'Eintauchen' }).click();
+    await expect(page).toHaveURL(/\/module\/zeitmaschine$/);
+    await expect(page).toHaveTitle('Licht als Zeitmaschine · Die Milchstrasse erleben');
+    await expect(page.getByText('Bald verfügbar')).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 1, name: 'Licht als Zeitmaschine' })).toBeFocused();
+  });
+
   test('opens the Modul A experience instead of a placeholder', async ({ page }) => {
     await page.goto('/');
     await star(page, 'Die Reise nach draussen').click();

@@ -176,14 +176,14 @@ test.describe('Modul A: Die Reise nach draussen', () => {
     await expect(page.getByRole('button', { name: 'Die Reise nach draussen', exact: true })).toHaveClass(/explored/);
   });
 
-  test('branches from the Local Group to Licht als Zeitmaschine, and no longer to the Sandkorn-Welt', async ({ page }) => {
+  test('branches neither to the Sandkorn-Welt nor to Licht als Zeitmaschine', async ({ page }) => {
     await open(page);
     await bar(page, 'Benachbarte Sternensysteme').click();
     await expect(stageTitle(page)).toHaveText('Benachbarte Sternensysteme', { timeout: 30_000 });
     await expect(page.getByRole('link', { name: /Wie leer ist das wirklich\?/ })).toHaveCount(0);
     await bar(page, 'Lokale Gruppe').click();
-    await page.getByRole('link', { name: /Licht als Zeitmaschine/ }).click({ timeout: 30_000 });
-    await expect(page).toHaveURL(/\/module\/zeitmaschine$/);
+    await expect(stageTitle(page)).toHaveText('Die Lokale Gruppe', { timeout: 30_000 });
+    await expect(page.getByRole('link', { name: /Licht als Zeitmaschine/ })).toHaveCount(0);
   });
 
   test('has no axe violations at the key states', async ({ page }) => {

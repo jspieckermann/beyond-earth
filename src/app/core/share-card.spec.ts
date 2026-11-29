@@ -60,6 +60,14 @@ describe('cardText', () => {
     expect(cardText('reise')).toBe('Reisen mit Lichtgeschwindigkeit');
   });
 
+  it('has the birth-star card, without the birth year or the age', () => {
+    const birthStar = { name: 'Arktur', sentence: 'Das Licht, das heute von ihm ankommt, ist im Jahr meiner Geburt losgeflogen.' };
+    const text = cardText('geburtsstern', { birthStar });
+    expect(text).toBe('Mein Geburtsstern: Arktur.\n\nDas Licht, das heute von ihm ankommt, ist im Jahr meiner Geburt losgeflogen.');
+    expect(text).not.toMatch(/\d/);
+    expect(cardText('geburtsstern')).toBe('Mein Geburtsstern');
+  });
+
 });
 
 describe('cardFileName', () => {
@@ -251,6 +259,24 @@ describe('ShareCardDialog', () => {
     ([...el.querySelectorAll('button')].find((b) => b.textContent === 'Herunterladen') as HTMLButtonElement).click();
     await fixture.whenStable();
     expect(download).toHaveBeenCalledWith(expect.any(Blob), 'proxima-centauri.png');
+  });
+
+  it('builds the birth-star card and names its file after the star', async () => {
+    const blob = new Blob(['png'], { type: 'image/png' });
+    TestBed.configureTestingModule({ providers: journeyTestProviders() });
+    const cards = TestBed.inject(ShareCard);
+    vi.spyOn(cards, 'render').mockResolvedValue(blob);
+    const download = vi.spyOn(cards, 'download').mockReturnValue('downloaded');
+    const fixture = TestBed.createComponent(ShareCardDialog);
+    fixture.componentRef.setInput('kinds', ['geburtsstern']);
+    fixture.componentRef.setInput('birthStar', { name: 'Arktur', sentence: 'Das Licht, das heute von ihm ankommt, ist im Jahr meiner Geburt losgeflogen.' });
+    await fixture.whenStable();
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('img')?.getAttribute('alt')).toContain('Mein Geburtsstern: Arktur. Das Licht, das heute von ihm ankommt, ist im Jahr meiner Geburt losgeflogen.');
+    ([...el.querySelectorAll('button')].find((b) => b.textContent === 'Herunterladen') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(download).toHaveBeenCalledWith(expect.any(Blob), 'geburtsstern-arktur.png');
   });
 
   it('keeps the default file name for the other cards', async () => {

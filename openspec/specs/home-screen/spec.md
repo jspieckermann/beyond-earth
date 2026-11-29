@@ -177,7 +177,7 @@ The home screen SHALL show a "Meine Sterne" action with the number of saved mome
 - **THEN** "Meine Sterne" is not shown and "Die Reise" spans the action row
 
 ### Requirement: Placeholder destinations
-Until the linked features exist, every destination reachable from the home screen (each module, the journey, Heute Nacht, Meine Sterne, settings) SHALL show a calm placeholder page naming the destination and offering a way back to the home screen. A destination whose feature exists SHALL open that feature instead. Modul A "Die Reise nach draussen", Modul B "Reisen mit Lichtgeschwindigkeit", Modul C "Das galaktische Jahr" and "Heute Nacht" SHALL open their experiences, and the settings control SHALL open the settings page with the switches for night mode and vibration. The address of the removed module "Die Sandkorn-Welt" SHALL lead back to the home screen like any unknown module address.
+Until the linked features exist, every destination reachable from the home screen (each module, the journey, Heute Nacht, Meine Sterne, settings) SHALL show a calm placeholder page naming the destination and offering a way back to the home screen. A destination whose feature exists SHALL open that feature instead. Modul A "Die Reise nach draussen", Modul B "Reisen mit Lichtgeschwindigkeit", Modul C "Das galaktische Jahr", Modul D "Licht als Zeitmaschine" and "Heute Nacht" SHALL open their experiences, and the settings control SHALL open the settings page with the switches for night mode and vibration. The address of the removed module "Die Sandkorn-Welt" SHALL lead back to the home screen like any unknown module address.
 
 #### Scenario: Visit a placeholder and return
 - **WHEN** the user activates "Eintauchen" for "Das Unsichtbare"
@@ -196,6 +196,10 @@ Until the linked features exist, every destination reachable from the home scree
 - **WHEN** the user activates "Eintauchen" for "Das galaktische Jahr"
 - **THEN** the Modul C experience opens instead of a placeholder page
 
+#### Scenario: Time machine is no longer a placeholder
+- **WHEN** the user activates "Eintauchen" for "Licht als Zeitmaschine"
+- **THEN** the Modul D experience opens instead of a placeholder page
+
 #### Scenario: Heute Nacht is no longer a placeholder
 - **WHEN** the user activates the Heute-Nacht card
 - **THEN** the Heute-Nacht page opens instead of a placeholder page
@@ -207,6 +211,7 @@ Until the linked features exist, every destination reachable from the home scree
 #### Scenario: Removed module
 - **WHEN** the user opens the address of "Die Sandkorn-Welt"
 - **THEN** the home screen is shown
+
 ### Requirement: Accessibility
 The home screen SHALL meet WCAG 2.1 AA and report zero automated accessibility (axe) violations, in the normal look and in night mode. All controls SHALL be reachable and operable with the keyboard in a logical order (settings, module stars in the order along the band, preview, Heute-Nacht card, bottom actions), SHALL show a visible focus indicator, and SHALL have touch targets of at least 44 × 44 CSS px. Text SHALL have a contrast ratio of at least 4.5:1 against its background.
 

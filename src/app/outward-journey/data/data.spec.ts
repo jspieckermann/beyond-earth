@@ -78,14 +78,10 @@ describe('stage data', () => {
 
   it('branches only to known modules', () => {
     const slugs = SKY_MODULES.map((m) => m.slug);
-    const branches = STAGES.flatMap((s) => [s.branch, ...(s.factBranches ?? [])]).filter((b) => b !== undefined);
-    expect(branches.map((b) => b.slug).sort()).toEqual(
-      ['das-unsichtbare', 'galaktisches-jahr', 'lichtgeschwindigkeit', 'zeitmaschine'].sort(),
-    );
+    const branches = STAGES.flatMap((s) => s.factBranches ?? []);
+    // Licht als Zeitmaschine (D) stands on its own: no stage branches to it.
+    expect(branches.map((b) => b.slug).sort()).toEqual(['das-unsichtbare', 'galaktisches-jahr', 'lichtgeschwindigkeit'].sort());
     branches.forEach((b) => expect(slugs).toContain(b.slug));
-    // The Sandkorn-Welt no longer exists: the neighbouring stars have no branch of their own.
-    expect(STAGES[3].branch).toBeUndefined();
-    expect(STAGES[5].branch?.slug).toBe('zeitmaschine');
     // The light-time branch of the solar system opens the travel planner with Proxima Centauri.
     expect(STAGES[2].factBranches?.[0]).toEqual({ label: 'Mit Lichtgeschwindigkeit weiterreisen', slug: 'lichtgeschwindigkeit', queryParams: { ziel: 'proxima' } });
   });

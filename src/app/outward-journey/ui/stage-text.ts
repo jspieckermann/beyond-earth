@@ -1,5 +1,4 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, signal, viewChild } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { HOME_LINE, STAGES } from '../data/stages';
 import { MAX_Z } from '../engine/zoom-math';
 import { ZoomState } from '../engine/zoom-state';
@@ -14,7 +13,6 @@ const MOON_STAGE = 1;
  */
 @Component({
   selector: 'app-stage-text',
-  imports: [RouterLink],
   template: `
     <p class="sr-only" aria-live="polite">{{ announcement() }}</p>
     @if (visible(); as v) {
@@ -43,9 +41,6 @@ const MOON_STAGE = 1;
               <button type="button" class="link" (click)="togglePlanetsInGap()" [attr.aria-pressed]="ui.planetsInGap()">
                 {{ ui.planetsInGap() ? 'Planeten zurücknehmen' : 'Planeten in die Lücke' }}
               </button>
-            }
-            @if (explore() && v.branch) {
-              <a class="link" [routerLink]="['/module', v.branch.slug]">{{ v.branch.label }} →</a>
             }
             @if (v.stage === lastStage && zoom.homeVisible()) {
               <button type="button" class="link home" (click)="goHome()">Und jetzt zurück. Nach Hause.</button>
@@ -79,9 +74,9 @@ export class StageText {
     }
     const data = STAGES[stage];
     if (this.home()) {
-      return { stage, title: 'Zurück bei der Erde', line: HOME_LINE, aha: '', extra: undefined, branch: undefined };
+      return { stage, title: 'Zurück bei der Erde', line: HOME_LINE, aha: '', extra: undefined };
     }
-    return { stage, title: data.title, line: data.line, aha: data.aha, extra: data.extra, branch: data.branch };
+    return { stage, title: data.title, line: data.line, aha: data.aha, extra: data.extra };
   });
 
   protected readonly hint = computed(() => !this.zoom.moved() && this.zoom.restingStage() === 0);
