@@ -1,5 +1,7 @@
-import { Component, computed, linkedSignal, model, output, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, model, output, signal } from '@angular/core';
+import { Language, localized } from '../../core/language';
 import { formatKms, formatPercent } from '../engine/format';
+import { LIGHT_SPEED_TEXT } from '../i18n';
 import { PRESETS, SLIDER_MAX, SpeedPreset, betaToPosition, parsePercent, positionToBeta, presetFor } from '../engine/speed-scale';
 
 /**
@@ -9,28 +11,28 @@ import { PRESETS, SLIDER_MAX, SpeedPreset, betaToPosition, parsePercent, positio
 @Component({
   selector: 'app-speed-control',
   template: `
-    <p class="value"><span class="number">{{ percent() }}</span> % <span class="of">der Lichtgeschwindigkeit</span></p>
+    <p class="value"><span class="number">{{ percent() }}</span> % <span class="of">{{ t().page.ofLight }}</span></p>
     <input
       class="slider"
       type="range"
       min="0"
       [max]="sliderMax"
       step="1"
-      aria-label="Tempo"
-      [attr.aria-valuetext]="percent() + ' % der Lichtgeschwindigkeit'"
+      [attr.aria-label]="t().control.label"
+      [attr.aria-valuetext]="percent() + ' % ' + t().page.ofLight"
       [value]="position()"
       [style.--fill]="position() / sliderMax"
       (input)="slide($event)"
       (change)="committed.emit()"
     />
     <div class="scale" aria-hidden="true">
-      @for (t of ticks; track t.label) {
-        <span [class]="t.align" [style.--at]="t.at">{{ t.label }}</span>
+      @for (tick of ticks(); track tick.align) {
+        <span [class]="tick.align" [style.--at]="tick.at">{{ tick.label }}</span>
       }
     </div>
 
     <div class="exact">
-      <label for="speed-percent">Genau</label>
+      <label for="speed-percent">{{ t().control.exact }}</label>
       <input
         id="speed-percent"
         type="text"
@@ -44,7 +46,7 @@ import { PRESETS, SLIDER_MAX, SpeedPreset, betaToPosition, parsePercent, positio
       <span aria-hidden="true">%</span>
     </div>
 
-    <div class="presets" role="group" aria-label="Vorgaben">
+    <div class="presets" role="group" [attr.aria-label]="t().control.presets">
       @for (p of presets; track p.id) {
         <button type="button" [attr.aria-pressed]="active()?.id === p.id" (click)="choose(p)">
           <span class="name">{{ p.label }}</span>
@@ -55,13 +57,13 @@ import { PRESETS, SLIDER_MAX, SpeedPreset, betaToPosition, parsePercent, positio
       }
     </div>
 
-    <p class="kms">Das sind etwa {{ kms() }} km/s.</p>
-    <p class="hint">Genau 100 % erreicht nur das Licht selbst.</p>
+    <p class="kms">{{ t().control.kms(kms()) }}</p>
+    <p class="hint">{{ t().control.hint }}</p>
     <p class="status" role="status">
       @if (clamped()) {
-        Auf 99,9999 % gesetzt: Schneller als das geht es hier nicht.
+        {{ t().control.clamped }}
       } @else if (unreadable()) {
-        Bitte eine Zahl eingeben, zum Beispiel 0,5.
+        {{ t().control.unreadable }}
       }
     </p>
   `,
@@ -75,21 +77,23 @@ export class SpeedControl {
   protected readonly sliderMax = SLIDER_MAX;
   protected readonly presets = PRESETS;
   /** Labels under the slider, at the slider positions of their speeds (0 … 1). */
-  protected readonly ticks = [
-    { label: '0,001 %', at: 0, align: 'start' },
+  private readonly lang = inject(Language).current;
+  protected readonly t = localized(LIGHT_SPEED_TEXT);
+  protected readonly ticks = computed(() => [
+    { label: `${formatPercent(0.00001, this.lang())} %`, at: 0, align: 'start' },
     { label: '10 %', at: betaToPosition(0.1) / SLIDER_MAX, align: 'mark' },
-    { label: '99,9999 %', at: 1, align: 'end' },
-  ];
-  protected readonly percent = computed(() => formatPercent(this.beta()));
+    { label: `${formatPercent(0.999999, this.lang())} %`, at: 1, align: 'end' },
+  ]);
+  protected readonly percent = computed(() => formatPercent(this.beta(), this.lang()));
   protected readonly position = computed(() => betaToPosition(this.beta()));
-  protected readonly kms = computed(() => formatKms(this.beta()));
+  protected readonly kms = computed(() => formatKms(this.beta(), this.lang()));
   protected readonly active = computed(() => presetFor(this.beta()));
-  protected readonly typed = linkedSignal(() => formatPercent(this.beta()));
+  protected readonly typed = linkedSignal(() => formatPercent(this.beta(), this.lang()));
   protected readonly clamped = signal(false);
   protected readonly unreadable = signal(false);
 
   protected percentLabel(p: SpeedPreset): string {
-    return `${formatPercent(p.beta)} %`;
+    return `${formatPercent(p.beta, this.lang())} %`;
   }
 
   protected fieldValue(event: Event): string {
@@ -118,7 +122,7 @@ export class SpeedControl {
     if (parsed.beta === this.beta()) {
       // Enter and the change event both commit: a repeat keeps the hint of the first.
       this.clamped.update((shown) => shown || parsed.clampedHigh);
-      this.typed.set(formatPercent(parsed.beta));
+      this.typed.set(formatPercent(parsed.beta, this.lang()));
       return;
     }
     this.clamped.set(parsed.clampedHigh);

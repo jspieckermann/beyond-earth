@@ -14,10 +14,18 @@ export function isDarknessLevel(value: unknown): value is DarknessLevel {
 }
 
 /** The place the user chose for Heute Nacht, stored on the device only. */
+/** A place's name and region in one language. */
+export interface PlaceLabel {
+  readonly name: string;
+  readonly region: string;
+}
+
 export interface StoredPlace {
   /** "Hamburg", or for the device location "Dein Standort (Hamburg)" with the nearest listed town, else "Dein Standort". */
   readonly name: string;
   readonly region?: string;
+  /** Name and region in both languages, set when the place is chosen (missing in places stored before). */
+  readonly labels?: Readonly<Record<'de' | 'en', PlaceLabel>>;
   /** Degrees; the device location is rounded to 0,05°. */
   readonly lat: number;
   readonly lon: number;

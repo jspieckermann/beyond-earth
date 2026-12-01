@@ -1,8 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
+import { catalogProblems } from '../core/catalog-check';
 import { JourneySettings } from '../core/journey-settings';
+import { LANGUAGE_KEY, Language } from '../core/language';
 import { NIGHT_MODE_KEY, NightMode } from '../core/night-mode';
 import { ReturnUrl } from '../core/return-url';
+import { SETTINGS_TEXT } from './i18n';
 import { SettingsPage } from './settings-page';
 
 describe('SettingsPage', () => {
@@ -19,6 +22,7 @@ describe('SettingsPage', () => {
     document.body.querySelectorAll('app-settings-page').forEach((e) => e.remove());
     localStorage.clear();
     document.documentElement.classList.remove('night');
+    document.documentElement.lang = 'de';
   });
 
   it('focuses its heading and offers a way back to the sky', async () => {
@@ -66,5 +70,44 @@ describe('SettingsPage', () => {
     const fixture = TestBed.createComponent(SettingsPage);
     await fixture.whenStable();
     expect((fixture.nativeElement as HTMLElement).querySelector('a[aria-label="Zurück"]')?.getAttribute('href')).toBe('/heute-nacht');
+  });
+
+  it('offers the two languages, each named in itself, with German chosen', async () => {
+    const { el } = await render();
+    const group = el.querySelector('[role="radiogroup"]') as HTMLElement;
+    expect(group.getAttribute('aria-labelledby')).toBe('language-label');
+    expect(el.querySelector('#language-label')?.textContent).toBe('Sprache');
+    const options = [...group.querySelectorAll('label')];
+    expect(options.map((o) => [o.getAttribute('lang'), o.textContent?.trim()])).toEqual([
+      ['de', 'Deutsch'],
+      ['en', 'English'],
+    ]);
+    const radios = [...group.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+    expect(radios.map((r) => r.checked)).toEqual([true, false]);
+  });
+
+  it('switches to English at once, stores the choice and keeps focus on it', async () => {
+    const { fixture, el } = await render();
+    const english = el.querySelector<HTMLInputElement>('input[value="en"]') as HTMLInputElement;
+    english.focus();
+    english.click();
+    await fixture.whenStable();
+    expect(TestBed.inject(Language).current()).toBe('en');
+    expect(localStorage.getItem(LANGUAGE_KEY)).toBe('en');
+    expect(document.documentElement.lang).toBe('en');
+    expect(el.querySelector('h1')?.textContent).toBe('Settings');
+    expect(el.querySelector('#night-label')?.textContent).toBe('Night mode');
+    expect(el.querySelector('#language-label')?.textContent).toBe('Language');
+    expect(el.querySelector('a[aria-label="Back"]')).not.toBeNull();
+    expect(document.activeElement).toBe(english);
+    expect(english.checked).toBe(true);
+    const german = el.querySelector<HTMLInputElement>('input[value="de"]') as HTMLInputElement;
+    german.click();
+    await fixture.whenStable();
+    expect(el.querySelector('h1')?.textContent).toBe('Einstellungen');
+  });
+
+  it('has complete texts in both languages', () => {
+    expect(catalogProblems(SETTINGS_TEXT)).toEqual([]);
   });
 });

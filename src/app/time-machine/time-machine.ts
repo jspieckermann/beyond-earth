@@ -9,11 +9,14 @@ import { LayoutMode } from '../core/layout-mode';
 import { BirthStarCard, CardPicture } from '../core/share-card';
 import { ShareCardDialog } from '../core/share-card-dialog';
 import { EXAMPLE_STAR_ID } from './data/birth-stars';
-import { PART_TITLES, TIME_MACHINE_FACTS } from './data/facts';
-import { MAIN_JOURNEY_STATIONS, STATIONS, Station } from './data/stations';
+import { COMMON } from '../core/i18n';
+import { Lang, Language, localized } from '../core/language';
+import { MODULE_TEXT } from '../home/data/modules';
+import { MAIN_JOURNEY_STATIONS, Station, stations as stationsIn } from './data/stations';
 import { figureDrawing, figureSvg } from './engine/figure-drawing';
 import { ladderRows } from './engine/ladder';
 import { ageIn, birthStarFor, cardSentence } from './engine/light';
+import { TIME_MACHINE_TEXT } from './i18n';
 import { BirthStarPart } from './ui/birth-star';
 import { LightLadder } from './ui/light-ladder';
 
@@ -23,7 +26,7 @@ export type TimeMachineVariant = 'freies-erkunden' | 'hauptreise';
 const CARD_FIGURE_WIDTH = 960;
 
 /** The constellation of the birth star as an image for the card, drawn from an inline SVG (no network). */
-async function figurePicture(figure: Parameters<typeof figureDrawing>[0], starId: string, name: string): Promise<CardPicture | null> {
+async function figurePicture(figure: Parameters<typeof figureDrawing>[0], starId: string, name: string, lang: Lang): Promise<CardPicture | null> {
   if (typeof Image === 'undefined') {
     return null;
   }
@@ -32,7 +35,7 @@ async function figurePicture(figure: Parameters<typeof figureDrawing>[0], starId
     const img = new Image();
     img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
     await img.decode();
-    return { image: img, width: img.naturalWidth, height: img.naturalHeight, round: false, name, credit: 'Sternpositionen: Yale Bright Star Catalogue' };
+    return { image: img, width: img.naturalWidth, height: img.naturalHeight, round: false, name, credit: TIME_MACHINE_TEXT[lang].card.credit };
   } catch {
     return null;
   }
@@ -66,26 +69,30 @@ export class TimeMachine {
   private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
   private readonly birthPart = viewChild.required<ElementRef<HTMLElement>>('birthPart');
 
-  protected readonly titles = PART_TITLES;
+  private readonly lang = inject(Language).current;
+  protected readonly t = localized(TIME_MACHINE_TEXT);
+  protected readonly common = localized(COMMON);
+  protected readonly title = computed(() => MODULE_TEXT[this.lang()].D.title);
   protected readonly explore = computed(() => this.variant() === 'freies-erkunden');
   private readonly year = computed(() => this.clock().getFullYear());
 
   /** The birth star for the stored birth year, or null. */
   private readonly birth = computed(() => {
     const birthYear = this.birthYear.year();
-    return birthYear === null ? null : { birthYear, age: ageIn(this.year(), birthYear), ...birthStarFor(this.year(), birthYear) };
+    return birthYear === null ? null : { birthYear, age: ageIn(this.year(), birthYear), ...birthStarFor(this.year(), birthYear, this.lang()) };
   });
 
   /** The stations of the ladder: all of them, or in the main journey the Sun, the birth star (or Arktur), the centre and Andromeda. */
   private readonly stations = computed<readonly Station[]>(() => {
+    const all = stationsIn(this.lang());
     if (this.explore()) {
-      return STATIONS;
+      return all;
     }
     const birth = this.birth();
-    const isStation = (id: string) => STATIONS.some((s) => s.id === id);
+    const isStation = (id: string) => all.some((s) => s.id === id);
     const middle = birth ? (isStation(birth.star.id) ? [birth.star.id] : []) : [EXAMPLE_STAR_ID];
     const ids = new Set<string>([MAIN_JOURNEY_STATIONS[0], ...middle, ...MAIN_JOURNEY_STATIONS.slice(1)]);
-    return STATIONS.filter((s) => ids.has(s.id));
+    return all.filter((s) => ids.has(s.id));
   });
 
   protected readonly rows = computed(() => {
@@ -97,18 +104,18 @@ export class TimeMachine {
       units: explore,
       lifeLine: explore,
       reversals: explore,
+      lang: this.lang(),
     });
   });
 
   /** The one fact sheet of the module, opened below "Bild teilen". */
   protected readonly factsOpen = signal(false);
-  protected readonly facts = TIME_MACHINE_FACTS;
 
   protected readonly shareOpen = signal(false);
   protected readonly sharePicture = signal<CardPicture | null>(null);
   protected readonly card = computed<BirthStarCard | null>(() => {
     const birth = this.birth();
-    return birth ? { name: birth.star.name, sentence: cardSentence(birth) } : null;
+    return birth ? { name: birth.star.name, sentence: cardSentence(birth, this.lang()) } : null;
   });
 
   private lifePulsed = false;
@@ -149,7 +156,8 @@ export class TimeMachine {
     if (!birth) {
       return;
     }
-    this.sharePicture.set(await figurePicture(birth.star.figure, birth.star.id, `${birth.star.name} im Sternbild ${birth.star.constellation}`));
+    const lang = this.lang();
+    this.sharePicture.set(await figurePicture(birth.star.figure, birth.star.id, TIME_MACHINE_TEXT[lang].card.picture(birth.star.name, birth.star.constellation), lang));
     this.shareOpen.set(true);
   }
 

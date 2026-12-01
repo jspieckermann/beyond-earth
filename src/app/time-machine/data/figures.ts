@@ -1,3 +1,5 @@
+import { Lang } from '../../core/language';
+import { FIGURE_NAME_EN } from './data.en';
 import { FIGURES as TONIGHT_FIGURES, FigureId as TonightFigureId, StarId as TonightStarId, star as tonightStar } from '../../tonight/data/stars';
 
 /**
@@ -246,4 +248,9 @@ export const FIGURES: readonly SkyFigure[] = [
 
 export function findFigure(id: FigureId): SkyFigure {
   return FIGURES.find((f) => f.id === id) as SkyFigure;
+}
+
+/** The name of a constellation figure in a language. */
+export function figureName(id: FigureId, german: string, lang: Lang = 'de'): string {
+  return lang === 'de' ? german : FIGURE_NAME_EN[id];
 }

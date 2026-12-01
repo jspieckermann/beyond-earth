@@ -1,4 +1,7 @@
+import { perLanguage } from '../../core/i18n';
+import { Lang } from '../../core/language';
 import { BodyId } from '../../outward-journey/data/planets';
+import { STATION_EN, UNIT_EN } from './data.en';
 
 /** How long the light was under way, grouped by a quiet label in the light ladder. */
 export type UnitGroup = 'Sekunden und Minuten' | 'Tage' | 'Jahre' | 'Jahrhunderte' | 'Jahrtausende' | 'Jahrmillionen' | 'Jahrmilliarden';
@@ -244,6 +247,24 @@ export const MAIN_JOURNEY_STATIONS = ['sonne', 'zentrum', 'andromeda'] as const;
 /** The light time of Arktur, used for the reversal. */
 export const ARKTUR_YEARS = 37;
 
-export function findStation(id: string): Station | undefined {
-  return STATIONS.find((s) => s.id === id);
+/** The texts of a station in one language; a written reversal, where the station has one. */
+export type StationText = Pick<Station, 'time' | 'name' | 'sentence' | 'then' | 'alt'> & { readonly reversal?: string };
+
+/** The stations with their texts in a language. A reversal by year stays "year": it is written when the ladder is built. */
+export const stations = perLanguage((lang): readonly Station[] =>
+  lang === 'de'
+    ? STATIONS
+    : STATIONS.map((s) => {
+        const { reversal, ...text } = STATION_EN[s.id];
+        return { ...s, ...text, ...(s.reversal && s.reversal !== 'year' ? { reversal } : {}) };
+      }),
+);
+
+/** The quiet label of a unit group in a language. */
+export function unitLabel(unit: UnitGroup, lang: Lang = 'de'): string {
+  return lang === 'de' ? unit : UNIT_EN[unit];
+}
+
+export function findStation(id: string, lang: Lang = 'de'): Station | undefined {
+  return stations(lang).find((s) => s.id === id);
 }

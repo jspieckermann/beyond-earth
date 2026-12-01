@@ -51,7 +51,7 @@
 - [x] 8.1 Write e2e tests for the main flows: search and choose a place with darkness, tonight's guide with a frozen clock, switching directions and moving the slider, marking a mission done, forgetting the place, device location allowed and refused (mocked), night mode on and off, axe scans (place choice, guide, fact sheet, night mode, home screen in night mode); verify they pass on the phone, tablet and desktop projects
 - [x] 8.2 Verify no network request leaves the app during the e2e flows (request log limited to the app's own origin)
 - [x] 8.3 Run `npm run lint` with zero errors and the unit tests with line coverage of at least 85 %, and verify both pass
-- [x] 8.4 Update `concepts/Heute Nacht.md` and the overall concept to the decisions of this change (self-assessed darkness, shipped place list, Central Europe only, no darker place nearby yet) and verify the open questions list reflects what remains open
+- [x] 8.4 Update `concepts/Tonight.md` and the overall concept to the decisions of this change (self-assessed darkness, shipped place list, Central Europe only, no darker place nearby yet) and verify the open questions list reflects what remains open
 
 ## 9. Rework after the second mockup (26 Nov 2026)
 

@@ -1,16 +1,21 @@
 import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CLOCK } from '../core/clock';
+import { dateFormat } from '../core/format';
+import { COMMON } from '../core/i18n';
+import { Language, localized } from '../core/language';
 import { LayoutMode } from '../core/layout-mode';
 import { ModuleId } from '../core/models';
 import { SavedMoments } from '../core/saved-moments';
+import { SlidersIcon } from '../core/settings-chrome';
 import { TonightService } from '../core/tonight';
 import { HomeActions } from './home-actions';
+import { HOME_TEXT } from './i18n';
 import { ModuleConstellation } from './module-constellation';
 import { SkyBackdrop } from './sky-backdrop';
 import { TonightCard } from './tonight-card';
 
-const DATE_FORMAT = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+const DATE_OPTIONS: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long' };
 
 /**
  * The night-sky start page for returning users.
@@ -20,7 +25,7 @@ const DATE_FORMAT = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'nu
  */
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, SkyBackdrop, ModuleConstellation, TonightCard, HomeActions],
+  imports: [RouterLink, SkyBackdrop, ModuleConstellation, TonightCard, HomeActions, SlidersIcon],
   host: {
     '[attr.data-layout]': 'layout()',
     '(click)': 'clearOnEmptySky($event)',
@@ -30,17 +35,13 @@ const DATE_FORMAT = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'nu
     <main class="home">
       <div class="veil" aria-hidden="true"></div>
       <div class="intro">
-        <h1 class="brand">Die Milchstrasse erleben</h1>
+        <h1 class="brand">{{ common().appName }}</h1>
         <p class="date">{{ today() }}</p>
-        <p class="greeting">{{ greeting }}</p>
-        <p class="hint">Wähle einen Stern am Band, um einzutauchen.</p>
+        <p class="greeting">{{ t().greeting }}</p>
+        <p class="hint">{{ t().hint }}</p>
       </div>
-      <a routerLink="/einstellungen" aria-label="Einstellungen" class="settings">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path>
-        </svg>
+      <a routerLink="/einstellungen" [attr.aria-label]="common().settings" class="settings">
+        <app-sliders-icon />
       </a>
       <div class="sky-region">
         <app-module-constellation [layout]="layout()" [(selected)]="selected" />
@@ -58,8 +59,10 @@ export class HomePage {
   protected readonly moments = inject(SavedMoments);
 
   protected readonly selected = signal<ModuleId | null>(null);
-  protected readonly greeting = '„Heute Nacht zieht das Band über dich hinweg.“';
-  protected readonly today = computed(() => DATE_FORMAT.format(this.clock()));
+  private readonly lang = inject(Language).current;
+  protected readonly t = localized(HOME_TEXT);
+  protected readonly common = localized(COMMON);
+  protected readonly today = computed(() => dateFormat(this.lang(), DATE_OPTIONS).format(this.clock()));
 
   constructor() {
     // Tonight's calculation loads only after the home screen is on screen.

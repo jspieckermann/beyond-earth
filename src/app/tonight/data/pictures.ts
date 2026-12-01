@@ -1,4 +1,6 @@
+import { perLanguage } from '../../core/i18n';
 import MANIFEST from './pictures.json';
+import { EYE_VIEW_EN } from './pictures.en';
 import SOURCES from './picture-sources.json';
 
 /**
@@ -282,6 +284,20 @@ export const EYE_VIEWS: Record<EyeKey, EyeView> = {
     lines: [{ points: [[700, 132], [610, 170]] }],
   },
 };
+
+/** The naked-eye photos with captions and mark labels in a language. */
+export const eyeViews = perLanguage(
+  (lang): Readonly<Record<EyeKey, EyeView>> =>
+    lang === 'de'
+      ? EYE_VIEWS
+      : (Object.fromEntries(
+          (Object.keys(EYE_VIEWS) as EyeKey[]).map((key) => {
+            const view = EYE_VIEWS[key];
+            const en = EYE_VIEW_EN[key];
+            return [key, { ...view, caption: en.caption, marks: view.marks.map((m, i) => ({ ...m, label: en.labels[i] ?? m.label })) }];
+          }),
+        ) as unknown as Record<EyeKey, EyeView>),
+);
 
 /** Thumbnails of the objects without a drawing; only the 128 px square is built (`thumbOnly`). */
 export const THUMBS: Partial<Record<EyeKey, PictureId>> = {

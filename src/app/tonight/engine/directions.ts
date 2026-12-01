@@ -1,3 +1,5 @@
+import { Lang } from '../../core/language';
+import { SKY_WORDS } from '../i18n';
 import { SkyPosition } from './ephemeris';
 import { BandSample } from './band';
 
@@ -10,27 +12,33 @@ export interface CompassDirection {
   readonly name: string;
   /** "nach Westen" */
   readonly towards: string;
+  /** "im Westen" */
+  readonly at: string;
   readonly az: number;
 }
 
-export const COMPASS: readonly CompassDirection[] = [
-  { id: 'N', name: 'Norden', towards: 'nach Norden', az: 0 },
-  { id: 'NO', name: 'Nordosten', towards: 'nach Nordosten', az: 45 },
-  { id: 'O', name: 'Osten', towards: 'nach Osten', az: 90 },
-  { id: 'SO', name: 'Südosten', towards: 'nach Südosten', az: 135 },
-  { id: 'S', name: 'Süden', towards: 'nach Süden', az: 180 },
-  { id: 'SW', name: 'Südwesten', towards: 'nach Südwesten', az: 225 },
-  { id: 'W', name: 'Westen', towards: 'nach Westen', az: 270 },
-  { id: 'NW', name: 'Nordwesten', towards: 'nach Nordwesten', az: 315 },
-];
+const IDS: readonly Compass[] = ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW'];
 
-export function compass(id: Compass): CompassDirection {
-  return COMPASS.find((c) => c.id === id) as CompassDirection;
+/** The eight directions with their words in a language. */
+export function compassIn(lang: Lang): readonly CompassDirection[] {
+  return IDS.map((id, i) => {
+    const [name, towards, at] = SKY_WORDS[lang].compass[i];
+    return { id, name, towards, at, az: i * 45 };
+  });
+}
+
+const COMPASS_BY_LANG: Readonly<Record<Lang, readonly CompassDirection[]>> = { de: compassIn('de'), en: compassIn('en') };
+
+/** The eight directions in German. */
+export const COMPASS: readonly CompassDirection[] = COMPASS_BY_LANG.de;
+
+export function compass(id: Compass, lang: Lang = 'de'): CompassDirection {
+  return COMPASS_BY_LANG[lang].find((c) => c.id === id) as CompassDirection;
 }
 
 /** The compass direction (of eight) an azimuth points to. */
-export function compassWord(az: number): CompassDirection {
-  return COMPASS[Math.round((((az % 360) + 360) % 360) / 45) % 8];
+export function compassWord(az: number, lang: Lang = 'de'): CompassDirection {
+  return COMPASS_BY_LANG[lang][Math.round((((az % 360) + 360) % 360) / 45) % 8];
 }
 
 /** Band samples must be this high to count for a direction. */
@@ -65,50 +73,40 @@ export function fists(degrees: number): number {
   return Math.round(degrees / 5) / 2;
 }
 
-const NUMBERS = ['null', 'eine', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun'];
-
 /** 1 → „eine Faust“, 1,5 → „gut eine Faust“, 3 → „drei Fäuste“, 3,5 → „gut drei Fäuste“, 0,5 → „eine halbe Faust“. */
-export function fistWords(count: number): string {
-  if (count <= 0) {
-    return 'knapp über dem Horizont';
-  }
-  if (count === 0.5) {
-    return 'eine halbe Faust';
-  }
-  const whole = Math.floor(count);
-  const unit = whole === 1 ? 'Faust' : 'Fäuste';
-  const word = NUMBERS[Math.min(whole, 9)];
-  return count > whole ? `gut ${word} ${unit}` : `${word} ${unit}`;
+export function fistWords(count: number, lang: Lang = 'de'): string {
+  const w = SKY_WORDS[lang];
+  return count <= 0 ? w.horizon : w.fistWords(count);
 }
 
 /** „gut drei Fäuste hoch“ */
-export function heightWords(alt: number): string {
+export function heightWords(alt: number, lang: Lang = 'de'): string {
   const f = fists(alt);
-  return f <= 0 ? 'knapp über dem Horizont' : `${fistWords(f)} hoch`;
+  const w = SKY_WORDS[lang];
+  return f <= 0 ? w.horizon : w.high(fistWords(f, lang));
 }
 
 /** Whole fists for the cards: 37° → „Vier Fäuste“, 12° → „Eine Faust“ (at least one). */
-export function wholeFists(alt: number): string {
-  const n = Math.min(9, Math.max(1, Math.round(alt / 10)));
-  const word = NUMBERS[n];
-  return `${word.charAt(0).toUpperCase()}${word.slice(1)} ${n === 1 ? 'Faust' : 'Fäuste'}`;
+export function wholeFists(alt: number, lang: Lang = 'de'): string {
+  return SKY_WORDS[lang].wholeFists(Math.min(9, Math.max(1, Math.round(alt / 10))));
 }
 
 /** „Süden · Vier Fäuste hoch“, or „Fast genau über dir“ from 70° on. */
-export function positionWords(p: SkyPosition): string {
-  return p.alt >= OVERHEAD_ALTITUDE ? 'Fast genau über dir' : `${compassWord(p.az).name} · ${wholeFists(p.alt)} hoch`;
+export function positionWords(p: SkyPosition, lang: Lang = 'de'): string {
+  const w = SKY_WORDS[lang];
+  return p.alt >= OVERHEAD_ALTITUDE ? w.overhead : w.position(compassWord(p.az, lang).name, wholeFists(p.alt, lang));
 }
 
 /** From one star to the next: „zwei Fäuste höher, etwas nach links“. */
-export function relativeStep(from: SkyPosition, to: SkyPosition): string {
+export function relativeStep(from: SkyPosition, to: SkyPosition, lang: Lang = 'de'): string {
+  const w = SKY_WORDS[lang];
   const up = fists(to.alt - from.alt);
   const side = azimuthOffset(to.az, from.az) * Math.cos((((from.alt + to.alt) / 2) * Math.PI) / 180);
-  const vertical = up === 0 ? 'auf gleicher Höhe' : `${fistWords(Math.abs(up))} ${up > 0 ? 'höher' : 'tiefer'}`;
+  const vertical = up === 0 ? w.sameHeight : w.vertical(fistWords(Math.abs(up), lang), up > 0);
   if (Math.abs(side) < 4) {
-    return up === 0 ? 'gleich daneben' : `${vertical}, fast genau ${up > 0 ? 'darüber' : 'darunter'}`;
+    return up === 0 ? w.rightNextToIt : w.straight(vertical, up > 0);
   }
-  const amount = Math.abs(side) < 15 ? 'etwas ' : '';
-  return `${vertical}, ${amount}nach ${side < 0 ? 'links' : 'rechts'}`;
+  return w.sideways(vertical, Math.abs(side) < 15, side < 0);
 }
 
 /** Angular distance between two positions in the local sky, in degrees. */

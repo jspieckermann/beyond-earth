@@ -1,10 +1,11 @@
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivateFn, ResolveFn, Router, Routes } from '@angular/router';
-import { findModuleBySlug } from './home/data/modules';
+import { COMMON, CommonTexts } from './core/i18n';
+import { PageName } from './core/page-title';
+import { findModuleBySlug, moduleTitle } from './home/data/modules';
 
-export const APP_TITLE = 'Die Milchstrasse erleben';
-
-const pageTitle = (name: string) => `${name} · ${APP_TITLE}`;
+/** The name of a page from the shared texts. */
+const common = (key: keyof CommonTexts['pages']): PageName => (lang) => COMMON[lang].pages[key];
 
 const loadPlaceholder = () => import('./placeholder/placeholder-page').then((m) => m.PlaceholderPage);
 
@@ -13,53 +14,54 @@ const moduleFor = (route: ActivatedRouteSnapshot) => findModuleBySlug(route.para
 /** Unknown module slugs lead back to the sky. */
 export const knownModule: CanActivateFn = (route) => (moduleFor(route) ? true : inject(Router).createUrlTree(['/']));
 
-export const moduleHeading: ResolveFn<string> = (route) => moduleFor(route)?.title ?? '';
+/** The page name of a module that has no page of its own yet. */
+export const modulePageName: ResolveFn<PageName> = (route) => {
+  const module = moduleFor(route);
+  return module ? moduleTitle(module.id) : () => '';
+};
 
-export const moduleTitle: ResolveFn<string> = (route) => pageTitle(moduleFor(route)?.title ?? '');
-
-function placeholderRoute(path: string, heading: string) {
-  return { path, title: pageTitle(heading), data: { heading }, loadComponent: loadPlaceholder };
+function placeholderRoute(path: string, pageName: PageName) {
+  return { path, data: { pageName }, loadComponent: loadPlaceholder };
 }
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', title: APP_TITLE, loadComponent: () => import('./home/home-page').then((m) => m.HomePage) },
+  { path: '', pathMatch: 'full', loadComponent: () => import('./home/home-page').then((m) => m.HomePage) },
   {
     path: 'module/reise-nach-draussen',
-    title: pageTitle('Die Reise nach draussen'),
+    data: { pageName: moduleTitle('A') },
     loadComponent: () => import('./outward-journey/outward-journey-page').then((m) => m.OutwardJourneyPage),
   },
   {
     path: 'module/lichtgeschwindigkeit',
-    title: pageTitle('Reisen mit Lichtgeschwindigkeit'),
+    data: { pageName: moduleTitle('B') },
     loadComponent: () => import('./light-speed-journey/light-speed-page').then((m) => m.LightSpeedPage),
   },
   {
     path: 'module/galaktisches-jahr',
-    title: pageTitle('Das galaktische Jahr'),
+    data: { pageName: moduleTitle('C') },
     loadComponent: () => import('./galactic-year/galactic-year-page').then((m) => m.GalacticYearPage),
   },
   {
     path: 'module/zeitmaschine',
-    title: pageTitle('Licht als Zeitmaschine'),
+    data: { pageName: moduleTitle('D') },
     loadComponent: () => import('./time-machine/time-machine-page').then((m) => m.TimeMachinePage),
   },
   {
     path: 'module/:slug',
     canActivate: [knownModule],
-    resolve: { heading: moduleHeading },
-    title: moduleTitle,
+    resolve: { pageName: modulePageName },
     loadComponent: loadPlaceholder,
   },
-  placeholderRoute('reise', 'Die Reise'),
+  placeholderRoute('reise', common('journey')),
   {
     path: 'heute-nacht',
-    title: pageTitle('Heute Nacht'),
+    data: { pageName: common('tonight') },
     loadComponent: () => import('./tonight/tonight-page').then((m) => m.TonightPage),
   },
-  placeholderRoute('meine-sterne', 'Meine Sterne'),
+  placeholderRoute('meine-sterne', common('myStars')),
   {
     path: 'einstellungen',
-    title: pageTitle('Einstellungen'),
+    data: { pageName: common('settings') },
     loadComponent: () => import('./settings/settings-page').then((m) => m.SettingsPage),
   },
   { path: '**', redirectTo: '' },

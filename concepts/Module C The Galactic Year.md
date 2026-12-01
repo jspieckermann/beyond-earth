@@ -1,6 +1,8 @@
+**Deutsch** · [English](#module-c-the-galactic-year)
+
 # Modul C: Das galaktische Jahr
 
-Nov 24, 2026 · @Joerg · Verfeinerung von Modul C aus „Konzept Die Milchstrasse erleben“ · aktualisiert am 24. Nov 2026 auf den Stand der Anwendung
+Nov 24, 2026 · @Joerg · Verfeinerung von Modul C aus „Concept Experience the Milky Way“ · aktualisiert am 24. Nov 2026 auf den Stand der Anwendung
 
 ## Ziel und Rolle im Erlebnis
 
@@ -185,3 +187,195 @@ Diese Teile wurden ausprobiert und nach dem Review wieder entfernt, weil sie die
 | Zwischenstationen: 6 Mio. (Vormenschen), 34 Mio. (Antarktis vereist), 150 Mio. (Archaeopteryx), 180 Mio. (Pangäa zerbricht), 252 Mio. (Perm-Trias-Aussterben), 300 Mio. (Kohlewälder), 375 Mio. (Tiktaalik), 445 Mio. (Ende-Ordovizium), 540 Mio. (Kambrische Explosion), 575 Mio. (Ediacara), 1,1 Mrd. (erste Mehrzeller), 2 Mrd. (Eukaryoten), 2,4 Mrd. (Grosse Sauerstoffkatastrophe), 4,4 Mrd. (erste Ozeane), 4,5 Mrd. (Mondentstehung) | gerundete Lehrbuchwerte, Formulierungen prüfen |
 | Homo sapiens ca. 300.000 Jahre | wie in Modul B |
 | „Die Sonne ist zu schnell“ als Hinweis auf Dunkle Materie | flache Rotationskurve; Formulierung für Laien prüfen |
+
+---
+
+[Deutsch](#modul-c-das-galaktische-jahr) · **English**
+
+# Module C: The galactic year
+
+24 Nov 2026 · @Joerg · refinement of Module C from "Concept Experience the Milky Way" · updated on 24 Nov 2026 to the state of the application
+
+## Goal and role in the experience
+
+Module A shows how big the Milky Way is, Module B how far away everything is. Module C shows that none of it stands still: our whole solar system travels around the centre of the Milky Way at about 230 kilometres per second. One round takes so long that the Earth was a different world each time. Users turn the Sun back along its orbit and see how the Earth has changed round by round.
+
+- **Place in the main journey:** Act 5 "Coming home", after light as a time machine (D) and the unseen (F), before going outside (Act 6).
+- **Place on the home screen:** the third star along the band, between "Speed of light" and "Counting stars".
+- **Entry from Module A:** at the stage "The whole Milky Way", "How long does one lap around the galaxy take?" in the layer of facts leads to Module C.
+- **Learning goal:** after the module, users can repeat a sentence like: "The Sun takes 230 million years for one round of the Milky Way. When it was last here, the first dinosaurs lived."
+- **Feeling at the end:** wonder at time, and calm: we are on a long, steady path.
+- **Teaching core:** translating into time. An unimaginable span of time gets a measure that can be read off the history of the Earth.
+
+## The idea in one sentence
+
+*"The last time the Sun was in this place, the first dinosaurs walked the Earth."*
+
+## Structure: one calm page
+
+The module is a single page with two sections and one picture. There are no scenes, no steps and no buttons to click on. Nothing moves by itself.
+
+- **Phone and tablet:** from top to bottom "One round", the picture, "Turning back". Once you have scrolled to the picture, it stays at the top, and "Turning back" with the slider scrolls past below it. So while using it you always see the Sun on its orbit and the globe of the Earth.
+- **Desktop and tablet in landscape:** both sections on the left, one below the other, the picture on the right. It stays in view while scrolling.
+- **At the end of the page:** nothing. Back goes via "Back to the sky" at the top left.
+
+## Section "One round"
+
+Here it becomes clear what a round is.
+
+- **Large:** *230 million years*
+- **Sentence:** *"The Sun travels with all its planets around the centre of the Milky Way. One round takes it 230 million years."*
+- **Explanation:** one round, a galactic year, is the journey of our whole solar system once around the centre of the Milky Way. It races along at about 230 kilometres per second: in one second almost from Hamburg to Berlin, as the crow flies.
+- **Comparison:** since it was born, the Sun has gone round about twenty times. A person who lives to 80 sees just over a three-millionth of a single round.
+- **Extra:** along the way the Sun slowly bobs up and down, like a horse on a carousel.
+
+## The picture
+
+- **Milky Way from above:** the same reconstruction as in Module A, stage "The whole Milky Way".
+- **Orbit of the Sun:** a dashed circle around the centre. The Earth is marked as a glowing point, labelled "Earth" or "Sun, … years ago". At "today" a small arrow shows the direction in which the Sun travels.
+- **Path travelled:** a bright arc shows the piece of the current round. Fine rings close to the orbit, like growth rings, show how many rounds the Sun had already gone at the time: about 20 today, one fewer per round when turning back, none at its formation.
+- **Dragging the Sun:** the Sun can be dragged back along its orbit directly in the picture. This is an additional way next to the slider.
+- **The globe:** at the bottom right of the picture, the Earth at the time shown, see below.
+
+### The globe
+
+A small, detailed drawing of the Earth at the time shown, made of 15 geographies of its own, drawn after textbook maps:
+
+- **Continents:** today with the Americas, Greenland, Europe, Africa and Madagascar. Further back the inland sea in North America, the narrow South Atlantic, Laurasia and Gondwana, Pangaea as a C shape around the Tethys, the continents growing together in the Carboniferous, Gondwana with small northern continents, Rodinia with a rift valley, small early continents, volcanic islands and the glowing early Earth with cracks.
+- **Landscapes:** deserts, forests, mountains, ice sheets, lava and rift valleys, for example the Sahara, the Amazon, the Andes, the coal forests or the volcanic fields of Siberia.
+- **Globe:** a bright coastal fringe of shallow water, seas with some depth, polar caps with a curved edge and a fine rim of atmosphere.
+- **Smooth change:** while dragging, the drawing of one station, with its landscapes, fades into the next, the colour of the sea changes gradually, and the ice grows and shrinks smoothly.
+
+## Section "Turning back"
+
+From top to bottom, with a fixed room for each text so that the slider does not jump while being used:
+
+1. **Time,** large and always on one line, for example *230 million years ago*, below it the rounds back (*1 round back*) and, smaller, how many rounds the Sun had gone by then (*By then: 19 rounds around the centre*, today *So far: about 20 rounds around the centre*).
+2. **Title of the station** (*Pangaea and the first dinosaurs*), **sentence** and **"The Earth back then: …"**. They always show the nearest station and change along while dragging, without disappearing.
+3. **Slider with ruler.** Its label "Drag the Sun back along its orbit" is only there for screen readers.
+4. **"How do we know this?"**
+
+### The slider
+
+- **One ray made of two linear parts:** the first 5 rounds fill 70 % of the width; one round there is 2.8 times as wide as with equal spacing. Rounds 5 to 20 share the remaining 30 %. In both parts equal distances mean equal time.
+- **Ruler:** up to 5 rounds one tick per quarter round and one label per round (*today · 1 · 2 · 3 · 4 · 5*, the *5* emphasised), after that one tick per round and *10 · 15 · 20*, with *rounds · 1 round = 230 million years*.
+- **Stations as dots:** all stations sit as dots at their true place, main stations larger.
+- **Target highlighted:** while dragging, the dot at which the Sun will snap when let go is highlighted. Otherwise it is the station where the Sun stands.
+- **Snapping:** when let go, the Sun glides to the nearest station.
+- **Keyboard:** the arrow keys go from station to station, Page Up and Page Down from main station to main station, Home and End to the ends.
+
+### The stations
+
+Nine main stations:
+
+| Time | Rounds | Title | Sentence | The Earth back then |
+| --- | --- | --- | --- | --- |
+| today | 0 | Today | *"Here we are. On the way, as always."* | the Earth as we know it |
+| 66 million years ago | just over ¼ | The end of the dinosaurs | *"A quarter of a round. Since then there has been room for mammals. For us."* | An asteroid strikes, the great dinosaurs die out. |
+| 115 million years ago | ½ | The first flowers | *"On the other side of the galaxy: the Earth begins to bloom."* | Dinosaurs everywhere, the first flowers spread. |
+| 230 million years ago | 1 | Pangaea and the first dinosaurs | *"The last time the Sun was in this place, the first dinosaurs walked the Earth."* | One single great continent, Pangaea. The first dinosaurs. |
+| 460 million years ago | 2 | The first land plants | *"Two rounds back: the land is bare and silent."* | Life is almost only in the sea. The first tiny plants venture onto land. |
+| 690 million years ago | 3 | Snowball Earth | *"Three rounds back: a white ball of ice."* | Snowball Earth, ice almost to the equator. There are no animals yet. |
+| 920 million years ago | 4 | The supercontinent Rodinia | *"Four rounds back: the Earth belongs to the tiny."* | The supercontinent Rodinia. Single cells and the first simple algae. |
+| 3.7 billion years ago | 16 | The first life | *"Sixteen rounds back: somewhere in the sea, the first life."* | Almost only sea, a few volcanic islands. The oldest traces of life. |
+| 4.6 billion years ago | 20 | The Sun and the Earth form | *"Twenty rounds. Further back, we do not exist."* | The Sun and the Earth form. The Earth is a glowing ball. |
+
+In addition, fifteen in-between stations:
+
+| Time | Title | Sentence |
+| --- | --- | --- |
+| 6 million years ago | The first early humans | *"In Africa, the first early humans stand upright."* |
+| 34 million years ago | Antarctica freezes over | *"For the first time, a thick shield of ice grows at the South Pole."* |
+| 150 million years ago | Archaeopteryx | *"A dinosaur with feathers takes off: Archaeopteryx."* |
+| 180 million years ago | Pangaea breaks apart | *"Pangaea begins to break apart. The Atlantic is a narrow trench."* |
+| 252 million years ago | The Great Dying | *"Almost all life in the sea dies out. Then everything begins anew."* |
+| 300 million years ago | The coal forests | *"Huge forests grow, dragonflies become as large as gulls."* |
+| 375 million years ago | Fish come ashore | *"A fish props itself up on its fins and crawls onto land."* |
+| 445 million years ago | The Ordovician extinction | *"An ice age ends the lives of many sea creatures."* |
+| 540 million years ago | The Cambrian explosion | *"Suddenly there are animals with eyes, legs and shells."* |
+| 575 million years ago | Ediacara | *"The first large living things: soft beings like fronds and discs."* |
+| 1.1 billion years ago | The first many-celled life | *"For the first time, living things are made of many cells: red algae."* |
+| 2 billion years ago | Cells with a nucleus | *"A new kind of cell appears: with a nucleus. Later it becomes plants, animals and us."* |
+| 2.4 billion years ago | Oxygen in the air | *"Tiny algae fill the air with oxygen. For many living things it is poison."* |
+| 4.4 billion years ago | The first oceans | *"It rains. For the first time, there are oceans."* |
+| 4.5 billion years ago | The Moon forms | *"A celestial body crashes into the Earth. The Moon forms from the debris."* |
+
+## Layer of facts
+
+Each section has its own "How do we know this?".
+
+- **One round:**
+  - The Sun travels with all its planets, that is with the whole solar system, around the centre at about 230 km/s.
+  - You do not feel the movement, because everything flies along.
+  - The Sun is about 26,000 light-years from the centre.
+  - Depending on the measurement, a galactic year lasts about 210 to 250 million years; the application works with 230.
+  - The orbit is simplified to a circle in the picture. The Sun crosses the middle of the disc every 30 to 40 million years.
+  - Actually the Sun is too fast. With the branch "What keeps the Sun on its orbit?" to Module F.
+- **Turning back:**
+  - Rounds are the span of time divided by 230 million years.
+  - The fine rings show how many rounds the Sun had already gone at the time. "About 20" is rounded: with the measured 210 to 250 million years per round it would be 18 to 22.
+  - The spiral arms stand still in the picture.
+  - The globe is a simplified drawing, not a reconstruction.
+  - People have existed for about 300,000 years, half a degree along the orbit.
+  - The neighbouring stars fly along.
+  - The picture of the Milky Way is a reconstruction from measurements (NASA/JPL-Caltech/ESO/R. Hurt).
+
+## Rules of calculation
+
+- **Galactic year:** 230 million years. **Speed:** 230 km/s, a year of 365.25 days.
+- **Rounds:** span of time divided by 230 million years.
+- **Simplification:** a circular orbit at constant speed, calculated relative to the centre of the galaxy. The up and down of the Sun and the movement of the spiral arms are left out.
+
+## Two versions: main journey and free exploration
+
+| Version | Stations | Layer of facts | End |
+| --- | --- | --- | --- |
+| Free exploration | all 24, slider up to 20 rounds | with a branch to Module F | none, back via "Back to the sky" |
+| Main journey | today, 1, 2 and 3 rounds, slider up to 3 rounds (simply linear) | without a branch | *"And you can see all of this. Tonight, above you."* and "Continue: go outside" |
+
+The module counts as explored as soon as the Sun has been turned back at least one round.
+
+## Picture, silence and haptics
+
+- **No sound:** like the whole application, the module is silent.
+- **Haptics (mobile devices):** a light pulse when the Sun snaps to a whole round (1, 2, 3, 4, 16, 20), nothing else. Can be switched off.
+- **Reduced motion:** the Sun jumps to the station instead of gliding.
+
+## Accessibility
+
+- The slider is a real slider operable with the keyboard. Its value is announced as a time (*230 million years ago*), its name is "Drag the Sun back along its orbit".
+- The time and sentence of a station are announced once when the Sun snaps there, not while dragging.
+- The picture and the globe have text versions, for example *"The Earth 230 million years ago: One single great continent, Pangaea."*
+- Dragging the Sun is never the only way. All contrasts meet WCAG AA.
+
+## Deliberately left out
+
+These parts were tried and removed again after the review, because they made the page restless or said little:
+
+- **The scenes "Feeling" and "Coming home":** Feeling with a counter "Since you have been here: … km", Coming home with a close-up of the Orion Arm.
+- **The magnifier:** "Where do we humans come in?".
+- **The buttons below the slider:** "Back to today", "Share a picture" and "To the Milky Way in Module A".
+- **The year of birth:** the line "Since you were born you have travelled … kilometres" and the matching share card.
+- **The life bar:** the line "Life: …" with a bar.
+
+## Open questions and subject review
+
+**Open questions**
+
+- [ ] Align the numbers: 230 km/s and 26,000 light-years give a round of about 210 million years, not 230. Do we stay with 230 (common value, sentence with the dinosaurs)?
+- [ ] Real reconstructions of Earth's history (for example PALEOMAP) instead of drawings of our own? Clarify source and licence for this.
+
+**Numbers for the subject review**
+
+| Value | Note |
+| --- | --- |
+| Speed of the Sun around the centre about 230 km/s | newer measurements rather 230–240 km/s |
+| Distance of the Sun from the centre about 26,000 ly | GRAVITY collaboration: about 8.2 kpc ≈ 26,700 ly |
+| Galactic year about 230 million years | values vary between about 210 and 250 million years |
+| Age of the Sun 4.6 billion years, so about 20 rounds | |
+| Hamburg–Berlin as the crow flies about 255 km | "almost" in one second at 230 km/s |
+| Passage through the middle of the disc every 30–40 million years | differs by model |
+| Main stations: 66 million (Chicxulub), 115 million (flowering plants), 230 million (Pangaea, first dinosaurs), 460 million (first land plants), 690 million (Snowball Earth), 920 million (Rodinia), 3.7 billion (oldest traces of life, disputed) | rounded textbook values |
+| In-between stations: 6 million (early humans), 34 million (Antarctica freezes over), 150 million (Archaeopteryx), 180 million (Pangaea breaks apart), 252 million (Permian–Triassic extinction), 300 million (coal forests), 375 million (Tiktaalik), 445 million (end-Ordovician), 540 million (Cambrian explosion), 575 million (Ediacara), 1.1 billion (first many-celled life), 2 billion (eukaryotes), 2.4 billion (Great Oxidation Event), 4.4 billion (first oceans), 4.5 billion (formation of the Moon) | rounded textbook values, check the wording |
+| Homo sapiens about 300,000 years | as in Module B |
+| "The Sun is too fast" as a pointer to dark matter | flat rotation curve; check the wording for laypeople |

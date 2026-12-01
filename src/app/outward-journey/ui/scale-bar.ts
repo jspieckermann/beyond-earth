@@ -1,5 +1,7 @@
 import { Component, ElementRef, afterRenderEffect, computed, inject, signal, viewChild, viewChildren } from '@angular/core';
-import { STAGES, STAGE_DISTANCES } from '../data/stages';
+import { Language, localized } from '../../core/language';
+import { STAGE_DISTANCES, stages } from '../data/stages';
+import { JOURNEY_TEXT } from '../i18n';
 import { formatDistance } from '../engine/format';
 import { MAX_Z, distanceAt } from '../engine/zoom-math';
 import { ZoomState } from '../engine/zoom-state';
@@ -22,7 +24,7 @@ import { SceneGeometry } from '../scene/scene-geometry';
     '(focusout)': 'onFocusOut($event)',
   },
   template: `
-    <nav aria-label="Massstab">
+    <nav [attr.aria-label]="t().scale.label">
       <div class="line" aria-hidden="true"></div>
       @if (!compact()) {
         <ol class="stops">
@@ -45,7 +47,7 @@ import { SceneGeometry } from '../scene/scene-geometry';
           <p class="current" aria-hidden="true" [style.top]="markerTop()">{{ label }}</p>
         }
         <button #toggle type="button" class="toggle" aria-controls="stage-list" [attr.aria-expanded]="listOpen()" (click)="listOpen.set(!listOpen())">
-          Stufen
+          {{ t().scale.stages }}
         </button>
         @if (listOpen()) {
           <ol id="stage-list" class="list">
@@ -62,7 +64,7 @@ import { SceneGeometry } from '../scene/scene-geometry';
       <div class="marker" aria-hidden="true" [style.top]="markerTop()"></div>
       <div class="slider">
         <input type="range" min="0" [max]="max" step="0.01" [value]="zoom.z()"
-          aria-label="Zoom von der Erde bis zum Universum" [attr.aria-valuetext]="valueText()"
+          [attr.aria-label]="t().scale.slider" [attr.aria-valuetext]="valueText()"
           (input)="onSlide($event)" (change)="zoom.release()" (pointerup)="zoom.release()" (keydown)="onKey($event)" />
       </div>
     </nav>
@@ -75,6 +77,8 @@ export class ScaleBar {
   protected readonly max = MAX_Z;
   protected readonly compact = this.geometry.compactScaleBar;
   protected readonly listOpen = signal(false);
+  private readonly lang = inject(Language).current;
+  protected readonly t = localized(JOURNEY_TEXT);
   private readonly buttons = viewChildren<ElementRef<HTMLButtonElement>>('stopButton');
   private readonly toggle = viewChild<ElementRef<HTMLButtonElement>>('toggle');
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -109,7 +113,7 @@ export class ScaleBar {
   /** Stage buttons from the top (Universum) to the bottom (Erde). */
   protected readonly stops = computed(() => {
     const resting = this.zoom.restingStage();
-    return STAGES.map((s, n) => ({
+    return stages(this.lang()).map((s, n) => ({
       n,
       label: s.label,
       current: resting === n,
@@ -119,7 +123,7 @@ export class ScaleBar {
 
   protected readonly currentLabel = computed(() => {
     const resting = this.zoom.restingStage();
-    return resting === null ? null : STAGES[resting].label;
+    return resting === null ? null : stages(this.lang())[resting].label;
   });
 
   /** Marker position; in the compact bar the "Stufen" button takes the bottom 48 px. */
@@ -130,7 +134,8 @@ export class ScaleBar {
 
   protected readonly valueText = computed(() => {
     const z = this.zoom.z();
-    return `${STAGES[this.zoom.nearest()].title}, ${formatDistance(distanceAt(z, STAGE_DISTANCES))}`;
+    const lang = this.lang();
+    return `${stages(lang)[this.zoom.nearest()].title}, ${formatDistance(distanceAt(z, STAGE_DISTANCES), lang)}`;
   });
 
   protected choose(stage: number): void {

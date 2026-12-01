@@ -1,5 +1,8 @@
 import { Component, ElementRef, afterRenderEffect, inject, input, output, signal } from '@angular/core';
+import { Language, localized } from '../../core/language';
+import { StationPicture as Picture, UnitGroup, unitLabel } from '../data/stations';
 import { LadderRow } from '../engine/ladder';
+import { TIME_MACHINE_TEXT } from '../i18n';
 import { StationPicture, pictureCredit } from './station-picture';
 
 /** Calls `seen` once when the element meets the observer's root area; does nothing where the API is missing. */
@@ -32,12 +35,12 @@ function watch(el: Element | null, options: IntersectionObserverInit, seen: () =
       @for (row of rows(); track $index) {
         @switch (row.kind) {
           @case ('unit') {
-            <li class="unit" aria-hidden="true">{{ row.label }}</li>
+            <li class="unit" aria-hidden="true">{{ unit(row.label) }}</li>
           }
           @case ('life') {
             <li class="life">
               <span class="ring" aria-hidden="true"></span>
-              <span class="life-text">Dein Leben beginnt · {{ row.year }}</span>
+              <span class="life-text">{{ t().ladder.life(row.year) }}</span>
               <span class="rule" aria-hidden="true"></span>
             </li>
           }
@@ -48,16 +51,16 @@ function watch(el: Element | null, options: IntersectionObserverInit, seen: () =
                 <p class="time">{{ row.time }}</p>
                 <h3>{{ row.name }}</h3>
                 @if (row.birth) {
-                  <p class="tag">dein Geburtsstern</p>
+                  <p class="tag">{{ t().ladder.tag }}</p>
                 }
                 <p class="sentence">{{ row.sentence }}</p>
-                <p class="then"><span>Als dieses Licht losflog:</span> {{ row.then }}</p>
+                <p class="then"><span>{{ t().ladder.then }}</span> {{ row.then }}</p>
                 @if (credit(row.picture); as c) {
                   <p class="credit">{{ c }}</p>
                 }
                 @if (row.reversal) {
                   <button type="button" class="reverse" [attr.aria-expanded]="open().has(row.id)" [attr.aria-controls]="'reversal-' + row.id" (click)="toggle(row.id)">
-                    Und andersherum?
+                    {{ t().ladder.reverse }}
                   </button>
                   <p class="reversal" [id]="'reversal-' + row.id" [hidden]="!open().has(row.id)">{{ row.reversal }}</p>
                 }
@@ -79,7 +82,14 @@ export class LightLadder {
   readonly andromedaSeen = output<void>();
 
   protected readonly open = signal<ReadonlySet<string>>(new Set());
-  protected readonly credit = pictureCredit;
+  private readonly lang = inject(Language).current;
+  protected readonly t = localized(TIME_MACHINE_TEXT);
+  protected credit(picture: Picture): string | null {
+    return pictureCredit(picture, this.lang());
+  }
+  protected unit(label: UnitGroup): string {
+    return unitLabel(label, this.lang());
+  }
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   constructor() {

@@ -1,4 +1,5 @@
-import { de } from './format';
+import { Lang } from '../../core/language';
+import { num } from './format';
 
 export const MIN_BIRTH_YEAR = 1900;
 const MS_PER_YEAR = 365.25 * 86_400_000;
@@ -19,6 +20,6 @@ export function planetAge(birthYear: number, orbitalPeriodYears: number, now: Da
 }
 
 /** One decimal below 10, whole numbers from 10 upwards. */
-export function formatAge(age: number): string {
-  return age < 10 ? de(Math.round(age * 10) / 10, 1) : de(Math.round(age));
+export function formatAge(age: number, lang: Lang = 'de'): string {
+  return age < 10 ? num(lang, Math.round(age * 10) / 10, 1) : num(lang, Math.round(age));
 }

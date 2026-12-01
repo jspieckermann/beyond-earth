@@ -1,5 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
+import { Lang, Language } from '../../core/language';
+import { TONIGHT_UI } from '../i18n';
 import { EyeView, Mark, pictureUrl } from '../data/pictures';
 
 /** Labels keep this far from the left and right edge of the picture (in picture pixels). */
@@ -11,11 +13,10 @@ interface PlacedMark extends Mark {
 }
 
 /** Text alternative naming what is marked. */
-export function markedAlt(view: EyeView, name: string): string {
+export function markedAlt(view: EyeView, name: string, lang: Lang = 'de'): string {
   const target = view.marks.filter((m) => !m.minor).map((m) => m.label);
   const help = view.marks.filter((m) => m.minor).map((m) => m.label);
-  const marked = target.length ? `Markiert: ${target.join(', ')}.` : `Markiert: ${name}.`;
-  return `Foto ohne Teleskop: ${name} am Nachthimmel. ${marked}${help.length ? ` Zur Orientierung: ${help.join(', ')}.` : ''}`;
+  return TONIGHT_UI[lang].photoAlt(name, target.length ? target.join(', ') : name, help.join(', '));
 }
 
 /**
@@ -71,7 +72,8 @@ export class MarkedPhoto {
   readonly priority = input(false);
 
   protected readonly url = computed(() => pictureUrl(this.view().picture.id));
-  protected readonly alt = computed(() => markedAlt(this.view(), this.name()));
+  private readonly lang = inject(Language).current;
+  protected readonly alt = computed(() => markedAlt(this.view(), this.name(), this.lang()));
 
   protected readonly marks = computed<PlacedMark[]>(() => {
     const { width, height } = this.view().picture;

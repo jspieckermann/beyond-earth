@@ -1,6 +1,8 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
-import { CREDITS } from '../../outward-journey/data/credits';
+import { Lang } from '../../core/language';
+import { credits } from '../../outward-journey/data/credits';
+import { TIME_MACHINE_TEXT } from '../i18n';
 import { findBody } from '../../outward-journey/data/planets';
 import { StationPicture as Picture } from '../data/stations';
 
@@ -56,10 +58,10 @@ export class StationPicture {
 }
 
 /** The credit line of a station's photo ("Bild: ESO · CC BY 4.0"), or null for a drawn picture. */
-export function pictureCredit(picture: Picture): string | null {
+export function pictureCredit(picture: Picture, lang: Lang = 'de'): string | null {
   if (picture.kind !== 'photo') {
     return null;
   }
-  const credit = CREDITS[findBody(picture.body).credit];
-  return `Bild: ${credit.source} · ${credit.licence}`;
+  const credit = credits(lang)[findBody(picture.body).credit];
+  return `${TIME_MACHINE_TEXT[lang].pictureCredit}: ${credit.source} · ${credit.licence}`;
 }

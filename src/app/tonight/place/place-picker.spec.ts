@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { PlaceListLoader } from '../data/places';
 import { DarknessLevel, StoredPlace } from '../../core/models';
 import { DarknessChoice } from './darkness-choice';
 import { GEOLOCATE, roundPosition } from './geolocation';
@@ -16,6 +17,7 @@ describe('PlacePicker', () => {
     geolocate = vi.fn(options.result ?? (() => Promise.resolve({ lat: 53.5512, lon: 9.9937 })));
     picked = [];
     TestBed.configureTestingModule({ providers: [{ provide: GEOLOCATE, useValue: geolocate }] });
+    await TestBed.inject(PlaceListLoader).load();
     fixture = TestBed.createComponent(PlacePicker);
     fixture.componentRef.setInput('selected', options.selected ?? null);
     fixture.componentRef.setInput('skippable', options.skippable ?? false);

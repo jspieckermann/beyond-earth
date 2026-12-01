@@ -4,7 +4,7 @@ The app is Angular 22 (standalone components, signals, `@Service`, Signal Forms)
 
 `core/` provides what the module reuses: `BirthYear` (`be.birthYear`, 1900 to the current year, already shared with Modul A's age on other planets), `CLOCK`, `ExplorationProgress`, `Haptics` (with the shared vibration setting), `LayoutMode`, `MATCH_MEDIA`, `FactSheet`, `ShareCard`/`ShareCardDialog` (cards drawn on a canvas, with an optional `CardPicture`). Modul A's `credits.ts` and `public/journey/img/` hold the photos and credits of Voyager 1, the Large Magellanic Cloud, Andromeda, JADES-GS-z14-0 and the microwave background. `tonight/data/stars.ts` holds J2000 positions from the Yale Bright Star Catalogue and figure lines for the constellations "Heute Nacht" draws.
 
-Behaviour is defined in `specs/time-machine` and the two deltas; content comes from `concepts/Modul D Licht als Zeitmaschine.md`; the look follows the canvas mockup "Mockup Modul D: Licht als Zeitmaschine" (27 Nov 2026, after its first review). Project rules: no third-party requests, WCAG AA with zero axe violations, 85 % line coverage, lint clean, e2e for most requirements.
+Behaviour is defined in `specs/time-machine` and the two deltas; content comes from `concepts/Module D Light as a Time Machine.md`; the look follows the canvas mockup "Mockup Modul D: Licht als Zeitmaschine" (27 Nov 2026, after its first review). Project rules: no third-party requests, WCAG AA with zero axe violations, 85 % line coverage, lint clean, e2e for most requirements.
 
 ## Goals / Non-Goals
 

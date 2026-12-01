@@ -1,5 +1,7 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, signal, viewChild } from '@angular/core';
-import { HOME_LINE, STAGES } from '../data/stages';
+import { Language, localized } from '../../core/language';
+import { journeyLines, stages } from '../data/stages';
+import { JOURNEY_TEXT } from '../i18n';
 import { MAX_Z } from '../engine/zoom-math';
 import { ZoomState } from '../engine/zoom-state';
 import { JourneyUi } from '../journey-ui';
@@ -30,27 +32,27 @@ const MOON_STAGE = 1;
             @if (explore()) {
               <button #factsButton type="button" class="link" (click)="openFacts()" [attr.aria-expanded]="ui.factsOpen()">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" /></svg>
-                Wie genau weiss man das?
+                {{ t().factsQuestion }}
               </button>
             } @else {
-              <button #factsButton type="button" class="icon-link" aria-label="Wie genau weiss man das?" (click)="openFacts()" [attr.aria-expanded]="ui.factsOpen()">
+              <button #factsButton type="button" class="icon-link" [attr.aria-label]="t().factsQuestion" (click)="openFacts()" [attr.aria-expanded]="ui.factsOpen()">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" /></svg>
               </button>
             }
             @if (v.stage === moonStage) {
               <button type="button" class="link" (click)="togglePlanetsInGap()" [attr.aria-pressed]="ui.planetsInGap()">
-                {{ ui.planetsInGap() ? 'Planeten zurücknehmen' : 'Planeten in die Lücke' }}
+                {{ ui.planetsInGap() ? t().planetsBack : t().planetsIn }}
               </button>
             }
             @if (v.stage === lastStage && zoom.homeVisible()) {
-              <button type="button" class="link home" (click)="goHome()">Und jetzt zurück. Nach Hause.</button>
+              <button type="button" class="link home" (click)="goHome()">{{ t().goHome }}</button>
             }
           </div>
         }
       </section>
     }
     @if (hint()) {
-      <p class="hint">Zum Hinauszoomen scrollen, nach oben ziehen oder ↑ drücken</p>
+      <p class="hint">{{ t().zoomHint }}</p>
     }
   `,
   styleUrl: './stage-text.css',
@@ -63,6 +65,8 @@ export class StageText {
   protected readonly explore = computed(() => this.ui.variant() === 'freies-erkunden');
   protected readonly home = computed(() => this.zoom.home() && this.zoom.restingStage() === 0);
   protected readonly ahaShown = this.zoom.ahaVisible;
+  private readonly lang = inject(Language).current;
+  protected readonly t = localized(JOURNEY_TEXT);
 
   private readonly factsButton = viewChild<ElementRef<HTMLButtonElement>>('factsButton');
 
@@ -72,9 +76,10 @@ export class StageText {
     if (stage === null || this.zoom.phase() !== 'atStage') {
       return null;
     }
-    const data = STAGES[stage];
+    const lang = this.lang();
+    const data = stages(lang)[stage];
     if (this.home()) {
-      return { stage, title: 'Zurück bei der Erde', line: HOME_LINE, aha: '', extra: undefined };
+      return { stage, title: JOURNEY_TEXT[lang].homeTitle, line: journeyLines(lang).home, aha: '', extra: undefined };
     }
     return { stage, title: data.title, line: data.line, aha: data.aha, extra: data.extra };
   });

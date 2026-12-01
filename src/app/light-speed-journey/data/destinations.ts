@@ -1,5 +1,9 @@
+import { perLanguage } from '../../core/i18n';
+import { Lang } from '../../core/language';
+import { lowerCase } from '../../core/format';
 import { BodyId, findBody } from '../../outward-journey/data/planets';
-import { STAGES, StageId } from '../../outward-journey/data/stages';
+import { StageId, stages } from '../../outward-journey/data/stages';
+import { LIGHT_SPEED_TEXT } from '../i18n';
 import { KM_PER_LIGHT_YEAR, formatDistance } from '../engine/format';
 import { Reach } from '../engine/travel';
 
@@ -85,47 +89,60 @@ const ENTRIES: Readonly<Record<StageId, readonly Entry[]>> = {
   ],
 };
 
-function toDestination(stage: StageId, entry: Entry): Destination {
-  const base = { id: entry.id, name: findBody(entry.id).name, stage };
+function toDestination(stage: StageId, entry: Entry, lang: Lang): Destination {
+  const base = { id: entry.id, name: findBody(entry.id, undefined, lang).name, stage };
   if ('here' in entry) {
-    return { ...base, reach: { kind: 'here' }, distanceLabel: 'Hier wohnen wir', closestApproach: false };
+    return { ...base, reach: { kind: 'here' }, distanceLabel: LIGHT_SPEED_TEXT[lang].here, closestApproach: false };
   }
   if ('never' in entry) {
-    return { ...base, reach: { kind: 'never' }, distanceLabel: formatDistance(entry.never), closestApproach: false };
+    return { ...base, reach: { kind: 'never' }, distanceLabel: formatDistance(entry.never, lang), closestApproach: false };
   }
   const lightYears = 'km' in entry ? entry.km / KM_PER_LIGHT_YEAR : entry.ly;
   return {
     ...base,
     reach: { kind: 'journey', lightYears, lowerBound: 'lowerBound' in entry && entry.lowerBound === true },
-    distanceLabel: formatDistance(lightYears),
+    distanceLabel: formatDistance(lightYears, lang),
     closestApproach: 'closest' in entry && entry.closest === true,
   };
 }
 
-/** The destination list, grouped by the stages of Modul A in their order. */
-export const DESTINATION_GROUPS: readonly DestinationGroup[] = STAGES.map((s) => ({
-  stage: s.id,
-  title: s.title,
-  destinations: ENTRIES[s.id].map((e) => toDestination(s.id, e)),
-}));
+/** The destination list in a language, grouped by the stages of Modul A in their order. */
+export const destinationGroups = perLanguage((lang): readonly DestinationGroup[] =>
+  stages(lang).map((s) => ({
+    stage: s.id,
+    title: s.title,
+    destinations: ENTRIES[s.id].map((e) => toDestination(s.id, e, lang)),
+  })),
+);
 
-export const DESTINATIONS: readonly Destination[] = DESTINATION_GROUPS.flatMap((g) => g.destinations);
+/** The destination list in German. */
+export const DESTINATION_GROUPS: readonly DestinationGroup[] = destinationGroups('de');
 
-export function findDestination(id: string | null | undefined): Destination | undefined {
-  return DESTINATIONS.find((d) => d.id === id);
+/** All destinations in a language. */
+export const destinations = perLanguage((lang): readonly Destination[] => destinationGroups(lang).flatMap((g) => g.destinations));
+
+export const DESTINATIONS: readonly Destination[] = destinations('de');
+
+export function findDestination(id: string | null | undefined, lang: Lang = 'de'): Destination | undefined {
+  return destinations(lang).find((d) => d.id === id);
 }
 
 /** The destination the planner starts with: Proxima Centauri. */
-export const DEFAULT_DESTINATION: Destination = DESTINATIONS.find((d) => d.id === 'proxima') ?? DESTINATIONS[0];
+export const DEFAULT_DESTINATION_ID: BodyId = 'proxima';
 
-/** Destinations whose name contains the search text (case-insensitive), in the groups that still have one. */
-export function searchDestinations(text: string): readonly DestinationGroup[] {
-  const query = text.trim().toLocaleLowerCase('de-DE');
+export const DEFAULT_DESTINATION: Destination = findDestination(DEFAULT_DESTINATION_ID) ?? DESTINATIONS[0];
+
+/** Destinations whose name in the language contains the search text (case-insensitive), in the groups that still have one. */
+export function searchDestinations(text: string, lang: Lang = 'de'): readonly DestinationGroup[] {
+  const query = lowerCase(lang, text.trim());
+  const groups = destinationGroups(lang);
   if (!query) {
-    return DESTINATION_GROUPS;
+    return groups;
   }
-  return DESTINATION_GROUPS.map((g) => ({
-    ...g,
-    destinations: g.destinations.filter((d) => d.name.toLocaleLowerCase('de-DE').includes(query)),
-  })).filter((g) => g.destinations.length > 0);
+  return groups
+    .map((g) => ({
+      ...g,
+      destinations: g.destinations.filter((d) => lowerCase(lang, d.name).includes(query)),
+    }))
+    .filter((g) => g.destinations.length > 0);
 }

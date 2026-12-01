@@ -1,4 +1,6 @@
 import { Component, computed, input } from '@angular/core';
+import { localized } from '../core/language';
+import { HOME_TEXT } from './i18n';
 import { RouterLink } from '@angular/router';
 
 /** "Die Reise" and — once something is saved — "Meine Sterne". */
@@ -12,7 +14,7 @@ import { RouterLink } from '@angular/router';
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M7 5l12 7-12 7z"></path>
       </svg>
-      Die Reise
+      {{ t().journey }}
     </a>
     @if (showMoments()) {
       <a routerLink="/meine-sterne" class="action">
@@ -20,8 +22,8 @@ import { RouterLink } from '@angular/router';
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M6.3 17.7l2.1-2.1M15.6 8.4l2.1-2.1"></path>
         </svg>
-        Meine Sterne
-        <span class="badge">{{ momentsCount() }}<span class="sr-only"> gespeicherte Momente</span></span>
+        {{ t().myStars }}
+        <span class="badge">{{ momentsCount() }}<span class="sr-only">{{ t().savedMoments }}</span></span>
       </a>
     }
   `,
@@ -68,4 +70,5 @@ export class HomeActions {
   readonly stacked = input(false);
 
   protected readonly showMoments = computed(() => this.momentsCount() > 0);
+  protected readonly t = localized(HOME_TEXT);
 }

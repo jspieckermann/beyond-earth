@@ -1,4 +1,6 @@
+import { Lang } from '../../core/language';
 import { BIRTH_STARS, BirthStar, findBirthStar } from '../data/birth-stars';
+import { TIME_MACHINE_TEXT } from '../i18n';
 
 /** Below this age, the birth star's light has not arrived yet: the nearest birth star, Sirius, is 8,6 light-years away. */
 export const COMING_BELOW_AGE = 8;
@@ -43,13 +45,13 @@ function better(a: BirthStar, b: BirthStar): boolean {
 }
 
 /** The birth star for a birth year in a given year, and how its light relates to the birth. */
-export function birthStarFor(year: number, birthYear: number): BirthStarResult {
+export function birthStarFor(year: number, birthYear: number, lang: Lang = 'de'): BirthStarResult {
   const age = ageIn(year, birthYear);
   if (age < COMING_BELOW_AGE) {
-    const sirius = findBirthStar('sirius');
+    const sirius = findBirthStar('sirius', lang);
     return { star: sirius, relation: { kind: 'coming', arrives: birthYear + Math.round(sirius.lightYears) } };
   }
-  const star = closestStar(age);
+  const star = findBirthStar(closestStar(age).id, lang);
   const difference = star.lightYears - age;
   if (Math.abs(difference) <= SAME_YEAR_TOLERANCE) {
     return { star, relation: { kind: 'same' } };
@@ -58,40 +60,30 @@ export function birthStarFor(year: number, birthYear: number): BirthStarResult {
   return { star, relation: difference < 0 ? { kind: 'younger', years } : { kind: 'older', years } };
 }
 
-const years = (n: number) => (n === 1 ? 'ein Jahr' : `${n} Jahre`);
-
 /** The sentence of the birth star, as the module shows it. */
-export function birthSentence({ star, relation }: BirthStarResult): string {
+export function birthSentence({ star, relation }: BirthStarResult, lang: Lang = 'de'): string {
+  const s = TIME_MACHINE_TEXT[lang].sentences;
   switch (relation.kind) {
     case 'same':
-      return `„Im Jahr deiner Geburt ist ein Lichtstrahl von ${star.name} aufgebrochen. Heute ist er angekommen.“`;
+      return s.same(star.name);
     case 'younger':
-      return `„Das Licht, das heute von ${star.name} ankommt, ist losgeflogen, als du ${years(relation.years)} alt warst.“`;
+      return s.younger(star.name, relation.years);
     case 'older':
-      return `„Das Licht, das heute von ${star.name} ankommt, ist ${years(relation.years)} vor deiner Geburt losgeflogen. Es war schon zu dir unterwegs, bevor es dich gab.“`;
+      return s.older(star.name, relation.years);
     case 'coming':
-      return `„Dein Licht ist noch unterwegs. Im Jahr ${relation.arrives} kommt das Licht von ${star.name} an, das bei deiner Geburt losgeflogen ist.“`;
+      return s.coming(star.name, relation.arrives);
   }
 }
 
 /** The second paragraph of the birth-star card: never the birth year, never the age. */
-export function cardSentence({ relation }: BirthStarResult): string {
-  switch (relation.kind) {
-    case 'same':
-      return 'Das Licht, das heute von ihm ankommt, ist im Jahr meiner Geburt losgeflogen.';
-    case 'younger':
-      return 'Das Licht, das heute von ihm ankommt, ist nach meiner Geburt losgeflogen.';
-    case 'older':
-      return 'Das Licht, das heute von ihm ankommt, war schon zu mir unterwegs, als ich geboren wurde.';
-    case 'coming':
-      return 'Sein Licht aus meinem Geburtsjahr ist noch zu mir unterwegs.';
-  }
+export function cardSentence({ relation }: BirthStarResult, lang: Lang = 'de'): string {
+  return TIME_MACHINE_TEXT[lang].card[relation.kind];
 }
 
 /** Next year's birth star, when it is a different star from this year's. */
-export function nextYearStar(year: number, birthYear: number): BirthStar | null {
-  const now = birthStarFor(year, birthYear).star;
-  const next = birthStarFor(year + 1, birthYear).star;
+export function nextYearStar(year: number, birthYear: number, lang: Lang = 'de'): BirthStar | null {
+  const now = birthStarFor(year, birthYear, lang).star;
+  const next = birthStarFor(year + 1, birthYear, lang).star;
   return next.id === now.id ? null : next;
 }
 

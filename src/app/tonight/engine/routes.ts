@@ -1,4 +1,6 @@
+import { Lang } from '../../core/language';
 import { COMPASS_ROUTES, CompassRoute, Meeting, RouteContext, StepAnchor, StepText, ZENITH_ROUTES, ZenithRoute } from '../data/routes';
+import { COMPASS_ROUTE_EN, FIGURE_SPOKEN_EN, ROUTE_WORDS_EN, STAR_NAME_EN, ZENITH_ROUTE_EN } from '../data/routes.en';
 import { FigureId, SKY_POINTS, StarId, figure, star, STARS } from '../data/stars';
 import { BandSample, bandSamples } from './band';
 import {
@@ -78,8 +80,29 @@ export function meetingPoint(sky: Sky): Meeting {
 }
 
 /** „Fast genau über dir steht das W der Kassiopeia. Weiter geht es unter „Über dir“.“ */
-export function meetingSentence(meeting: Meeting, sky: Sky, withZenith: boolean): string {
+/** A star's name in a language. */
+export function starName(id: StarId, lang: Lang = 'de'): string {
+  return lang === 'en' ? (STAR_NAME_EN[id] ?? star(id).name) : star(id).name;
+}
+
+/** How the steps speak of the meeting point in a language. */
+function spokenMeeting(meeting: Meeting, lang: Lang): string {
+  if (lang === 'de') {
+    return meeting.spoken;
+  }
+  return meeting.figure ? FIGURE_SPOKEN_EN[meeting.figure] : starName(meeting.star, lang);
+}
+
+export function meetingSentence(meeting: Meeting, sky: Sky, withZenith: boolean, lang: Lang = 'de'): string {
   const p = sky(star(meeting.star));
+  if (lang === 'en') {
+    const w = ROUTE_WORDS_EN;
+    if (!meeting.overhead) {
+      return w.rises(spokenMeeting(meeting, lang), heightWords(p.alt, lang));
+    }
+    const sentence = w.standsOverhead(p.alt >= 80 ? w.almostOverhead : w.highOverhead, spokenMeeting(meeting, lang));
+    return withZenith ? `${sentence}${w.continueAbove}` : sentence;
+  }
   if (!meeting.overhead) {
     return `Das Band steigt bis zu ${meeting.spoken}, ${heightWords(p.alt)}.`;
   }
@@ -93,19 +116,31 @@ function pointOf(id: StarId | 'andromeda') {
   return id === 'andromeda' ? SKY_POINTS.andromeda : star(id);
 }
 
-export function routeContext(sky: Sky, direction: CompassDirection, meeting: Meeting): RouteContext {
+export function routeContext(sky: Sky, direction: CompassDirection, meeting: Meeting, lang: Lang = 'de'): RouteContext {
   const pos = (id: StarId | 'andromeda') => sky(pointOf(id));
   return {
     direction,
     meeting,
     pos,
-    height: (id) => heightWords(pos(id).alt),
+    height: (id) => heightWords(pos(id).alt, lang),
     step: (from, to) => {
-      const s = relativeStep(pos(from), pos(to));
+      const s = relativeStep(pos(from), pos(to), lang);
       return s.charAt(0).toUpperCase() + s.slice(1);
     },
-    towards: (id) => `Richtung ${compassWord(pos(id).az).name}`,
+    towards: (id) => {
+      const name = compassWord(pos(id).az, lang).name;
+      return lang === 'en' ? ROUTE_WORDS_EN.towards(name) : `Richtung ${name}`;
+    },
   };
+}
+
+/** A route's steps in a language. */
+function routeSteps(route: CompassRoute | ZenithRoute, c: RouteContext, lang: Lang): StepText[] {
+  if (lang === 'de') {
+    return [...route.steps(c)];
+  }
+  const en = route.kind === 'zenith' ? ZENITH_ROUTE_EN[route.id] : COMPASS_ROUTE_EN[route.id];
+  return [...en(c)];
 }
 
 const high = (sky: Sky, ids: readonly StarId[]) => ids.every((id) => sky(star(id)).alt >= MIN_STAR_ALTITUDE);
@@ -127,7 +162,7 @@ export function zenithRouteFor(meeting: Meeting): ZenithRoute | null {
 }
 
 /** The directions offered tonight: the two compass directions with the most band that have a route, and „Über dir“. */
-export function planFor(place: GeoPoint, night: Night): Plan {
+export function planFor(place: GeoPoint, night: Night, lang: Lang = 'de'): Plan {
   const start = startTime(night);
   const sky = skyAt(place, start);
   const samples: BandSample[] = bandSamples(sky);
@@ -141,12 +176,12 @@ export function planFor(place: GeoPoint, night: Night): Plan {
     }
     const route = compassRouteFor(dir.id, sky);
     if (route) {
-      offers.push({ id: dir.id, name: dir.name, route });
+      offers.push({ id: dir.id, name: compass(dir.id, lang).name, route });
     }
   }
   const zenith = bandNearZenith(samples) ? zenithRouteFor(meeting) : null;
   if (zenith) {
-    offers.push({ id: 'zenit', name: 'Über dir', route: zenith });
+    offers.push({ id: 'zenit', name: lang === 'en' ? ROUTE_WORDS_EN.overhead : 'Über dir', route: zenith });
   }
   return { start, meeting, offers };
 }
@@ -163,30 +198,40 @@ export interface FilledRoute {
 }
 
 /** A route's steps at the time shown, with calculated heights; or the sentence that a star stands too low. */
-export function fillRoute(offer: DirectionOffer, plan: Plan, sky: Sky, clock: string): FilledRoute {
+export function fillRoute(offer: DirectionOffer, plan: Plan, sky: Sky, clock: string, lang: Lang = 'de'): FilledRoute {
   const route = offer.route;
   const low = route.stars.find((id) => sky(star(id)).alt < MIN_STAR_ALTITUDE);
   if (low) {
-    return { steps: null, tooLow: `Um ${clock} Uhr steht ${star(low).name} zu tief. Schieb die Zeit zurück oder wähl eine andere Blickrichtung.` };
+    return {
+      steps: null,
+      tooLow:
+        lang === 'en'
+          ? ROUTE_WORDS_EN.tooLow(clock, starName(low, lang))
+          : `Um ${clock} Uhr steht ${star(low).name} zu tief. Schieb die Zeit zurück oder wähl eine andere Blickrichtung.`,
+    };
   }
-  const direction = offer.id === 'zenit' ? COMPASS[0] : compass(offer.id);
-  const c = routeContext(sky, direction, plan.meeting);
+  const direction = offer.id === 'zenit' ? compass('N', lang) : compass(offer.id, lang);
+  const c = routeContext(sky, direction, plan.meeting, lang);
   const hasZenith = plan.offers.some((o) => o.id === 'zenit');
+  const follow = lang === 'en' ? ROUTE_WORDS_EN.followUp : 'Folge dem Band nach oben.';
   const steps: StepText[] =
     route.kind === 'zenith'
-      ? [...route.steps(c)]
-      : [...route.steps(c), { title: 'Folge dem Band nach oben.', text: meetingSentence(plan.meeting, sky, hasZenith), at: 'meeting' as StepAnchor }];
+      ? routeSteps(route, c, lang)
+      : [...routeSteps(route, c, lang), { title: follow, text: meetingSentence(plan.meeting, sky, hasZenith, lang), at: 'meeting' as StepAnchor }];
   return { steps: steps.map((s, i) => ({ ...s, number: i + 1 })) };
 }
 
 /** Fallback when no written route fits the moment. */
 export const BAND_FALLBACK = 'Such einen blassen, grauen Streifen hoch am Himmel, weg vom hellen Horizont. Schau knapp daneben, dann wird er deutlicher.';
 
+/** The fallback in a language. */
+export const bandFallback = (lang: Lang): string => (lang === 'en' ? ROUTE_WORDS_EN.fallback : BAND_FALLBACK);
+
 /**
  * The steps of the Milky Way card at a moment: the written route for the compass direction with the most band above
  * 15° (or „Über dir“ when only that fits), each step as one sentence pair, ending at the meeting point.
  */
-export function milkyWaySteps(place: GeoPoint, at: Date): string[] | null {
+export function milkyWaySteps(place: GeoPoint, at: Date, lang: Lang = 'de'): string[] | null {
   const sky = skyAt(place, at);
   const samples = bandSamples(sky);
   const meeting = meetingPoint(sky);
@@ -196,17 +241,17 @@ export function milkyWaySteps(place: GeoPoint, at: Date): string[] | null {
   for (const dir of ranked) {
     const route = compassRouteFor(dir.id, sky);
     if (route) {
-      offer = { id: dir.id, name: dir.name, route };
+      offer = { id: dir.id, name: compass(dir.id, lang).name, route };
       break;
     }
   }
   if (!offer && bandNearZenith(samples)) {
     const zenith = zenithRouteFor(meeting);
-    offer = zenith ? { id: 'zenit', name: 'Über dir', route: zenith } : null;
+    offer = zenith ? { id: 'zenit', name: lang === 'en' ? ROUTE_WORDS_EN.overhead : 'Über dir', route: zenith } : null;
   }
   if (!offer) {
     return null;
   }
-  const filled = fillRoute(offer, { start: at, meeting, offers: [offer] }, sky, '');
+  const filled = fillRoute(offer, { start: at, meeting, offers: [offer] }, sky, '', lang);
   return filled.steps ? filled.steps.map((s) => `${s.title} ${s.text}`) : null;
 }

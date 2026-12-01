@@ -13,9 +13,10 @@ import {
 import { ExplorationProgress } from '../core/exploration-progress';
 import { HomeLayout } from '../core/layout-mode';
 import { ModuleId } from '../core/models';
-import { SKY_HEIGHT, SKY_MODULES, SKY_WIDTH, SkyModule, WIDE_PREVIEW_ANCHOR } from './data/modules';
+import { SKY_HEIGHT, SKY_MODULES, skyModules, SKY_WIDTH, SkyModule, WIDE_PREVIEW_ANCHOR } from './data/modules';
 import { Size, previewPlacement } from './data/preview-placement';
 import { bandCloud, bandGeometry, connectorLine, toRegion, widePreviewPosition } from './data/wide-sky';
+import { Language } from '../core/language';
 import { ModulePreview } from './module-preview';
 
 /** Bottom of the greeting area in sky units; the phone preview avoids covering it when it can. */
@@ -121,6 +122,7 @@ interface StarView {
 })
 export class ModuleConstellation {
   private readonly progress = inject(ExplorationProgress);
+  private readonly lang = inject(Language).current;
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly starButtons = viewChildren<ElementRef<HTMLButtonElement>>('starButton');
 
@@ -137,7 +139,7 @@ export class ModuleConstellation {
     const explored = this.progress.exploredIds();
     const selected = this.selected();
     const wide = this.wide();
-    return SKY_MODULES.map((module) => {
+    return skyModules(this.lang()).map((module) => {
       const isSelected = module.id === selected;
       const x = wide ? module.wide.x : module.x / SKY_WIDTH;
       const y = wide ? module.wide.y : module.y / SKY_HEIGHT;
@@ -155,7 +157,7 @@ export class ModuleConstellation {
     });
   });
 
-  private readonly selectedModule = computed(() => SKY_MODULES.find((m) => m.id === this.selected()) ?? null);
+  private readonly selectedModule = computed(() => skyModules(this.lang()).find((m) => m.id === this.selected()) ?? null);
 
   protected readonly placement = computed(() => {
     const module = this.selectedModule() ?? SKY_MODULES[0];

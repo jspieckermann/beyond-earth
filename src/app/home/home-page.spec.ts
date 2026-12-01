@@ -5,7 +5,11 @@ import { NightMode } from '../core/night-mode';
 import { DESKTOP_QUERY, MATCH_MEDIA, TABLET_QUERY } from '../core/layout-mode';
 import { SavedMoments } from '../core/saved-moments';
 import { TonightService } from '../core/tonight';
+import { catalogProblems } from '../core/catalog-check';
+import { Language } from '../core/language';
+import { MODULE_TEXT } from './data/modules';
 import { HomePage } from './home-page';
+import { HOME_TEXT } from './i18n';
 
 describe('HomePage', () => {
   let fixture: ComponentFixture<HomePage>;
@@ -34,11 +38,34 @@ describe('HomePage', () => {
     expect(el.textContent).toContain('Mittwoch, 18. November');
   });
 
+  it('speaks English when the app does: date, greeting, stars, card and actions', async () => {
+    await render();
+    TestBed.inject(Language).set('en');
+    await fixture.whenStable();
+    expect(el.querySelector('.date')?.textContent).toBe('Wednesday 18 November');
+    expect(el.querySelector('.brand')?.textContent).toBe('Experience the Milky Way');
+    expect(el.querySelector('.greeting')?.textContent).not.toMatch(/[0-9]/);
+    expect(el.querySelector('a[aria-label="Settings"]')).not.toBeNull();
+    expect(star('B')?.getAttribute('aria-label')).toBe('Travelling at the speed of light');
+    expect(el.textContent).toContain('Where are you tonight?');
+    expect(el.textContent).toContain('The journey');
+    star('B')?.click();
+    await fixture.whenStable();
+    expect(el.querySelector('app-module-preview h2')?.textContent).toBe('Travelling at the speed of light');
+    expect(el.querySelector('app-module-preview a')?.textContent).toContain('Dive in');
+    document.documentElement.lang = 'de';
+  });
+
+  it('has complete texts in both languages', () => {
+    expect(catalogProblems(HOME_TEXT)).toEqual([]);
+    expect(catalogProblems(MODULE_TEXT)).toEqual([]);
+  });
+
   it('shows exactly one greeting line without digits', async () => {
     await render();
     const greetings = el.querySelectorAll('.greeting');
     expect(greetings).toHaveLength(1);
-    expect(greetings[0].textContent).not.toMatch(/\d/);
+    expect(greetings[0].textContent).not.toMatch(/[0-9]/);
   });
 
   it('renders all sections', async () => {

@@ -1,6 +1,6 @@
 ## Why
 
-Modul A shows how far away everything is and Modul B how long we would need to get there. Neither turns the direction around: the light travels to us, and because it takes time, every look at the sky is a look into the past. Modul D "Licht als Zeitmaschine" makes that personal with the user's own birth star and a calm ladder of light ages from the Moon to the oldest light there is. It belongs to the guided journey's fourth act, "Verstehen". The concept was refined on 27 Nov 2026 (`concepts/Modul D Licht als Zeitmaschine.md`) and reviewed the same day as the canvas mockup "Mockup Modul D: Licht als Zeitmaschine". The home-screen star still leads to a placeholder page.
+Modul A shows how far away everything is and Modul B how long we would need to get there. Neither turns the direction around: the light travels to us, and because it takes time, every look at the sky is a look into the past. Modul D "Licht als Zeitmaschine" makes that personal with the user's own birth star and a calm ladder of light ages from the Moon to the oldest light there is. It belongs to the guided journey's fourth act, "Verstehen". The concept was refined on 27 Nov 2026 (`concepts/Module D Light as a Time Machine.md`) and reviewed the same day as the canvas mockup "Mockup Modul D: Licht als Zeitmaschine". The home-screen star still leads to a placeholder page.
 
 ## What Changes
 

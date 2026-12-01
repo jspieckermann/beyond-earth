@@ -1,6 +1,8 @@
+**Deutsch** · [English](#module-d-light-as-a-time-machine)
+
 # Modul D: Licht als Zeitmaschine
 
-Nov 27, 2026 · @Joerg · Verfeinerung von Modul D aus „Konzept Die Milchstrasse erleben“
+Nov 27, 2026 · @Joerg · Verfeinerung von Modul D aus „Concept Experience the Milky Way“
 
 ## Ziel und Rolle im Erlebnis
 
@@ -218,7 +220,7 @@ Die Hauptreise dauert ca. 2–3 Minuten. „Weiter“ meldet der Hauptreise nur,
 - [ ] **Epsilon Eridani:** Mit 10,5 Lichtjahren liegt er zwischen Sirius und Prokyon und ist von Mitteleuropa aus mit blossem Auge zu sehen (Helligkeit 3,7, ähnlich wie Tau Ceti). Soll er in die Liste? Dafür bräuchte es auch eine Sternbildfigur für Eridanus.
 - [ ] **Unter 8 Jahren:** Ist „Dein Licht ist noch unterwegs“ für kleine Kinder verständlich, oder besser ein naher Stern mit dem ehrlichen Satz „als du … warst“?
 - [ ] **Andere Regionen:** Die Liste ist für Mitteleuropa gewählt. Von der Südhalbkugel aus gäbe es bessere Geburtssterne (Alpha Centauri, Achernar, Canopus).
-- [ ] **Ereignisse:** Sollen die Momente in der Lichtleiste zur Sprache der Nutzer passen (etwa „die Mauer fällt“ nur auf Deutsch), oder weltweit verständlich sein? Das betrifft die Mehrsprachigkeit.
+- [ ] **Ereignisse:** Sollen die Momente in der Lichtleiste zur Sprache der Nutzer passen (etwa „die Mauer fällt“ nur auf Deutsch), oder weltweit verständlich sein? Das betrifft die Mehrsprachigkeit. Die englische Fassung sagt vorerst „the Berlin Wall fell“.
 
 **Zahlen für die Fachprüfung**
 
@@ -245,3 +247,255 @@ Die Hauptreise dauert ca. 2–3 Minuten. „Weiter“ meldet der Hauptreise nur,
 | Zentrum ↔ Handabdrücke in Höhlen (Gargas, Cosquer, ca. 27.000 J) | Formulierung prüfen |
 | Grosse Magellansche Wolke ↔ Homo sapiens nur in Afrika | |
 | Andromeda ↔ erste Steinwerkzeuge der Gattung Homo (ca. 2,6 Mio. J) | Lomekwi ist mit 3,3 Mio. J älter; Formulierung prüfen |
+
+---
+
+[Deutsch](#modul-d-licht-als-zeitmaschine) · **English**
+
+# Module D: Light as a time machine
+
+27 Nov 2026 · @Joerg · refinement of Module D from "Concept Experience the Milky Way"
+
+## Goal and role in the experience
+
+Module A shows how far away everything is, Module B how long we would need to get there. Module D turns the direction around: we do not travel, the light travels to us. And because it takes time on the way, every look up is a look into the past. Users find their own birth star and then see on a ladder when the light of the things in the sky set off and what happened on Earth at that time.
+
+- **Place in the main journey:** Act 4 "Understanding", after counting stars (E) and before the unseen (F).
+- **Place on the home screen:** the fifth star along the band, between "Counting stars" and "The unseen". Its line in the preview reads: *"Your birth star is waiting for you."*
+- **On its own:** the module is only reached via the home screen and the main journey. There are no links from other modules to here and no links from here to other modules.
+- **Learning goal:** after the module, users can repeat a sentence like: "The light of Arcturus takes 37 years to reach us. When I see it today, I see it as it was when the Berlin Wall fell."
+- **Feeling at the end:** a personal connection to a star. And the quiet wonder that the sky has no present, but many different pasts.
+- **Teaching core:** translating into time, and personal connection. Light-years become years of life and moments in history.
+
+## The idea in one sentence
+
+*"In the year you were born, a ray of light set off. Today it has arrived."*
+
+## Structure: one calm page
+
+Like Module C, the module is a single page with an introduction and two sections. There are no scenes and no buttons to click on. Nothing moves by itself.
+
+1. **Introduction** at the very top: explains in a few sentences why every look at the stars is a look into the past.
+2. **"Your birth star":** the year of birth and the star.
+3. **"The ladder of light"** below: a vertical ladder that you scroll down. Each station is a thing in the sky, sorted by how long its light was on its way. The further you scroll, the older the light.
+
+- **Phone and tablet:** both sections one below the other.
+- **Desktop and tablet in landscape:** the introduction across the full width, below it "Your birth star" on the left and in view while scrolling, the ladder of light on the right. If the left column is taller than the window, it first scrolls along to its end and then stays.
+- **At the end of the page:** the sentence *"No one can see further back."* Back goes via "Back to the sky" at the top left.
+
+## Introduction
+
+The idea behind the module is not obvious to laypeople: that we do not see the stars as they are now, but as they were when their light set off. The introduction explains this before anything else comes, without technical terms and without numbers except the one second to the Moon.
+
+- **Sentence, large:** *"When you see a star, you do not see it as it is now. You see it as it once was."*
+- **Explanation:** light is fast, but its journey takes time. From the Moon to you it travels for just over a second, from the stars for years, centuries or much longer still. So the light arriving in your eye right now set off a long time ago.
+- **Picture for it:** it is like a letter that was a long time on its way: it tells you how things were with the sender when it was sent. Every look at the stars is a look into the past.
+
+## Section "Your birth star"
+
+### Without a year of birth
+
+- **Sentence:** *"Somewhere in the sky there is a star whose light is exactly as old as you."*
+- **Input:** a field "Your year of birth", the same as in Module A. Whoever has already entered a year there sees the star at once.
+- **Note below, small:** *"Your year of birth stays on this device."*
+- Without an input the section shows an example, so that the page does not look empty: Arcturus with *"The light arriving from Arcturus today set off around 1990, shortly after the Berlin Wall fell."*
+
+### With a year of birth
+
+From top to bottom:
+
+1. **The constellation** as a fine line drawing, the birth star in it with a warm glow.
+2. **Name of the star,** large: *Arcturus*
+3. **The sentence,** depending on the difference between age and light time (see rules of calculation):
+
+| Case | Sentence for users |
+| --- | --- |
+| Light time and age are at most 1 year apart | *"In the year you were born, a ray of light set off from Arcturus. Today it has arrived."* |
+| The light is younger than you | *"The light arriving from Pollux today set off when you were 2 years old."* |
+| The light is older than you | *"The light arriving from Pollux today set off 3 years before you were born. It was already on its way to you before you existed."* |
+| Younger than 8 years | *"Your light is still on its way. In 2030, the light from Sirius that set off when you were born will arrive."* |
+
+4. **The number with it,** smaller: *37 light-years away · in the constellation Boötes*
+5. **Outlook:** *"Your birth star moves with you. With every birthday it lies one light-year further out."* If the star changes next year, below it reads: *"Next year: Capella."*
+6. **The year of birth** in the field, with "Forget" next to it.
+7. **"Share a picture"** (see sharing).
+8. **"How do we know this?"** directly below. It is the only one in the module and also covers the ladder of light (see layer of facts).
+
+### The birth stars
+
+The selection consists of stars that can be found with the naked eye from Central Europe. Stars that also appear in "Tonight" take precedence. The values are rounded and go to the subject review.
+
+| Star | Light-years | Constellation | Easy to see in the evening (Central Europe) | Difficulty | In "Tonight" |
+| --- | --- | --- | --- | --- | --- |
+| Sirius | 8.6 | Canis Major | December to March | Easy | yes |
+| Procyon | 11.5 | Canis Minor | January to April | Easy | |
+| Tau Ceti | 11.9 | Cetus | October to December, low in the south | Takes practice | |
+| Altair | 16.7 | Aquila | July to October | Easy | yes, Summer Triangle |
+| Achird (Eta Cassiopeiae) | 19.4 | Cassiopeia | all year | Takes practice | in the W of Cassiopeia |
+| Vega | 25 | Lyra | almost all year, high in summer | Easy | yes, Summer Triangle |
+| Fomalhaut | 25 | Piscis Austrinus | September to November, low in the south | Easy | |
+| Pollux | 34 | Gemini | December to April | Easy | |
+| Denebola | 36 | Leo | March to June | Easy | |
+| Arcturus | 37 | Boötes | April to August | Easy | yes |
+| Capella | 43 | Auriga | almost all year, high in winter | Easy | yes |
+| Rasalhague | 49 | Ophiuchus | June to September | Easy | |
+| Castor | 51 | Gemini | December to April | Easy | |
+| Caph | 55 | Cassiopeia | all year | Easy | in the W of Cassiopeia |
+| Megrez | 58 | Ursa Major | all year | Easy | in the Plough |
+| Aldebaran | 65 | Taurus | November to March | Easy | |
+| Hamal | 66 | Aries | October to February | Easy | |
+| Regulus | 79 | Leo | March to June | Easy | |
+| Merak | 80 | Ursa Major | all year | Easy | in the Plough |
+| Alioth | 83 | Ursa Major | all year | Easy | in the Plough |
+| Mizar | 83 | Ursa Major | all year | Easy | in the Plough |
+| Algol | 90 | Perseus | October to March | Easy | |
+| Alpheratz | 97 | Andromeda | September to January | Easy | signpost to the Andromeda Galaxy |
+| Ruchbah | 99 | Cassiopeia | all year | Easy | in the W of Cassiopeia |
+| Alkaid | 104 | Ursa Major | all year | Easy | in the Plough |
+| Dubhe | 123 | Ursa Major | all year | Easy | in the Plough |
+
+So for every age from 8 to 126 years there is a star at most 9 light-years away from it. Up to 60 years it is at most 4. Where the list has gaps, the honest sentence ("when you were 2 years old") takes up the difference.
+
+## Section "The ladder of light"
+
+A vertical ladder. On the left a fine line runs along, with a dot for each station. Quiet subheadings divide the ladder: *Seconds and minutes, Days, Years, Centuries, Millennia, Millions of years, Billions of years*. The spacing is not to scale, otherwise the Moon and the Big Bang would not fit on the same page. Each station has:
+
+- **Time,** large: *37 years*
+- **Name and picture:** a small, calm picture. Stars, the Moon, the Sun, Jupiter, h and χ Persei and the centre of the Milky Way are drawn as a point or glow in their colour. Voyager 1, the Large Magellanic Cloud, the Andromeda Galaxy, JADES-GS-z14-0 and the microwave background show the same photos as in Module A, with a small line on source and licence. The photos only load while scrolling.
+- **Sentence**
+- **"When this light set off:"** a moment on Earth
+
+### The stations
+
+| On its way for | Thing in the sky | Sentence | When this light set off |
+| --- | --- | --- | --- |
+| 1.3 seconds | Moon | *"You see the Moon as it was one breath ago."* | just now |
+| 8 minutes 20 seconds | Sun | *"If the Sun went out now, we would only notice eight minutes later."* | Eight minutes ago. Hardly anything is as fresh as sunlight. |
+| about 43 minutes | Jupiter | *"The light from Jupiter takes as long as a school lesson."* | between 35 and 52 minutes ago, depending on where the planets stand |
+| almost 1 day | Voyager 1 | *"A radio message from Voyager 1 travels for almost a whole day."* | yesterday. At the end of 2026, Voyager 1 becomes the first thing people have built to be one light-day away from us. |
+| just over 4 years | Alpha Centauri | *"Our nearest neighbours. Their light is a few years old."* | 2022. Not visible from Central Europe, only from further south. |
+| 8.6 years | Sirius | *"The brightest star in the sky. Its light set off when you were eight years younger."* | 2018 |
+| ← Your birth star | | inserted at its place, highlighted | |
+| ── Your life begins ── | | a fine line (see below) | |
+| 37 years | Arcturus | *"An orange giant in the spring sky."* | around 1990, shortly after the Berlin Wall fell |
+| 65 years | Aldebaran | *"The red eye of the Bull."* | 1961. Yuri Gagarin becomes the first person in space. |
+| about 430 years | Polaris | *"It stands still while the sky turns around it."* | around 1600. A little later, Galileo points a telescope at the sky for the first time. |
+| about 860 years | Rigel | *"The blue foot of Orion."* | in the High Middle Ages. Barbarossa is emperor. |
+| about 2,600 years | Deneb | *"One of the most luminous stars you can see with the naked eye."* | In ancient Greece, Thales asks what the world is made of. |
+| about 7,500 years | Double Cluster h and χ Persei | *"Two hazy patches side by side, each made of hundreds of stars."* | In Central Europe, the first farmers build their longhouses. |
+| about 26,000 years | Centre of the Milky Way | *"This light set off when people painted their hands on cave walls."* | In the middle of the last ice age. In Europe, people hunt mammoths. |
+| about 160,000 years | Large Magellanic Cloud | *"A small galaxy that accompanies the Milky Way."* | Our species lives only in Africa. Not visible from Central Europe, only further south. |
+| about 2.5 million years | Andromeda Galaxy | *"The oldest light you can see with the naked eye."* | The first humans chip tools from stone. |
+| about 13.5 billion years | JADES-GS-z14-0 | *"We see it as it was shortly after the Big Bang."* | The Earth will not exist for a long time yet. Nor will the Sun. |
+| about 13.8 billion years | Cosmic microwave background | *"The oldest light there is."* | There are no stars yet. |
+
+Voyager 1, the Large Magellanic Cloud, the Andromeda Galaxy and the last two stations are the same places as in Module A, with the same pictures. So users recognise them.
+
+### The life line
+
+If a year of birth is known, a fine line runs across the ladder at the right place: *"Your life begins · 1989"*. All light above it set off after your birth, all light below it before. The birth star stands directly at the line. Without a year of birth the line is missing, and the birth star does not appear in the ladder.
+
+### What the sky sees of us
+
+At Arcturus, Polaris and the Andromeda Galaxy there is a small reversal that can be opened: *"And the other way round: someone standing on Arcturus today and looking at the Earth through a giant telescope would see the Earth of 1989."* The year at Arcturus is calculated from the current year (current year minus 37). At Polaris: *"… would see the Earth of around 1600."* At Andromeda: *"… would see no people. Only the first ones, working stones."*
+
+## Layer of facts
+
+The module has a single "How do we know this?", directly below "Share a picture". It explains both sections, first the birth star, then the ladder of light. Below are the sources: the star positions from the Yale Bright Star Catalogue and the photographs as in Module A, credited below each picture. Two separate links (one at the birth star, one below the ladder of light) were merged after the first test (29 Nov 2026).
+
+- **Your birth star:**
+  - A light-year is the distance light travels in one year, about 9.46 trillion kilometres. So a star 37 light-years away sends us light that is 37 years old.
+  - The distances of nearby stars are measured by parallax: like a thumb in front of your face that jumps when you close one eye and then the other, nearby stars shift a tiny bit against the distant ones over the course of a year. The Gaia satellite has measured this for almost two billion stars.
+  - For the stars on the list, the measurements are mostly accurate to one light-year or better. That is why the application says "about" and works only with the year of birth, not the birthday.
+  - Light is the fastest thing there is. No message from a star can reach us any faster.
+  - Your year of birth stays on this device. It is the same one used for your age on other planets in "The journey outwards"; "Forget" deletes it for both.
+- **The ladder of light:**
+  - For some stars the distance is uncertain, especially Deneb (between about 1,500 and 2,600 light-years) and Polaris (between about 320 and 450). The ladder shows the most commonly used value.
+  - "The star may have died long ago": for the stars you can see with the naked eye, this is almost never the case. They live for millions to billions of years, and their light is at most a few thousand years old.
+  - The times on Earth are rounded textbook values. "When this light set off" means: at about that time.
+  - The centre of the Milky Way lies behind thick dust. Its visible light never reaches us at all, only infrared, radio waves and X-rays.
+  - For the most distant places, the time shown is how long the light was on its way. Today these places are much further away, because the universe expanded along the way (as in Module A).
+  - Voyager 1 is not a star. The station shows how slow everything is that we have built ourselves.
+
+## Rules of calculation
+
+- **Light time:** within the Milky Way and the Local Group, the light time in years equals the distance in light-years. For the distant places in the universe, the light time applies, not today's distance.
+- **Age:** current year minus year of birth. The birthday is not asked for.
+- **Birth star:** the star on the list whose distance is closest to the age. In a tie, first the star from "Tonight" wins, then the brighter one (Vega before Fomalhaut).
+- **Sentence:** if age and distance are at most 1 year apart, "in the year you were born" applies. Otherwise the sentence states the rounded difference. Under 8 years, Sirius counts as "still coming", with the year of birth plus 9.
+- **"When this light set off":** current year minus light time, suitably rounded (years, decades, centuries, millennia).
+
+## Two versions: main journey and free exploration
+
+| Version | Birth star | Ladder of light | Layer of facts | End |
+| --- | --- | --- | --- | --- |
+| Free exploration | with outlook and sharing | all stations, with subheadings, life line and reversals | as a link below "Share a picture" | *"No one can see further back."*, back via "Back to the sky" |
+| Main journey | Introduction in a short version. The year of birth is asked for and can be skipped. Without a year, Arcturus is shown as an example. | four stations: Sun, birth star (without a year Arcturus), centre of the Milky Way, Andromeda Galaxy | only as a small info symbol on the birth-star card | *"And some light never reaches us. The dust swallows it."* and "Continue" |
+
+The main journey takes about 2–3 minutes. "Continue" only tells the main journey that this part is finished. What comes next is decided by the main journey, not by the module. The module counts as explored as soon as the birth star has been shown or the ladder has been scrolled down to the Andromeda Galaxy.
+
+## Picture, silence and haptics
+
+- **Picture:** dark and calm, in the style of Module C. The photos are only loaded while scrolling. The birth star gets a fine, warm glow.
+- **No sound:** like the whole application, the module is silent.
+- **Haptics (mobile devices):** a light pulse when the birth star appears, and one when the life line passes through the middle of the screen. Nothing else. Can be switched off.
+- **Reduced motion:** the glow of the birth star is still, nothing fades in.
+
+## Personal connection and sharing
+
+- **Year of birth:** voluntary, stored only on the device, shared with Module A. Next to the field it can be deleted again with "Forget".
+- **Picture card:** at the top the star with its constellation, below it *"My birth star: Arcturus."* and in a paragraph of its own *"The light arriving from it today set off in the year I was born."* The card contains neither the year of birth nor the age. The constellation is drawn on the device, below it in small print *"Star positions: Yale Bright Star Catalogue"*. The file is named after the star, for example *birth-star-arcturus.png*.
+
+## Accessibility
+
+- The year of birth is a normal number field with a visible label. Errors are explained at the field (*"Please enter a year between 1900 and 2026."*).
+- The sentence about the birth star is announced once when it appears or changes.
+- The ladder of light is an ordered list with a heading per station. The scale on the left is pure decoration and hidden from screen readers. The life line can be read as a list item.
+- All photos have a text alternative that says what can be seen (*"A bright orange point above dark trees."*).
+- All contrasts meet WCAG AA, also in night mode.
+
+## Deliberately not planned
+
+- **Links to and from other modules:** no entries from Module A (Local Group) or Module B (distant destinations) and no branch to Module F (dust in front of the centre). The module stands on its own (27 Nov 2026).
+- **A pointer to "Tonight":** where the birth star stands tonight, with a link there. It was removed after the first mockup (27 Nov 2026).
+- **"Another year":** a field for any year, for example that of the children or grandparents. Also removed after the first mockup.
+- **An animation of the ray of light** flying to the Earth in real time. It would either be too slow to show anything or too fast to be honest.
+- **A rotatable star map.** "Tonight" shows the real sky.
+- **A countdown to the next birth star.** It does not fit the calm tone. The sentence "Next year: …" is enough.
+
+## Open questions and subject review
+
+**Open questions**
+
+- [x] **Asking for the year of birth:** both modules ask for it. It is one shared value; whoever enters it once is never asked again.
+- [x] **Pictures:** the birth star appears in a constellation drawn in a uniform style. In the ladder, the stars are drawn as calm points; only the places from Module A have photos. Naked-eye photos for all stations remain a later extension.
+- [ ] **Epsilon Eridani:** at 10.5 light-years it lies between Sirius and Procyon and can be seen with the naked eye from Central Europe (magnitude 3.7, similar to Tau Ceti). Should it be on the list? That would also need a constellation figure for Eridanus.
+- [ ] **Under 8 years:** is "Your light is still on its way" understandable for small children, or is a nearby star with the honest sentence "when you were …" better?
+- [ ] **Other regions:** the list is chosen for Central Europe. From the southern hemisphere there would be better birth stars (Alpha Centauri, Achernar, Canopus).
+- [ ] **Events:** should the moments in the ladder of light match the users' language (such as "the Wall falls" only in German), or be understandable worldwide? This concerns multilingualism. For now the English version says "the Berlin Wall fell".
+
+**Numbers for the subject review**
+
+| Value | Note |
+| --- | --- |
+| Moon 1.3 s, Sun 8 min 20 s | average distances |
+| Jupiter 35–52 min | depending on position, "about 43 min" as the average |
+| Voyager 1 reaches one light-day at the end of 2026 (about 173 AU) | according to NASA JPL; check the date |
+| Alpha Centauri 4.37 ly, Proxima 4.24 ly | as in Module A |
+| Distances of the birth stars | Hipparcos/Gaia; check Megrez, Alioth, Mizar, Alkaid, Dubhe in particular |
+| Polaris about 430 ly | disputed, 320–450 ly |
+| Rigel about 860 ly | ± about 80 ly |
+| Deneb about 2,600 ly | strongly disputed, 1,500–2,600 ly |
+| h and χ Persei about 7,500 ly | |
+| Centre of the Milky Way about 26,000 ly | as in Module C; GRAVITY: about 26,700 ly |
+| Large Magellanic Cloud about 160,000 ly, Andromeda about 2.5 million ly | as in Module A |
+| JADES-GS-z14-0 light time about 13.5 billion y, microwave background about 13.8 billion y | light time, not today's distance |
+| Arcturus 37 ly ↔ fall of the Wall 1989 | light 2026 minus 36.7 y ≈ 1990 |
+| Aldebaran 65 ly ↔ Gagarin 1961 | |
+| Polaris ↔ Galileo's telescope 1609 | "a little later" |
+| Rigel ↔ Barbarossa (emperor 1155–1190) | |
+| Deneb ↔ Thales (about 624–546 BC) | depends on the uncertain distance |
+| h and χ Persei ↔ Linear Pottery culture from about 5,500 BC | |
+| Centre ↔ hand prints in caves (Gargas, Cosquer, about 27,000 y) | check the wording |
+| Large Magellanic Cloud ↔ Homo sapiens only in Africa | |
+| Andromeda ↔ first stone tools of the genus Homo (about 2.6 million y) | Lomekwi is older at 3.3 million y; check the wording |

@@ -1,3 +1,6 @@
+import { perLanguage } from '../../core/i18n';
+import { Lang } from '../../core/language';
+import { BIRTH_STAR_EN } from './data.en';
 import { FigureId } from './figures';
 
 /** A star that can be someone's birth star: found with the naked eye from Central Europe. */
@@ -48,6 +51,14 @@ export const BIRTH_STARS: readonly BirthStar[] = [
 /** The star shown as the example without a birth year, and in the main journey without one. */
 export const EXAMPLE_STAR_ID = 'arktur';
 
-export function findBirthStar(id: string): BirthStar {
-  return BIRTH_STARS.find((s) => s.id === id) as BirthStar;
+/** The name and constellation of a birth star in one language. */
+export type BirthStarText = Pick<BirthStar, 'name' | 'constellation'>;
+
+/** The birth stars with their names in a language. */
+export const birthStars = perLanguage((lang): readonly BirthStar[] =>
+  lang === 'de' ? BIRTH_STARS : BIRTH_STARS.map((s) => ({ ...s, ...BIRTH_STAR_EN[s.id] })),
+);
+
+export function findBirthStar(id: string, lang: Lang = 'de'): BirthStar {
+  return birthStars(lang).find((s) => s.id === id) as BirthStar;
 }

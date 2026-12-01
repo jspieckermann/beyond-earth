@@ -275,3 +275,20 @@ test.describe('Modul A: Die Reise nach draussen', () => {
     expect(await page.evaluate(() => (window as unknown as { geo: number }).geo)).toBe(0);
   });
 });
+
+test('hides the settings while a close-up is open, and shows them again afterwards', async ({ page }) => {
+  await page.goto('/module/reise-nach-draussen');
+  const settings = page.getByRole('link', { name: 'Einstellungen', exact: true });
+  await expect(settings).toBeVisible();
+  const nav = page.getByRole('navigation', { name: 'Massstab' });
+  const toggle = nav.getByRole('button', { name: 'Stufen' });
+  if ((await toggle.count()) > 0) {
+    await toggle.click();
+  }
+  await nav.getByRole('button', { name: 'Sonnensystem', exact: true }).click();
+  await page.getByRole('button', { name: 'Mars ansehen' }).click();
+  await expect(page.getByRole('dialog', { name: 'Mars' })).toBeVisible();
+  await expect(settings).toHaveCount(0);
+  await page.getByRole('button', { name: 'Zurück zum Sonnensystem' }).click();
+  await expect(settings).toBeVisible();
+});

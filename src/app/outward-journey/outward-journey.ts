@@ -15,8 +15,11 @@ import { RouterLink } from '@angular/router';
 import { ExplorationProgress } from '../core/exploration-progress';
 import { LayoutMode } from '../core/layout-mode';
 import { Haptics } from '../core/haptics';
+import { COMMON } from '../core/i18n';
+import { Lang, Language, localized } from '../core/language';
+import { MODULE_TEXT } from '../home/data/modules';
 import { findBody, isBodyId } from './data/planets';
-import { STAGES } from './data/stages';
+import { STAGES, stages } from './data/stages';
 import { ZoomState } from './engine/zoom-state';
 import { keyIntent } from './input/zoom-input';
 import { JourneyUi, JourneyVariant } from './journey-ui';
@@ -26,7 +29,7 @@ import { CreditsDialog } from './ui/credits-dialog';
 import { DistanceReadout } from './ui/distance-readout';
 import { EarthMarker } from './ui/earth-marker';
 import { FactSheet, FactSheetContent } from '../core/fact-sheet';
-import { CREDITS, CREDIT_KIND_LABEL, CreditId } from './data/credits';
+import { CREDIT_KIND_LABELS, CreditId, credits } from './data/credits';
 import { JourneyEnd } from './ui/journey-end';
 import { ScaleBar } from './ui/scale-bar';
 import { StageText } from './ui/stage-text';
@@ -34,8 +37,9 @@ import { PlanetCloseup } from './ui/planet-closeup';
 import { ShareCardDialog } from '../core/share-card-dialog';
 
 /** The credit lines under the facts: kind and source of each picture. */
-function sourcesOf(ids: readonly CreditId[]): FactSheetContent['sources'] {
-  return ids.map((id) => ({ kind: CREDIT_KIND_LABEL[CREDITS[id].kind], source: CREDITS[id].source }));
+function sourcesOf(ids: readonly CreditId[], lang: Lang): FactSheetContent['sources'] {
+  const all = credits(lang);
+  return ids.map((id) => ({ kind: CREDIT_KIND_LABELS[lang][all[id].kind], source: all[id].source }));
 }
 
 /**
@@ -89,20 +93,24 @@ export class OutwardJourney {
 
   protected readonly planet = computed(() => {
     const id = this.ui.planet();
-    return id ? findBody(id, STAGES[untracked(() => this.zoom.nearest())].id) : null;
+    return id ? findBody(id, STAGES[untracked(() => this.zoom.nearest())].id, this.lang()) : null;
   });
 
   /** Facts of the open planet, or of the stage the view rests at. */
+  private readonly lang = inject(Language).current;
+  protected readonly common = localized(COMMON);
+  protected readonly title = computed(() => MODULE_TEXT[this.lang()].A.title);
+
   protected readonly facts = computed<FactSheetContent>(() => {
     const planet = this.planet();
     if (planet) {
-      return { kicker: planet.name, facts: planet.facts, sources: sourcesOf([planet.credit]) };
+      return { kicker: planet.name, facts: planet.facts, sources: sourcesOf([planet.credit], this.lang()) };
     }
-    const stage = STAGES[this.zoom.restingStage() ?? this.zoom.nearest()];
+    const stage = stages(this.lang())[this.zoom.restingStage() ?? this.zoom.nearest()];
     return {
       kicker: stage.title,
       facts: stage.facts,
-      sources: sourcesOf(stage.credits),
+      sources: sourcesOf(stage.credits, this.lang()),
       branches: this.ui.isExplore() ? stage.factBranches : undefined,
     };
   });

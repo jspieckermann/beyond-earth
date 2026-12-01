@@ -1,4 +1,7 @@
+import { formatNumber } from '../../core/format';
+import { Lang } from '../../core/language';
 import { BirthStar } from '../data/birth-stars';
+import { TIME_MACHINE_TEXT } from '../i18n';
 import { Station, StationPicture, UnitGroup } from '../data/stations';
 import { reversalYear } from './light';
 
@@ -36,9 +39,10 @@ export interface LadderOptions {
   readonly units: boolean;
   readonly lifeLine: boolean;
   readonly reversals: boolean;
+  /** The language of the texts built here (default German). */
+  readonly lang?: Lang;
 }
 
-const NUMBER = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 });
 
 function unitOf(years: number): UnitGroup {
   return years < 100 ? 'Jahre' : 'Jahrhunderte';
@@ -48,7 +52,7 @@ function stationRow(station: Station, options: LadderOptions, birth: boolean): L
   const reversal = !options.reversals || !station.reversal
     ? null
     : station.reversal === 'year'
-      ? `„Und andersherum: Wer heute auf ${station.name} stünde und mit einem riesigen Fernrohr zur Erde schaute, sähe die Erde von ${reversalYear(options.year, station.years)}.“`
+      ? TIME_MACHINE_TEXT[options.lang ?? 'de'].ladder.reversalYear(station.name, reversalYear(options.year, station.years))
       : station.reversal;
   return {
     kind: 'entry',
@@ -66,17 +70,18 @@ function stationRow(station: Station, options: LadderOptions, birth: boolean): L
 }
 
 /** The birth star as an entry of its own, where it is not one of the stations. */
-function birthRow(star: BirthStar, year: number): LadderRow {
+function birthRow(star: BirthStar, year: number, lang: Lang): LadderRow {
+  const t = TIME_MACHINE_TEXT[lang].ladder;
   return {
     kind: 'entry',
     id: star.id,
     years: star.lightYears,
-    time: `${NUMBER.format(star.lightYears)} Jahre`,
+    time: t.years(formatNumber(lang, star.lightYears, { maximumFractionDigits: 1 })),
     name: star.name,
-    sentence: `„Dein Stern im Sternbild ${star.constellation}.“`,
-    then: `um ${reversalYear(year, star.lightYears)}.`,
+    sentence: t.birthSentence(star.constellation),
+    then: t.birthThen(reversalYear(year, star.lightYears)),
     picture: { kind: 'glow', shape: 'point', color: '#ffe2b0', size: 10 },
-    alt: `${star.name}, ein heller Punkt im Sternbild ${star.constellation}.`,
+    alt: t.birthAlt(star.name, star.constellation),
     birth: true,
     reversal: null,
   };
@@ -96,7 +101,7 @@ export function ladderRows(stations: readonly Station[], options: LadderOptions)
     years: s.years,
   }));
   if (birth && !merged) {
-    entries.push({ row: birthRow(birth.star, options.year), unit: unitOf(birth.star.lightYears), years: birth.star.lightYears });
+    entries.push({ row: birthRow(birth.star, options.year, options.lang ?? 'de'), unit: unitOf(birth.star.lightYears), years: birth.star.lightYears });
     entries.sort((a, b) => a.years - b.years);
   }
   const rows: LadderRow[] = [];

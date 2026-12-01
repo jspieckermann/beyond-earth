@@ -12,12 +12,15 @@ import {
 } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { Body, MOONS, MoonId } from '../data/planets';
+import { Language, localized } from '../../core/language';
+import { SettingsChrome } from '../../core/settings-chrome';
+import { Body, MoonId, moons } from '../data/planets';
 import { STAGES } from '../data/stages';
 import { ZoomState } from '../engine/zoom-state';
 import { JourneyUi } from '../journey-ui';
 import { TextureData, proceduralTexture, renderSphere, sphereLookup, tintTexture } from '../scene/sphere-renderer';
 import { loadTexture, textureWidth } from '../scene/textures';
+import { JOURNEY_TEXT } from '../i18n';
 import { BirthYearForm } from './birth-year-form';
 
 /** Radius of the drawn planet in CSS pixels. */
@@ -58,11 +61,21 @@ export class PlanetCloseup {
   );
   protected readonly rotation = signal(0);
   protected readonly moon = signal<MoonId | null>(null);
-  protected readonly moons = computed(() => this.planet().moons.map((id) => MOONS[id]));
+  private readonly lang = inject(Language).current;
+  protected readonly t = localized(JOURNEY_TEXT);
+  protected readonly moons = computed(() => this.planet().moons.map((id) => moons(this.lang())[id]));
   protected readonly selectedMoon = computed(() => {
     const id = this.moon();
-    return id ? MOONS[id] : null;
+    return id ? moons(this.lang())[id] : null;
   });
+  /** What the drawing depends on: a new language gives a new body object, but the same drawing and state. */
+  private readonly drawn = computed(
+    () => {
+      const p = this.planet();
+      return { id: p.id, color: p.color, texture: p.texture, tint: p.tint, picture: !!p.picture };
+    },
+    { equal: (a, b) => a.id === b.id && a.texture === b.texture },
+  );
 
   private readonly texture = signal<TextureData | null>(null);
   private readonly lookup = sphereLookup(PLANET_RADIUS);
@@ -70,7 +83,7 @@ export class PlanetCloseup {
 
   constructor() {
     effect(() => {
-      const planet = this.planet();
+      const planet = this.drawn();
       this.texture.set(proceduralTexture(planet.color, GAS_GIANTS.has(planet.id)));
       this.moon.set(null);
       this.rotation.set(0);
@@ -78,7 +91,7 @@ export class PlanetCloseup {
         return;
       }
       void loadTexture(`journey/tex/${planet.texture}-${textureWidth()}.webp`).then((tex) => {
-        if (tex && this.planet() === planet) {
+        if (tex && this.drawn() === planet) {
           this.texture.set(planet.tint ? tintTexture(tex, planet.tint) : tex);
         }
       });
@@ -86,7 +99,12 @@ export class PlanetCloseup {
     effect(() => this.draw(this.rotation(), this.texture()));
     afterNextRender(() => this.back().nativeElement.focus());
     this.zoom.stop();
-    inject(DestroyRef).onDestroy(() => (this.drag = null));
+    // The close-up puts its distance in the settings' corner: the settings control steps aside while it is open.
+    const show = inject(SettingsChrome).hide();
+    inject(DestroyRef).onDestroy(() => {
+      this.drag = null;
+      show();
+    });
   }
 
   close(): void {

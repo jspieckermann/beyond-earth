@@ -2,11 +2,14 @@ import { Component, computed, inject, input, output, signal } from '@angular/cor
 import { FormField, form, validate } from '@angular/forms/signals';
 import { BirthYear } from '../../core/birth-year';
 import { CLOCK } from '../../core/clock';
+import { formatNumber } from '../../core/format';
+import { COMMON } from '../../core/i18n';
+import { Language, localized } from '../../core/language';
 import { EXAMPLE_STAR_ID, findBirthStar } from '../data/birth-stars';
+import { TIME_MACHINE_TEXT } from '../i18n';
 import { BirthStarResult, birthSentence, birthStarFor, nextYearStar } from '../engine/light';
 import { StarFigure } from './star-figure';
 
-const LIGHT_YEARS = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 });
 
 /**
  * "Dein Geburtsstern": asks for the birth year (optional, only on this device, shared with Modul A) and shows the
@@ -31,23 +34,26 @@ export class BirthStarPart {
   private readonly clock = inject(CLOCK);
   protected readonly currentYear = computed(() => this.clock().getFullYear());
 
-  protected readonly example = findBirthStar(EXAMPLE_STAR_ID);
+  private readonly lang = inject(Language).current;
+  protected readonly t = localized(TIME_MACHINE_TEXT);
+  protected readonly common = localized(COMMON);
+  protected readonly example = computed(() => findBirthStar(EXAMPLE_STAR_ID, this.lang()));
   /** The result for the stored birth year, or null. */
   readonly result = computed<BirthStarResult | null>(() => {
     const year = this.birthYear.year();
-    return year === null ? null : birthStarFor(this.currentYear(), year);
+    return year === null ? null : birthStarFor(this.currentYear(), year, this.lang());
   });
   protected readonly sentence = computed(() => {
     const r = this.result();
-    return r ? birthSentence(r) : '';
+    return r ? birthSentence(r, this.lang()) : '';
   });
   protected readonly distance = computed(() => {
     const r = this.result();
-    return r ? `${LIGHT_YEARS.format(r.star.lightYears)} Lichtjahre entfernt · im Sternbild ${r.star.constellation}` : '';
+    return r ? this.t().birth.distance(formatNumber(this.lang(), r.star.lightYears, { maximumFractionDigits: 1 }), r.star.constellation) : '';
   });
   protected readonly next = computed(() => {
     const year = this.birthYear.year();
-    return year === null ? null : nextYearStar(this.currentYear(), year);
+    return year === null ? null : nextYearStar(this.currentYear(), year, this.lang());
   });
 
   /** Main journey: the user chose to go on without a year. */
@@ -61,7 +67,7 @@ export class BirthStarPart {
       const year = Number(value());
       return this.birthYear.isValid(year) && /^\d{4}$/.test(value().trim())
         ? undefined
-        : { kind: 'range', message: `Bitte ein Jahr zwischen 1900 und ${this.currentYear()}.` };
+        : { kind: 'range', message: this.t().birth.error(this.currentYear()) };
     });
   });
 

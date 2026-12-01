@@ -1,6 +1,8 @@
 import { Component, ElementRef, computed, inject, input, output, signal, viewChild } from '@angular/core';
 import { DarknessLevel, StoredPlace } from '../../core/models';
-import { ListedPlace, darkSkySuggestions, deviceName, listedPlace, searchPlaces, suggestedDarkness } from '../data/places';
+import { Lang, Language, localized } from '../../core/language';
+import { ListedPlace, PlaceList, PlaceListLoader, darkSkySuggestions, devicePlace, labelOf, listedPlace, placeName, placeRegion, searchPlaces, storedPlace, suggestedDarkness } from '../data/places';
+import { TONIGHT_UI } from '../i18n';
 import { GEOLOCATE, deviceTimeZone, roundPosition } from './geolocation';
 
 /** Suggestions appear from this many typed letters on. */
@@ -15,23 +17,19 @@ export interface PickedPlace {
 interface Suggestion {
   readonly place: StoredPlace;
   readonly listed: ListedPlace | null;
+  /** Name and region as shown in the current language. */
+  readonly name: string;
   readonly region: string;
 }
 
-const PRIVACY = 'Der Ort bleibt nur auf diesem Gerät, auf ein paar Kilometer gerundet.';
+const fromListed = (p: ListedPlace, lang: Lang): Suggestion => ({ place: storedPlace(p), listed: p, name: placeName(p, lang), region: placeRegion(p, lang) });
 
-const fromListed = (p: ListedPlace): Suggestion => ({
-  place: { name: p.name, region: p.region, lat: p.lat, lon: p.lon, tz: p.tz, source: 'list' },
-  listed: p,
-  region: p.dark ? `Sternenpark · ${p.region}` : p.region,
-});
-
-const fromStored = (p: StoredPlace): Suggestion => {
-  const listed = listedPlace(p.name, p.lat, p.lon);
-  return listed ? fromListed(listed) : { place: p, listed: null, region: p.source === 'device' ? 'Gerundeter Standort' : (p.region ?? '') };
+const fromStored = (p: StoredPlace, list: PlaceList | null, lang: Lang): Suggestion => {
+  const listed = list && p.source === 'list' ? listedPlace(list, p) : null;
+  return listed ? fromListed(listed, lang) : { place: p, listed: null, ...labelOf(p, lang) };
 };
 
-const samePlace = (a: StoredPlace | null, b: StoredPlace) => !!a && a.name === b.name && a.lat === b.lat && a.lon === b.lon;
+const samePlace = (a: StoredPlace | null, b: StoredPlace) => !!a && a.lat === b.lat && a.lon === b.lon && a.source === b.source;
 
 /**
  * „Stadt oder Ort suchen“: one field that shows the chosen place and searches the shipped list as a combobox with a
@@ -42,7 +40,7 @@ const samePlace = (a: StoredPlace | null, b: StoredPlace) => !!a && a.name === b
   selector: 'app-place-picker',
   host: { '(focusout)': 'leave($event)' },
   template: `
-    <label class="label" for="place-search">Stadt oder Ort suchen</label>
+    <label class="label" for="place-search">{{ t().picker.label }}</label>
     <div class="wrap">
       <div class="field" [class.chosen]="!!selected() && query() === null">
         <svg class="pin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -58,7 +56,7 @@ const samePlace = (a: StoredPlace | null, b: StoredPlace) => !!a && a.name === b
           [attr.aria-controls]="open() && suggestions().length ? 'place-list' : null"
           autocomplete="off"
           enterkeyhint="search"
-          placeholder="z. B. Hamburg, Rhön"
+          [attr.placeholder]="t().picker.placeholder"
           [attr.aria-expanded]="open()"
           [attr.aria-activedescendant]="open() && active() >= 0 ? 'place-option-' + active() : null"
           [value]="shown()"
@@ -68,18 +66,18 @@ const samePlace = (a: StoredPlace | null, b: StoredPlace) => !!a && a.name === b
           (keydown)="key($event)"
         />
         @if (shown()) {
-          <button type="button" class="clear" aria-label="Eingabe löschen" (mousedown)="$event.preventDefault()" (click)="clear()">
+          <button type="button" class="clear" [attr.aria-label]="t().picker.clear" (mousedown)="$event.preventDefault()" (click)="clear()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
         }
       </div>
-      @if (open() && (suggestions().length || searching())) {
+      @if (open() && (suggestions().length || searching() || loading())) {
         <div class="popup">
-          @if (!searching()) {
-            <p class="head">Vorschläge</p>
+          @if (!searching() && suggestions().length) {
+            <p class="head">{{ t().picker.suggestions }}</p>
           }
-          <ul id="place-list" role="listbox" aria-label="Orte">
-          @for (s of suggestions(); track s.place.name + s.place.lat; let i = $index) {
+          <ul id="place-list" role="listbox" [attr.aria-label]="t().picker.places">
+          @for (s of suggestions(); track s.place.lat + ',' + s.place.lon + s.place.source; let i = $index) {
             <li
               role="option"
               class="option"
@@ -89,7 +87,7 @@ const samePlace = (a: StoredPlace | null, b: StoredPlace) => !!a && a.name === b
               (mousedown)="choose($event, s)"
             >
               <span class="text">
-                <span class="name">{{ s.place.name }}</span>
+                <span class="name">{{ s.name }}</span>
                 <span class="region">{{ s.region }}</span>
               </span>
               @if (isSelected(s)) {
@@ -98,8 +96,10 @@ const samePlace = (a: StoredPlace | null, b: StoredPlace) => !!a && a.name === b
             </li>
           }
           </ul>
-          @if (!suggestions().length) {
-            <p class="empty">Kein Ort gefunden. Versuch es mit dem nächsten grösseren Ort.</p>
+          @if (loading()) {
+            <p class="empty">{{ t().picker.loading }}</p>
+          } @else if (!suggestions().length) {
+            <p class="empty">{{ t().picker.none }}</p>
           }
         </div>
       }
@@ -111,14 +111,14 @@ const samePlace = (a: StoredPlace | null, b: StoredPlace) => !!a && a.name === b
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="3" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
         </svg>
-        {{ locating() ? 'Standort wird gesucht …' : 'Meinen Standort verwenden' }}
+        {{ locating() ? t().picker.locating : t().picker.locate }}
       </button>
     </div>
     @if (refused()) {
-      <p class="refused" role="status">Dein Standort ist gerade nicht verfügbar. Such deinen Ort einfach oben.</p>
+      <p class="refused" role="status">{{ t().picker.refused }}</p>
     }
     @if (skippable()) {
-      <button type="button" class="link" (click)="skipped.emit()">Überspringen</button>
+      <button type="button" class="link" (click)="skipped.emit()">{{ t().picker.skip }}</button>
     }
   `,
   styles: `
@@ -184,6 +184,9 @@ export class PlacePicker {
   readonly skipped = output<void>();
 
   private readonly geolocate = inject(GEOLOCATE);
+  private readonly places = inject(PlaceListLoader);
+  private readonly lang = inject(Language).current;
+  protected readonly t = localized(TONIGHT_UI);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly field = viewChild<ElementRef<HTMLInputElement>>('field');
 
@@ -195,42 +198,51 @@ export class PlacePicker {
   protected readonly refused = signal(false);
   private justFocused = false;
 
-  protected readonly shown = computed(() => this.query() ?? this.selected()?.name ?? '');
+  /** The chosen place's name in the current language. */
+  private readonly selectedName = computed(() => {
+    const p = this.selected();
+    return p ? labelOf(p, this.lang()).name : '';
+  });
+  protected readonly shown = computed(() => this.query() ?? this.selectedName());
 
   /** The search text: empty while the field still holds the chosen place's name. */
   private readonly search = computed(() => {
     const q = (this.query() ?? '').trim();
-    return q === this.selected()?.name ? '' : q;
+    return q === this.selectedName() ? '' : q;
   });
   protected readonly searching = computed(() => this.search().length >= MIN_QUERY);
+  /** The user types before the list has loaded. */
+  protected readonly loading = computed(() => this.searching() && !this.places.list());
 
   protected readonly suggestions = computed<Suggestion[]>(() => {
     const q = this.search();
+    const list = this.places.list();
+    const lang = this.lang();
     if (q.length >= MIN_QUERY) {
-      return searchPlaces(q).map(fromListed);
+      return list ? searchPlaces(list, q).map((p) => fromListed(p, lang)) : [];
     }
     if (q.length > 0) {
       return [];
     }
     const selected = this.selected();
-    const first = selected ? [fromStored(selected)] : [];
-    return [...first, ...darkSkySuggestions().map(fromListed).filter((s) => !samePlace(selected, s.place))];
+    const first = selected ? [fromStored(selected, list, lang)] : [];
+    const dark = list ? darkSkySuggestions(list, selected, deviceTimeZone()).map((p) => fromListed(p, lang)) : [];
+    return [...first, ...dark.filter((s) => !samePlace(selected, s.place))];
   });
 
   protected readonly status = computed(() => {
     if (!this.open() || !this.searching()) {
       return '';
     }
-    const n = this.suggestions().length;
-    return n === 0 ? 'Kein Ort gefunden.' : n === 1 ? 'Ein Vorschlag' : `${n} Vorschläge`;
+    return this.loading() ? this.t().picker.loading : this.t().picker.status(this.suggestions().length);
   });
 
   protected readonly note = computed(() => {
     const p = this.selected();
     if (!p) {
-      return PRIVACY;
+      return this.t().picker.privacy;
     }
-    return p.source === 'device' ? 'Gerundeter Standort, bleibt nur auf diesem Gerät.' : fromStored(p).region;
+    return p.source === 'device' ? this.t().picker.deviceNote : fromStored(p, this.places.list(), this.lang()).region;
   });
 
   protected value(event: Event): string {
@@ -246,7 +258,7 @@ export class PlacePicker {
    * places the caret after the focus handlers, so the selection is made a moment later.
    */
   protected start(): void {
-    this.query.set(this.selected()?.name ?? '');
+    this.query.set(this.selectedName());
     this.open.set(true);
     this.active.set(-1);
     this.justFocused = true;
@@ -310,7 +322,8 @@ export class PlacePicker {
     this.locating.set(true);
     try {
       const p = roundPosition(await this.geolocate());
-      this.picked.emit({ place: { name: deviceName(p.lat, p.lon), lat: p.lat, lon: p.lon, tz: deviceTimeZone(), source: 'device' }, suggestion: suggestedDarkness(null) });
+      const list = await this.places.load();
+      this.picked.emit({ place: devicePlace(list, p.lat, p.lon, deviceTimeZone()), suggestion: suggestedDarkness(null) });
     } catch {
       this.refused.set(true);
     } finally {

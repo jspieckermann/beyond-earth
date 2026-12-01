@@ -1,4 +1,6 @@
 import { Component, ElementRef, afterNextRender, input, output, viewChild } from '@angular/core';
+import { COMMON } from './i18n';
+import { localized } from './language';
 import { Params, RouterLink } from '@angular/router';
 
 /** A link from the facts to another module. */
@@ -31,9 +33,9 @@ export interface FactSheetContent {
       <div class="head">
         <div>
           <p class="kicker">{{ content().kicker }}</p>
-          <h3 #heading id="facts-title" tabindex="-1">Wie genau weiss man das?</h3>
+          <h3 #heading id="facts-title" tabindex="-1">{{ t().facts.title }}</h3>
         </div>
-        <button type="button" class="close" aria-label="Fakten schliessen" (click)="close()">
+        <button type="button" class="close" [attr.aria-label]="t().facts.close" (click)="close()">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
         </button>
       </div>
@@ -51,7 +53,7 @@ export interface FactSheetContent {
             <span>{{ s.kind }}: {{ s.source }}</span>
           }
           @if (showCredits()) {
-            <button type="button" class="credits" (click)="credits.emit()">Bildnachweise</button>
+            <button type="button" class="credits" (click)="credits.emit()">{{ t().facts.credits }}</button>
           }
         </p>
       }
@@ -61,6 +63,7 @@ export interface FactSheetContent {
 })
 export class FactSheet {
   readonly content = input.required<FactSheetContent>();
+  protected readonly t = localized(COMMON);
   /** Offer the "Bildnachweise" button. */
   readonly showCredits = input(false);
   readonly closed = output<void>();

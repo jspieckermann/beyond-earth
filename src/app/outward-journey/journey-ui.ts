@@ -1,5 +1,7 @@
-import { Injectable, signal } from '@angular/core';
-import { BodyId, PlanetId } from './data/planets';
+import { Injectable, inject, signal } from '@angular/core';
+import { Language, localized } from '../core/language';
+import { BodyId, PlanetId, findBody } from './data/planets';
+import { JOURNEY_TEXT } from './i18n';
 
 export type JourneyVariant = 'freies-erkunden' | 'hauptreise';
 export type ShareKind = 'kronkorken' | 'muenze' | 'alter';
@@ -20,6 +22,14 @@ export class JourneyUi {
   readonly earthFlash = signal(0);
   /** Degrees the turning Earth of the first stage stands at, so the other drawings of the Earth match it. */
   readonly earthTurn = signal(0);
+  /** The language and texts of the journey, shared by its parts. */
+  readonly lang = inject(Language).current;
+  readonly text = localized(JOURNEY_TEXT);
+
+  /** A body's name in the current language. */
+  bodyName(id: BodyId): string {
+    return findBody(id, undefined, this.lang()).name;
+  }
 
   isExplore(): boolean {
     return this.variant() === 'freies-erkunden';

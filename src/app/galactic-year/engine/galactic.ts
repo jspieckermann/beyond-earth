@@ -1,3 +1,7 @@
+import { formatNumber } from '../../core/format';
+import { Lang } from '../../core/language';
+import { GALACTIC_TEXT } from '../i18n';
+
 /**
  * The numbers of Modul C in one place. The concept's open question (230 km/s at 26.000 light-years gives
  * about 210 rather than 230 million years per round) changes only these values.
@@ -25,15 +29,16 @@ export function completedRounds(rounds: number): number {
 }
 
 /** What the rings stand for, in words: "Bis heute: rund 20 Runden", "Bis dahin: 19 Runden", "Bis dahin: noch keine Runde". */
-export function formatCompleted(rounds: number): string {
+export function formatCompleted(rounds: number, lang: Lang = 'de'): string {
+  const t = GALACTIC_TEXT[lang].rounds;
   const n = completedRounds(rounds);
   if (rounds < 0.002) {
-    return `Bis heute: rund ${n} Runden um das Zentrum`;
+    return t.soFar(n);
   }
   if (n === 0) {
-    return 'Bis dahin: noch keine Runde';
+    return t.none;
   }
-  return `Bis dahin: ${n === 1 ? '1 Runde' : `${n} Runden`} um das Zentrum`;
+  return t.byThen(t.count(n, String(n)));
 }
 
 /** Distance travelled around the centre in the given number of years. */
@@ -51,45 +56,47 @@ export function yearsBack(rounds: number): number {
   return rounds * GALACTIC.galacticYear;
 }
 
-const de = (value: number, digits = 0) =>
-  value.toLocaleString('de-DE', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const num = (lang: Lang, value: number, digits = 0) =>
+  formatNumber(lang, value, { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
 /**
  * A distance in German number format: kilometres below a billion ("13.800 km"), then "Milliarden
  * Kilometer" with one decimal below ten billion ("7,3 Milliarden Kilometer") and whole numbers above.
  */
-export function formatKm(km: number): string {
+export function formatKm(km: number, lang: Lang = 'de'): string {
   if (km < 1e9) {
-    return `${de(Math.round(km))} km`;
+    return `${num(lang, Math.round(km))} km`;
   }
   const billions = km / 1e9;
-  return billions < 10 ? `${de(billions, 1)} Milliarden Kilometer` : `${de(Math.round(billions))} Milliarden Kilometer`;
+  return GALACTIC_TEXT[lang].km(billions < 10 ? num(lang, billions, 1) : num(lang, Math.round(billions)));
 }
 
 /** A number of rounds with two significant digits ("0,00000013", "0,29", "20"). */
-export function formatRounds(rounds: number): string {
-  return rounds.toLocaleString('de-DE', { maximumSignificantDigits: 2, maximumFractionDigits: 20 });
+export function formatRounds(rounds: number, lang: Lang = 'de'): string {
+  return formatNumber(lang, rounds, { maximumSignificantDigits: 2, maximumFractionDigits: 20 });
 }
 
 /** The time back for a number of rounds, short ("vor 115 Mio. Jahren") or long for assistive technology. */
-export function formatTimeBack(rounds: number, long = false): string {
+export function formatTimeBack(rounds: number, long = false, lang: Lang = 'de'): string {
+  const t = GALACTIC_TEXT[lang].time;
   const years = yearsBack(rounds);
   if (years < 500_000) {
-    return 'heute';
+    return t.today;
   }
   if (years < 1e9) {
-    return `vor ${de(Math.round(years / 1e6))} ${long ? 'Millionen' : 'Mio.'} Jahren`;
+    return t.million(num(lang, Math.round(years / 1e6)), long);
   }
   const billions = Math.round(years / 1e8) / 10;
-  return `vor ${de(billions, Number.isInteger(billions) ? 0 : 1)} ${long ? 'Milliarden' : 'Mrd.'} Jahren`;
+  return t.billion(num(lang, billions, Number.isInteger(billions) ? 0 : 1), long);
 }
 
 /** The rounds back while the Sun moves ("0,6 Runden", "1 Runde", "2,4 Runden"). */
-export function formatRoundsBack(rounds: number): string {
+export function formatRoundsBack(rounds: number, lang: Lang = 'de'): string {
+  const t = GALACTIC_TEXT[lang].rounds;
   const r = Math.round(rounds * 10) / 10;
   if (r === 0) {
-    return 'auf dem Weg';
+    return t.onTheWay;
   }
-  return r === 1 ? '1 Runde' : `${de(r, Number.isInteger(r) ? 0 : 1)} Runden`;
+  return t.count(r, num(lang, r, Number.isInteger(r) ? 0 : 1));
 }
 

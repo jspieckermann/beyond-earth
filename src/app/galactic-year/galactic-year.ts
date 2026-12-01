@@ -5,11 +5,15 @@ import { FactSheet } from '../core/fact-sheet';
 import { Haptics } from '../core/haptics';
 import { LayoutMode, MATCH_MEDIA } from '../core/layout-mode';
 import { FRAME_SCHEDULER, REDUCED_MOTION_QUERY } from '../outward-journey/engine/zoom-state';
-import { SECTIONS, SECTION_TITLES, Section, factsFor } from './data/scenes';
+import { COMMON } from '../core/i18n';
+import { Language, localized } from '../core/language';
+import { MODULE_TEXT } from '../home/data/modules';
+import { SECTIONS, Section, factsFor } from './data/scenes';
 import { isFullRound, stationsFor } from './data/stations';
 import { earthAt } from './engine/earth';
 import { formatCompleted, formatRoundsBack, formatTimeBack } from './engine/galactic';
 import { SLIDER_STEPS, nearestStation, roundsAtSlider, ruler, sliderFraction, sliderValue } from './engine/orbit';
+import { GALACTIC_TEXT } from './i18n';
 import { EarthGlobe } from './ui/earth-globe';
 import { GalaxyView } from './ui/galaxy-view';
 
@@ -44,15 +48,18 @@ export class GalacticYear {
   private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
   private readonly factButtons = viewChildren<ElementRef<HTMLElement>>('factsButton');
 
-  protected readonly titles = SECTION_TITLES;
+  private readonly lang = inject(Language).current;
+  protected readonly t = localized(GALACTIC_TEXT);
+  protected readonly common = localized(COMMON);
+  protected readonly title = computed(() => MODULE_TEXT[this.lang()].C.title);
   protected readonly explore = computed(() => this.variant() === 'freies-erkunden');
-  protected readonly stations = computed(() => stationsFor(!this.explore()));
+  protected readonly stations = computed(() => stationsFor(!this.explore(), this.lang()));
   private readonly stationRounds = computed(() => this.stations().map((s) => s.rounds));
   protected readonly sliderSteps = SLIDER_STEPS;
   /** The slider ends at the oldest station: 20 rounds, or 3 in the main journey. Its first 5 rounds are stretched. */
   private readonly maxRounds = computed(() => this.stations()[this.stations().length - 1].rounds);
   /** The ruler under the slider: ticks per quarter round and per round, and labelled rounds. */
-  protected readonly ruler = computed(() => ruler(this.maxRounds()));
+  protected readonly ruler = computed(() => ruler(this.maxRounds(), this.t().rulerToday));
   /** The stations as dots at their true place on the ruler; main stations larger, the current one highlighted. */
   protected readonly dots = computed(() => {
     const max = this.maxRounds();
@@ -75,22 +82,23 @@ export class GalacticYear {
   protected readonly station = computed(() => this.stations()[this.settled()]);
   protected readonly atStation = computed(() => Math.abs(this.rounds() - this.station().rounds) < 1e-6);
   protected readonly position = computed(() => sliderValue(this.rounds(), this.maxRounds()));
-  protected readonly time = computed(() => (this.atStation() ? this.station().time : formatTimeBack(this.rounds())));
-  protected readonly timeLong = computed(() => (this.atStation() ? this.station().timeLong : formatTimeBack(this.rounds(), true)));
+  protected readonly time = computed(() => (this.atStation() ? this.station().time : formatTimeBack(this.rounds(), false, this.lang())));
+  protected readonly timeLong = computed(() => (this.atStation() ? this.station().timeLong : formatTimeBack(this.rounds(), true, this.lang())));
   protected readonly roundsText = computed(() => {
-    const text = this.atStation() ? this.station().roundsText : formatRoundsBack(this.rounds());
-    return this.rounds() < 0.002 ? text : `${text} zurück`;
+    const text = this.atStation() ? this.station().roundsText : formatRoundsBack(this.rounds(), this.lang());
+    return this.rounds() < 0.002 ? text : this.t().back(text);
   });
   /** What the rings count: the rounds the Sun had completed at that time. */
-  protected readonly completedText = computed(() => formatCompleted(this.rounds()));
+  protected readonly completedText = computed(() => formatCompleted(this.rounds(), this.lang()));
   /** The Earth at the Sun's current place, blended between the neighbouring stations while the Sun moves. */
   protected readonly earth = computed(() => earthAt(this.rounds()));
   protected readonly globeLabel = computed(() => {
     const s = this.station();
+    const globe = this.t().globe;
     if (!this.atStation()) {
-      return `Die Erde ${this.timeLong()}`;
+      return globe.at(this.timeLong());
     }
-    return s.rounds === 0 ? 'Die Erde heute' : `Die Erde ${s.timeLong}: ${s.caption}`;
+    return s.rounds === 0 ? globe.today : globe.atStation(s.timeLong, s.caption);
   });
   /**
    * The station closest to the Sun's place: its title, sentence and caption are always shown and change as the Sun
@@ -99,17 +107,17 @@ export class GalacticYear {
   protected readonly shown = computed(() => this.stations()[nearestStation(this.rounds(), this.stationRounds())]);
   protected readonly pictureAlt = computed(() =>
     this.rounds() < 0.002
-      ? 'Die Milchstrasse von oben mit der Bahn der Sonne als Kreis um das Zentrum. Ein Pfeil an der Markierung der Erde zeigt, in welche Richtung die Sonne zieht.'
-      : `Die Milchstrasse von oben mit der Bahn der Sonne. Die Sonne steht ${this.timeLong()} auf ihrer Bahn.`,
+      ? this.t().picture.today
+      : this.t().picture.back(this.timeLong()),
   );
-  protected readonly sunLabel = computed(() => (this.rounds() > 0.002 ? `Sonne, ${this.time()}` : 'Erde'));
+  protected readonly sunLabel = computed(() => (this.rounds() > 0.002 ? this.t().sun(this.time()) : this.t().earth));
 
   protected readonly announcement = signal('');
   /** Which part's facts are open. */
   protected readonly factsOpen = signal<Section | null>(null);
   protected readonly facts = computed(() => {
     const section = this.factsOpen();
-    return section ? factsFor(section, this.explore()) : null;
+    return section ? factsFor(section, this.explore(), this.lang()) : null;
   });
 
   private glide: number | null = null;

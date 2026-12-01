@@ -1,5 +1,7 @@
 import { CardPicture } from '../../core/share-card';
-import { CREDITS } from '../../outward-journey/data/credits';
+import { Lang } from '../../core/language';
+import { credits } from '../../outward-journey/data/credits';
+import { LIGHT_SPEED_TEXT } from '../i18n';
 import { BodyId, findBody } from '../../outward-journey/data/planets';
 import { proceduralTexture, renderSphere, sphereLookup, tintTexture } from '../../outward-journey/scene/sphere-renderer';
 import { loadTexture } from '../../outward-journey/scene/textures';
@@ -13,10 +15,10 @@ const NBSP = '\u00a0';
  * The credit line printed on the card for a body's picture. Stars are drawn from the Sun's surface texture,
  * so their picture is credited to it (their own credit is the star catalogue). The licence never breaks apart.
  */
-export function pictureCredit(id: BodyId): string {
+export function pictureCredit(id: BodyId, lang: Lang = 'de'): string {
   const body = findBody(id);
-  const credit = CREDITS[!body.picture && body.texture === 'sonne' ? 'sun-texture' : body.credit];
-  return `Bild: ${credit.source}${NBSP}·${NBSP}${credit.licence.replaceAll(' ', NBSP)}`;
+  const credit = credits(lang)[!body.picture && body.texture === 'sonne' ? 'sun-texture' : body.credit];
+  return `${LIGHT_SPEED_TEXT[lang].pictureCredit}: ${credit.source}${NBSP}·${NBSP}${credit.licence.replaceAll(' ', NBSP)}`;
 }
 
 async function loadImage(src: string): Promise<HTMLImageElement | null> {
@@ -35,9 +37,9 @@ async function loadImage(src: string): Promise<HTMLImageElement | null> {
  * galaxies, far places) or its surface drawn as a sphere (planets, Moon, Sun, stars). Null where the
  * picture cannot be made (no canvas, a file that does not load); the card then shows only its sentence.
  */
-export async function loadDestinationPicture(id: BodyId): Promise<CardPicture | null> {
-  const body = findBody(id);
-  const base = { name: body.name, credit: pictureCredit(id) };
+export async function loadDestinationPicture(id: BodyId, lang: Lang = 'de'): Promise<CardPicture | null> {
+  const body = findBody(id, undefined, lang);
+  const base = { name: body.name, credit: pictureCredit(id, lang) };
   try {
     if (body.picture) {
       const img = await loadImage(body.picture.src);

@@ -1,5 +1,8 @@
-import { Component, ElementRef, afterNextRender, input, viewChild } from '@angular/core';
+import { Component, ElementRef, afterNextRender, computed, inject, input, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { COMMON } from '../core/i18n';
+import { Language, localized } from '../core/language';
+import { PageName } from '../core/page-title';
 
 /** Calm stand-in for destinations that do not exist yet. */
 @Component({
@@ -11,7 +14,7 @@ import { RouterLink } from '@angular/router';
         {{ heading() }}
       </h1>
       <p class="max-w-xs text-base leading-relaxed text-ink-muted">
-        Bald verfügbar. Dieser Teil der Reise entsteht gerade.
+        {{ t().comingSoon }}
       </p>
       <a
         routerLink="/"
@@ -22,14 +25,18 @@ import { RouterLink } from '@angular/router';
           <path d="M19 12H5"></path>
           <path d="M11 6l-6 6 6 6"></path>
         </svg>
-        Zurück zum Himmel
+        {{ t().backToSky }}
       </a>
     </main>
   `,
 })
 export class PlaceholderPage {
-  /** Destination name, bound from route data or a route resolver. */
-  readonly heading = input.required<string>();
+  /** Destination name in each language, bound from route data or a route resolver. */
+  readonly pageName = input.required<PageName>();
+
+  protected readonly t = localized(COMMON);
+  private readonly lang = inject(Language).current;
+  protected readonly heading = computed(() => this.pageName()(this.lang()));
 
   private readonly headingEl = viewChild.required<ElementRef<HTMLElement>>('headingEl');
 

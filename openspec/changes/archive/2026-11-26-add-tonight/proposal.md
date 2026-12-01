@@ -2,7 +2,7 @@
 
 The modules show the Milky Way on a screen; the concept's goal is that people go outside and look up. The home screen already has a "Heute Nacht" card, but it is a stub that only asks "Wo stehst du heute Nacht?" and leads to a placeholder page. "Heute Nacht" is the bridge into the real sky and the recurring reason to come back.
 
-The feature was first refined on 24 Nov 2026 as a guide to the band of the Milky Way (answer, timeline, viewing directions, mission) and implemented that way. A second and a third mockup on 26 Nov 2026 replaced that flow: on most nights the band cannot be seen (Moon, city light, summer nights in the north), so a page about the band alone often ends in a "no". The revised concept (`concepts/Heute Nacht.md`, 26 Nov 2026) answers a broader question: **what can I see tonight from here with the naked eye, and how do I find it?** The Milky Way stays the most important object, but the Moon, planets and bright stars give every clear night something to look at. The mission of the night is dropped.
+The feature was first refined on 24 Nov 2026 as a guide to the band of the Milky Way (answer, timeline, viewing directions, mission) and implemented that way. A second and a third mockup on 26 Nov 2026 replaced that flow: on most nights the band cannot be seen (Moon, city light, summer nights in the north), so a page about the band alone often ends in a "no". The revised concept (`concepts/Tonight.md`, 26 Nov 2026) answers a broader question: **what can I see tonight from here with the naked eye, and how do I find it?** The Milky Way stays the most important object, but the Moon, planets and bright stars give every clear night something to look at. The mission of the night is dropped.
 
 ## What Changes
 

@@ -2,7 +2,7 @@
 
 The app is Angular 22 (standalone components, signals, `@Service`), Vitest + jsdom, Playwright + axe, with the night-sky tokens of `src/styles.css`. Modul A lives in `src/app/outward-journey/` with its own route; every other module still goes through the generic `module/:slug` placeholder route. The home screen's module data still uses the old letters and seven modules: A Reise nach draussen, B Sandkorn-Welt, C Reisen mit Lichtgeschwindigkeit (slug `lichtgeschwindigkeit`), D Licht als Zeitmaschine, E Sterne zählen, F Das galaktische Jahr, G Das Unsichtbare. `ExplorationProgress` stores explored modules by these letters under `be.explored`. The concept has since dropped the Sandkorn-Welt and renumbered the rest (B Lichtgeschwindigkeit, C Zeitmaschine, D Sterne zählen, E galaktisches Jahr, F Unsichtbares). `core/` already has `BirthYear`, `JourneySettings` (vibration), `ExplorationProgress`, `CLOCK`, `LayoutMode` and `ShareCard`/`ShareCardDialog`. Project rules: no third-party requests, WCAG AA with zero axe violations, 85 % line coverage, lint clean, e2e for most requirements.
 
-Behaviour is defined in `specs/light-speed-journey` and the three deltas; content comes from `concepts/Modul B Reisen mit Lichtgeschwindigkeit.md`; the look follows the canvas prototype "Modul B – Reisen mit Lichtgeschwindigkeit · Prototyp" reviewed on 23 Nov 2026. See proposal.md for scope.
+Behaviour is defined in `specs/light-speed-journey` and the three deltas; content comes from `concepts/Module B Travelling at the Speed of Light.md`; the look follows the canvas prototype "Modul B – Reisen mit Lichtgeschwindigkeit · Prototyp" reviewed on 23 Nov 2026. See proposal.md for scope.
 
 ## Goals / Non-Goals
 

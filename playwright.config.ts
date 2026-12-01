@@ -12,6 +12,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${port}`,
     trace: 'retain-on-failure',
+    // The suites find elements by their German text; English is tested by choosing it explicitly.
+    locale: 'de-DE',
   },
   projects: [
     {

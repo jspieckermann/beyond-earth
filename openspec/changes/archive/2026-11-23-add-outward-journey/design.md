@@ -2,7 +2,7 @@
 
 The app is Angular 22 with standalone components, signals and `@Service`. It uses Vitest + jsdom, Playwright + axe, Tailwind 4, and dark tokens in `src/styles.css`. The home screen links Modul A to `/module/reise-nach-draussen`, which before this change was served by the generic `module/:slug` placeholder route. `core/` already has `LocalStore` (failure-tolerant localStorage), `ExplorationProgress.markExplored()`, `CLOCK` and `LayoutMode`. Project rules: no third-party requests, WCAG AA with zero axe violations, 85 % line coverage, lint clean, and e2e for most requirements.
 
-The behaviour is defined in `specs/outward-journey` and `specs/share-cards`. The content comes from `concepts/Modul A Die Reise nach draussen.md`. The interaction model started from the interactive mockup (`ModulA.html`, reviewed 20 Nov 2026) and was refined in review sessions since (see "Changes after the first review" below). See proposal.md for scope.
+The behaviour is defined in `specs/outward-journey` and `specs/share-cards`. The content comes from `concepts/Module A The Journey Outwards.md`. The interaction model started from the interactive mockup (`ModulA.html`, reviewed 20 Nov 2026) and was refined in review sessions since (see "Changes after the first review" below). See proposal.md for scope.
 
 ## Goals / Non-Goals
 

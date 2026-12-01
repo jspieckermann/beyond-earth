@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { PlaceListLoader } from './data/places';
 import { provideRouter } from '@angular/router';
 import { CLOCK } from '../core/clock';
 import { DarknessLevel, StoredPlace } from '../core/models';
@@ -25,6 +26,7 @@ describe('Tonight', () => {
     TestBed.configureTestingModule({
       providers: [provideRouter([]), { provide: CLOCK, useValue: () => options.now ?? NOV_26 }, { provide: GEOLOCATE, useValue: geolocate }],
     });
+    await TestBed.inject(PlaceListLoader).load();
     const tonight = TestBed.inject(TonightService);
     if (options.place) {
       tonight.choosePlace(options.place);

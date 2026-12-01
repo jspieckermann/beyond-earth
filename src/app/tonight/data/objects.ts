@@ -1,4 +1,7 @@
+import { perLanguage } from '../../core/i18n';
+import { Lang } from '../../core/language';
 import { DarknessLevel } from '../../core/models';
+import { OBJECT_EN } from './objects.en';
 import { Planet } from '../engine/ephemeris';
 import { EyeKey } from './pictures';
 import { FigureId, StarId, figure } from './stars';
@@ -45,6 +48,8 @@ export interface StepContext {
   readonly dir: string;
   /** „nach Süden“ */
   readonly towards: string;
+  /** „im Süden“ */
+  readonly at: string;
   /** „Vier Fäuste“ */
   readonly fists: string;
   /** At least 70° high. */
@@ -456,6 +461,12 @@ export const OBJECTS: readonly SkyObject[] = [
   },
 ];
 
-export function skyObject(id: ObjectId): SkyObject {
-  return OBJECTS.find((o) => o.id === id) as SkyObject;
+/** The texts of an object in one language. */
+export type ObjectText = Pick<SkyObject, 'name' | 'kind' | 'eye' | 'steps' | 'pairHint' | 'pairExtra'>;
+
+/** The objects with their texts in a language. */
+export const objects = perLanguage((lang): readonly SkyObject[] => (lang === 'de' ? OBJECTS : OBJECTS.map((o) => ({ ...o, ...OBJECT_EN[o.id] }))));
+
+export function skyObject(id: ObjectId, lang: Lang = 'de'): SkyObject {
+  return objects(lang).find((o) => o.id === id) as SkyObject;
 }

@@ -1,6 +1,9 @@
+import { perLanguage } from '../../core/i18n';
+import { Lang } from '../../core/language';
 import { LIGHT_YEAR_M } from '../engine/format';
 import { Point } from '../engine/zoom-math';
 import { CreditId } from './credits';
+import { LINES_EN, STAGE_EN } from './stages.en';
 
 export type StageId =
   | 'erde'
@@ -42,6 +45,11 @@ export interface Stage {
   /** Branches offered inside the fact sheet instead of next to the texts. */
   readonly factBranches?: readonly Branch[];
 }
+
+/** The texts of a stage in one language; `factBranches` holds the labels of its branches, in order. */
+export type StageText = Pick<Stage, 'label' | 'title' | 'line' | 'aha' | 'extra' | 'facts' | 'alt'> & {
+  readonly factBranches?: readonly string[];
+};
 
 const LY = LIGHT_YEAR_M;
 const CENTRE: Point = { x: 0, y: 0 };
@@ -178,3 +186,17 @@ export const STAGE_OFFSETS = STAGES.map((s) => s.earthOffset);
 export const HOME_LINE = '„All das. Und mittendrin: wir.“';
 /** Hand-over line to Modul B at the end of the main-journey variant. */
 export const HANDOVER_LINE = '„Jetzt fliegst du selbst. So schnell, wie es überhaupt geht.“';
+
+/** The stages with their texts in a language. */
+export const stages = perLanguage((lang): readonly Stage[] =>
+  lang === 'de'
+    ? STAGES
+    : STAGES.map((stage) => {
+        const { factBranches: labels, ...text } = STAGE_EN[stage.id];
+        const localized = { ...stage, ...text };
+        return stage.factBranches ? { ...localized, factBranches: stage.factBranches.map((b, i) => ({ ...b, label: labels?.[i] ?? b.label })) } : localized;
+      }),
+);
+
+/** The way-home line and the hand-over line in a language. */
+export const journeyLines = (lang: Lang) => (lang === 'de' ? { home: HOME_LINE, handover: HANDOVER_LINE } : LINES_EN);

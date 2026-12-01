@@ -1,6 +1,8 @@
 import { DarknessLevel } from '../../core/models';
-import { EASE_ORDER, EASE_WORDS, Ease, ObjectId, OBJECTS, SkyObject, StepContext, Drawing } from '../data/objects';
-import { EYE_VIEWS, EyeKey, EyeView, PictureId, THUMBS } from '../data/pictures';
+import { Lang } from '../../core/language';
+import { EASE_ORDER, Ease, ObjectId, SkyObject, StepContext, Drawing, objects } from '../data/objects';
+import { TONIGHT_SENTENCES } from '../i18n';
+import { EYE_VIEWS, EyeKey, EyeView, PictureId, THUMBS, eyeViews } from '../data/pictures';
 import { SKY_POINTS, StarId, star } from '../data/stars';
 import { bandSamples } from './band';
 import {
@@ -17,7 +19,7 @@ import { SkyPosition, altitude, bodyPosition, magnitude, moonFraction, skyAt } f
 import { Moment } from './moments';
 import { Night, NightPlace } from './night';
 import { hasRoutes } from './region';
-import { BAND_FALLBACK, milkyWaySteps } from './routes';
+import { bandFallback, milkyWaySteps } from './routes';
 import { spokenTime } from './time';
 
 /** An object counts as visible from this altitude on. */
@@ -81,7 +83,7 @@ export interface SkyList {
 export interface Highlight {
   readonly id: ObjectId;
   readonly name: string;
-  /** „Süden“, or `null` for the Milky Way. */
+  /** Where it stands, „im Süden“ / "in the south", or `null` for the Milky Way. */
   readonly direction: string | null;
 }
 
@@ -110,6 +112,7 @@ export class NightSky {
     readonly place: NightPlace,
     readonly night: Night,
     readonly darkness: DarknessLevel,
+    readonly lang: Lang = 'de',
   ) {
     const start = night.sunset ?? night.window.start;
     const end = night.sunrise ?? night.window.end;
@@ -245,11 +248,13 @@ export class NightSky {
   /** The time span tonight in which the object is visible, in words. */
   spanWords(o: SkyObject): string {
     const tz = this.place.tz;
+    const w = TONIGHT_SENTENCES[this.lang].span;
+    const at = (d: Date) => spokenTime(d, tz, this.lang);
     const eligible = this.times.filter((t) => this.sunAltitude(t) <= o.sunLimit);
     const vis = eligible.map((t) => this.visibleAt(o, t));
     const first = vis.indexOf(true);
     if (first < 0) {
-      return 'heute Nacht nicht';
+      return w.not;
     }
     const last = vis.lastIndexOf(true);
     const fromStart = first === 0;
@@ -258,29 +263,30 @@ export class NightSky {
     const start = fromStart ? null : this.edge(eligible[first - 1], eligible[first], test);
     const end = toEnd ? null : this.edge(eligible[last], eligible[last + 1], test);
     if (!start && !end) {
-      return 'die ganze Nacht';
+      return w.allNight;
     }
     if (!start && end) {
-      return `bis ${spokenTime(end, tz)}`;
+      return w.until(at(end));
     }
     if (start && !end) {
-      return `ab etwa ${spokenTime(start, tz)}`;
+      return w.from(at(start));
     }
-    return `von ${spokenTime(start as Date, tz)} bis ${spokenTime(end as Date, tz)}`;
+    return w.between(at(start as Date), at(end as Date));
   }
 
   context(o: SkyObject, t: Date, position: SkyPosition, evening: boolean): StepContext {
-    const dir = compassWord(position.az);
+    const dir = compassWord(position.az, this.lang);
     return {
       dir: dir.name,
       towards: dir.towards,
-      fists: wholeFists(position.alt),
+      at: dir.at,
+      fists: wholeFists(position.alt, this.lang),
       overhead: position.alt >= OVERHEAD_ALTITUDE,
       darkness: this.darkness,
       moonFraction: moonFraction(t),
       evening,
       starAlt: (id) => this.starPosition(id, t).alt,
-      rel: (from, to) => capitalise(relativeStep(this.starPosition(from, t), this.starPosition(to, t))),
+      rel: (from, to) => capitalise(relativeStep(this.starPosition(from, t), this.starPosition(to, t), this.lang)),
     };
   }
 }
@@ -299,18 +305,18 @@ function magnitudeOf(o: SkyObject, t: Date): number {
 function viewOf(sky: NightSky, o: SkyObject, moment: Moment, position: SkyPosition): ObjectView {
   const c = sky.context(o, moment.at, position, moment.id === 'abends');
   const here = hasRoutes(sky.place);
-  const steps = !here ? null : o.steps ? o.steps(c) : (milkyWaySteps(sky.place, moment.at) ?? [BAND_FALLBACK]);
+  const steps = !here ? null : o.steps ? o.steps(c) : (milkyWaySteps(sky.place, moment.at, sky.lang) ?? [bandFallback(sky.lang)]);
   return {
     id: o.id,
     name: o.name,
     kind: text(o.kind, c),
     ease: o.ease,
-    easeWord: EASE_WORDS[o.ease],
-    position: positionWords(position),
+    easeWord: TONIGHT_SENTENCES[sky.lang].ease[o.ease],
+    position: positionWords(position, sky.lang),
     eye: text(o.eye, c),
     steps,
     span: sky.spanWords(o),
-    eyeView: EYE_VIEWS[o.eyeView],
+    eyeView: eyeViews(sky.lang)[o.eyeView],
     thumb: thumbOf(o),
     magnitude: magnitudeOf(o, moment.at),
   };
@@ -324,65 +330,64 @@ function pairView(sky: NightSky, a: ObjectView, b: ObjectView, oa: SkyObject, ob
   const key = `${ob1.id}+${ob2.id}`;
   const eyeKey = (key in EYE_VIEWS ? key : ob1.eyeView) as EyeKey;
   const c = sky.context(ob1, moment.at, pb, moment.id === 'abends');
-  const apart = capitalise(fistWords(Math.max(0.5, fists(separation(pb, pf)))));
+  const apart = capitalise(fistWords(Math.max(0.5, fists(separation(pb, pf))), sky.lang));
+  const w = TONIGHT_SENTENCES[sky.lang].pair;
   const steps = hasRoutes(sky.place)
     ? [
-        `Dreh dich ${c.towards}.`,
-        `${c.fists} hoch: ${ob1.pairHint}. Das ist ${ob1.name}.`,
-        `${apart} daneben ${ob2.pairHint}: ${ob2.name}.`,
+        w.turn(c.towards),
+        w.first(c.fists, ob1.pairHint ?? '', ob1.name),
+        w.second(apart, ob2.pairHint ?? '', ob2.name),
         ...(ob1.pairExtra ? [ob1.pairExtra] : []),
       ]
     : null;
   return {
     ...bright,
     id: key,
-    name: `${bright.name} und ${faint.name}`,
-    kind: 'zwei Planeten nebeneinander',
+    name: w.name(bright.name, faint.name),
+    kind: w.kind,
     ease: EASE_ORDER.indexOf(bright.ease) <= EASE_ORDER.indexOf(faint.ease) ? bright.ease : faint.ease,
     easeWord: bright.easeWord,
     eye: `${bright.eye} ${faint.eye}`,
     steps,
     span: bright.span,
-    eyeView: EYE_VIEWS[eyeKey],
+    eyeView: eyeViews(sky.lang)[eyeKey],
   };
-}
-
-function moonWord(fraction: number): string {
-  return fraction > 0.97 ? 'volle' : fraction > 0.6 ? 'fast volle' : 'helle';
 }
 
 function hiddenView(sky: NightSky, o: SkyObject, e: Evaluation & { visible: false }, t: Date): HiddenView {
   const tz = sky.place.tz;
+  const w = TONIGHT_SENTENCES[sky.lang].hidden;
+  const time = (d: Date) => spokenTime(d, tz, sky.lang);
   let reason: string;
   let detail = '';
   switch (e.reason) {
     case 'ort':
-      reason = 'Dein Ort ist zu hell.';
-      detail = `Dafür braucht es Dunkelheit ${o.minDarkness} von 5.`;
+      reason = w.place;
+      detail = w.placeDetail(o.minDarkness);
       break;
     case 'mond':
-      reason = `Der ${moonWord(moonFraction(t))} Mond überstrahlt sie.`;
+      reason = w.moon(moonFraction(t));
       break;
     case 'daemmerung':
-      reason = 'Noch zu hell.';
-      detail = 'Erst wenn die Dämmerung vorbei ist.';
+      reason = w.twilight;
+      detail = w.twilightDetail;
       break;
     case 'aufgang': {
       const at = sky.risesAfter(o, t);
-      reason = 'Noch nicht aufgegangen.';
-      detail = at ? `Kommt um ${spokenTime(at, tz)} im ${compassWord(sky.position(o, at).az).name} hoch.` : '';
+      reason = w.notRisen;
+      detail = at ? w.risesAt(time(at), compassWord(sky.position(o, at).az, sky.lang).at) : '';
       break;
     }
     case 'untergang': {
       const at = sky.setBefore(o, t);
-      reason = 'Schon untergegangen.';
-      detail = at ? `Unter dem Horizont seit ${spokenTime(at, tz)}.` : '';
+      reason = w.set;
+      detail = at ? w.setAt(time(at)) : '';
       break;
     }
     default: {
       const at = sky.risesAfter(o, t);
-      reason = 'Zu tief am Horizont.';
-      detail = at ? `Ab ${spokenTime(at, tz)} steht es hoch genug.` : 'Bäume und Dunst verdecken es.';
+      reason = w.low;
+      detail = at ? w.highEnoughAt(time(at)) : w.hidden;
     }
   }
   return { id: o.id, name: o.name, reason, detail, thumb: thumbOf(o) };
@@ -395,7 +400,7 @@ export function listFor(sky: NightSky, moment: Moment): SkyList {
   const t = moment.at;
   const visible: { view: ObjectView; object: SkyObject }[] = [];
   const hidden: HiddenView[] = [];
-  for (const o of OBJECTS) {
+  for (const o of objects(sky.lang)) {
     const e = sky.evaluate(o, t);
     if (e.visible) {
       visible.push({ view: viewOf(sky, o, moment, e.position), object: o });
@@ -434,7 +439,7 @@ export function listFor(sky: NightSky, moment: Moment): SkyList {
 
 /** The Milky Way can be seen at one of the moments. */
 export function milkyWayTonight(sky: NightSky, moments: readonly Moment[]): boolean {
-  const mw = OBJECTS.find((o) => o.id === 'milchstrasse') as SkyObject;
+  const mw = objects(sky.lang).find((o) => o.id === 'milchstrasse') as SkyObject;
   return moments.some((m) => sky.visibleAt(mw, m.at));
 }
 
@@ -444,13 +449,13 @@ export function milkyWayTonight(sky: NightSky, moments: readonly Moment[]): bool
  */
 export function highlightFor(sky: NightSky, moments: readonly Moment[], preselected: Moment): Highlight | null {
   if (milkyWayTonight(sky, moments)) {
-    return { id: 'milchstrasse', name: 'die Milchstrasse', direction: null };
+    return { id: 'milchstrasse', name: TONIGHT_SENTENCES[sky.lang].card.theMilkyWay, direction: null };
   }
   // The brightest planet at the preselected moment, else at any other moment.
   let best: { o: SkyObject; t: Date; mag: number } | null = null;
   for (const group of [[preselected], moments.filter((m) => m !== preselected)]) {
     for (const id of PLANETS) {
-      const o = OBJECTS.find((x) => x.id === id) as SkyObject;
+      const o = objects(sky.lang).find((x) => x.id === id) as SkyObject;
       const m = group.find((x) => sky.visibleAt(o, x.at));
       if (m) {
         const mag = magnitude(o.position.kind === 'body' ? o.position.body : 'moon', m.at);
@@ -464,12 +469,12 @@ export function highlightFor(sky: NightSky, moments: readonly Moment[], preselec
     }
   }
   if (best) {
-    return { id: best.o.id, name: best.o.name, direction: compassWord(sky.position(best.o, best.t).az).name };
+    return { id: best.o.id, name: best.o.name, direction: compassWord(sky.position(best.o, best.t).az, sky.lang).at };
   }
   const first = listFor(sky, preselected).visible.find((v) => v.id !== 'mond');
   if (!first) {
     return null;
   }
-  const o = OBJECTS.find((x) => x.id === first.id.split('+')[0]) as SkyObject;
-  return { id: o.id, name: o.name, direction: compassWord(sky.position(o, preselected.at).az).name };
+  const o = objects(sky.lang).find((x) => x.id === first.id.split('+')[0]) as SkyObject;
+  return { id: o.id, name: o.name, direction: compassWord(sky.position(o, preselected.at).az, sky.lang).at };
 }

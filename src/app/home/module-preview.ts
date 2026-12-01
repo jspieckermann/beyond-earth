@@ -2,6 +2,8 @@ import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SkyModule } from './data/modules';
 import { PREVIEW_SIZE } from './data/preview-placement';
+import { localized } from '../core/language';
+import { HOME_TEXT } from './i18n';
 import { WIDE_PREVIEW_SIZE } from './data/wide-sky';
 
 /** Small, non-modal preview of the selected module; it grows with its text instead of cutting it off. */
@@ -19,14 +21,14 @@ import { WIDE_PREVIEW_SIZE } from './data/wide-sky';
     '[style.min-height.px]': 'size().height',
   },
   template: `
-    <span class="status">{{ explored() ? 'Schon vertieft' : 'Noch nicht vertieft' }}</span>
+    <span class="status">{{ explored() ? t().explored : t().notExplored }}</span>
     <h2 [id]="previewId() + '-title'" class="title">{{ module().title }}</h2>
     <p class="line">{{ module().line }}</p>
     <a
       [routerLink]="['/module', module().slug]"
       class="enter mt-auto inline-flex min-h-11 items-center gap-1.5 self-start rounded-full border border-starlight/50 px-4 font-medium text-starlight hover:text-ink-bright"
     >
-      Eintauchen
+      {{ t().enter }}
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M5 12h14"></path>
@@ -87,5 +89,6 @@ export class ModulePreview {
   /** Larger preview for the tablet and desktop layouts. */
   readonly wide = input(false);
 
+  protected readonly t = localized(HOME_TEXT);
   protected readonly size = computed(() => (this.wide() ? WIDE_PREVIEW_SIZE : PREVIEW_SIZE));
 }

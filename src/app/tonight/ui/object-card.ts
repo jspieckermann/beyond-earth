@@ -1,4 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
+import { localized } from '../../core/language';
+import { TONIGHT_UI } from '../i18n';
 import { ObjectView } from '../engine/visibility';
 import { MarkedPhoto } from './marked-photo';
 import { ObjectThumb } from './object-thumb';
@@ -23,18 +25,18 @@ import { ObjectThumb } from './object-thumb';
     @if (open()) {
       <div class="body" [id]="bodyId()">
         <figure>
-          <span class="label">Mit dem blossen Auge</span>
+          <span class="label">{{ t().card.eyePhoto }}</span>
           <app-marked-photo [view]="view().eyeView" [name]="view().name" [priority]="priority()" />
-          <figcaption>{{ view().eyeView.caption }} Bild: <a [href]="view().eyeView.picture.source" target="_blank" rel="noopener">{{ view().eyeView.picture.author }}</a>, {{ view().eyeView.picture.licence }}</figcaption>
+          <figcaption>{{ view().eyeView.caption }} {{ t().card.picture }} <a [href]="view().eyeView.picture.source" target="_blank" rel="noopener">{{ view().eyeView.picture.author }}</a>, {{ view().eyeView.picture.licence }}</figcaption>
         </figure>
 
         <p class="eye">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
-          <span><strong>Mit dem Auge:</strong> {{ view().eye }}</span>
+          <span><strong>{{ t().card.eye }}</strong> {{ view().eye }}</span>
         </p>
 
         <div class="find">
-          <h4>So findest du es</h4>
+          <h4>{{ t().card.find }}</h4>
           @if (view().steps; as steps) {
             <ol>
               @for (s of steps; track $index) {
@@ -42,7 +44,7 @@ import { ObjectThumb } from './object-thumb';
               }
             </ol>
           } @else {
-            <p class="soft">Eine Anleitung für diesen Ort gibt es noch nicht. Die Schritte sind bisher für Mitteleuropa geschrieben.</p>
+            <p class="soft">{{ t().card.noGuide }}</p>
           }
         </div>
         <p class="span"><strong>Sichtbar:</strong> {{ view().span }}</p>
@@ -93,5 +95,6 @@ export class ObjectCard {
   readonly priority = input(false);
   readonly toggled = output<void>();
 
+  protected readonly t = localized(TONIGHT_UI);
   protected readonly bodyId = computed(() => `object-${this.view().id.replace('+', '-')}`);
 }

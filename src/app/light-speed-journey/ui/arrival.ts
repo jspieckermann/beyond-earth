@@ -1,4 +1,6 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Language, localized } from '../../core/language';
+import { LIGHT_SPEED_TEXT } from '../i18n';
+import { Component, computed, input, output, inject } from '@angular/core';
 import { formatCount, formatDuration } from '../engine/format';
 import { TravelResult } from '../engine/travel';
 
@@ -13,24 +15,24 @@ import { TravelResult } from '../engine/travel';
     @if (r.kind === 'journey') {
       <dl class="numbers">
         <div>
-          <dt>An Bord</dt>
+          <dt>{{ t().arrival.board }}</dt>
           <dd>{{ prefix() }}{{ duration(r.boardYears) }}</dd>
         </div>
         <div>
-          <dt>Auf der Erde</dt>
+          <dt>{{ t().arrival.earth }}</dt>
           <dd>{{ prefix() }}{{ duration(r.earthYears) }}</dd>
         </div>
         <div>
-          <dt>Generationen an Bord</dt>
+          <dt>{{ t().arrival.generationsBoard }}</dt>
           <dd>{{ prefix() }}{{ count(r.generationsBoard) }}</dd>
         </div>
         <div>
-          <dt>Generationen auf der Erde</dt>
+          <dt>{{ t().arrival.generationsEarth }}</dt>
           <dd>{{ prefix() }}{{ count(r.generationsEarth) }}</dd>
         </div>
       </dl>
       @if (r.arrivalYear !== null) {
-        <p class="year">Ankunft im Jahr {{ r.arrivalYear }}, nach Erdzeit</p>
+        <p class="year">{{ t().arrival.year(r.arrivalYear) }}</p>
       }
       <div class="figures" role="img" [attr.aria-label]="figuresLabel()">
         @for (f of figureSlots(); track $index) {
@@ -38,23 +40,23 @@ import { TravelResult } from '../engine/travel';
         }
       </div>
       @if (r.figures.unit > 1) {
-        <p class="legend">Eine Figur steht für {{ count(r.figures.unit) }} Generationen.</p>
+        <p class="legend">{{ t().arrival.legend(count(r.figures.unit)) }}</p>
       }
       @if (r.anchor) {
         <p class="anchor">{{ r.anchor }}</p>
       }
       @if (r.lowerBound) {
-        <p class="note">Mindestens: Während der Reise dehnt sich der Raum weiter aus, das Ziel rückt also noch weiter weg.</p>
+        <p class="note">{{ t().arrival.lowerBound }}</p>
       }
     } @else if (r.kind === 'never') {
-      <p class="never">Nie.</p>
+      <p class="never">{{ t().arrival.never }}</p>
     }
-    <p class="outcome">„{{ r.outcome }}“</p>
+    <p class="outcome">{{ t().arrival.quote(r.outcome) }}</p>
     @if (r.kind === 'journey' && r.birthLine) {
       <p class="birth">{{ r.birthLine }}</p>
     }
     @if (shareable() && r.kind === 'journey') {
-      <button type="button" class="share" (click)="share.emit()">Bild teilen</button>
+      <button type="button" class="share" (click)="share.emit()">{{ t().arrival.share }}</button>
     }
   `,
   styleUrl: './arrival.css',
@@ -64,10 +66,12 @@ export class Arrival {
   /** Offer "Bild teilen" (free exploration). */
   readonly shareable = input(false);
   readonly share = output<void>();
+  private readonly lang = inject(Language).current;
+  protected readonly t = localized(LIGHT_SPEED_TEXT);
 
   protected readonly prefix = computed(() => {
     const r = this.result();
-    return r.kind === 'journey' && r.lowerBound ? 'mindestens ' : '';
+    return r.kind === 'journey' && r.lowerBound ? this.t().atLeast : '';
   });
 
   protected readonly figureSlots = computed(() => {
@@ -81,14 +85,14 @@ export class Arrival {
       return '';
     }
     const n = r.generationsBoard;
-    return n === 1 ? 'Eine Generation an Bord' : `${formatCount(n)} Generationen an Bord`;
+    return this.t().arrival.figures(n, formatCount(n, this.lang()));
   });
 
   protected duration(years: number): string {
-    return formatDuration(years);
+    return formatDuration(years, this.lang());
   }
 
   protected count(n: number): string {
-    return formatCount(n);
+    return formatCount(n, this.lang());
   }
 }

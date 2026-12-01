@@ -7,7 +7,7 @@ Modul D "Licht als Zeitmaschine": on one page, users learn why every look at the
 ## Requirements
 
 ### Requirement: Module entry
-Activating "Eintauchen" for "Licht als Zeitmaschine" on the home screen SHALL open the Modul D experience at its module address in its free-exploration variant. The page SHALL be in German, have the document title "Licht als Zeitmaschine · Die Milchstrasse erleben", start at its top and move keyboard focus to its main heading. It SHALL NOT ask for the user's location. A visible "Zurück zum Himmel" control SHALL return to the home screen at any time.
+Activating "Eintauchen" for "Licht als Zeitmaschine" on the home screen SHALL open the Modul D experience at its module address in its free-exploration variant. The page SHALL be in the current language (see the localization capability), have the document title "Licht als Zeitmaschine · Die Milchstrasse erleben", start at its top and move keyboard focus to its main heading. It SHALL NOT ask for the user's location. A visible "Zurück zum Himmel" control SHALL return to the home screen at any time.
 
 #### Scenario: Enter from the home screen
 - **WHEN** the user selects the "Licht als Zeitmaschine" star and activates "Eintauchen"

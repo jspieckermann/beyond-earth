@@ -2,19 +2,23 @@
 
 ## About the project
 
-Die Milchstrasse erleben is a web app that lets laypeople feel the scale of our galaxy instead of just looking at it, from a zoom out to the edge of the universe and journeys at light speed and the history of the Earth told in rounds around the galaxy to their own birth star, whose light set off the year they were born, and then sends them outside: Heute Nacht shows what they can see tonight from their own place with the naked eye. Above all, the project evaluates the AI-assisted interplay of vision, rough concept, detailed concept and spec-driven design.
+Beyond Earth is a web app that lets laypeople feel the scale of our galaxy instead of just looking at it, from a zoom out to the edge of the universe and journeys at light speed and the history of the Earth told in rounds around the galaxy to their own birth star, whose light set off the year they were born, and then sends them outside: Heute Nacht shows what they can see tonight from their own place with the naked eye. Above all, the project evaluates the AI-assisted interplay of vision, rough concept, detailed concept and spec-driven design.
+
+### Languages
+
+The app speaks German and English ("Experience the Milky Way"). On a first visit it follows the browser: German when the browser prefers German, English otherwise. The choice under „Sprache“ / "Language" in the settings (the icon with three sliders at the top right of every page) applies at once, without reloading and without losing what was entered, and stays on the device. The document language, document titles, numbers, dates and units follow the language; addresses stay the same in both. Places in Tonight are named as they are known in the chosen language ("München" / "Munich") and can be found under any of their names. Texts live in typed catalogs per feature (`i18n.ts`) and, for the data of the modules, in English overlays next to the German data (`*.en.ts`), so a missing English text fails the type check. The concepts are bilingual as well.
 
 ### Concepts
 
-The app is written in German, and so are its concepts:
+Each concept is written in German and English in the same file: the German text comes first, the English version follows, and a line at the top of each part switches between them.
 
-- [Vision: Die Milchstrasse erleben](concepts/Vision.md): the initial prompt the concept was built from
-- [Konzept: Die Milchstrasse erleben](concepts/Konzept%20Die%20Milchstrasse%20erleben.md): rough concept of the whole app
-- [Modul A: Die Reise nach draussen](concepts/Modul%20A%20Die%20Reise%20nach%20draussen.md): detailed concept of the zoom from the Earth to the universe
-- [Modul B: Reisen mit Lichtgeschwindigkeit](concepts/Modul%20B%20Reisen%20mit%20Lichtgeschwindigkeit.md): detailed concept of the light-speed travel planner
-- [Modul C: Das galaktische Jahr](concepts/Modul%20C%20Das%20galaktische%20Jahr.md): detailed concept of the Sun's journey around the galactic centre and the Earth of the past
-- [Modul D: Licht als Zeitmaschine](concepts/Modul%20D%20Licht%20als%20Zeitmaschine.md): detailed concept of the birth star and the light ladder from the Moon to the oldest light
-- [Heute Nacht](concepts/Heute%20Nacht.md): detailed concept of what can be seen tonight with the naked eye, and how to find it
+- [Vision: Experience the Milky Way](concepts/Vision.md): the initial prompt the concept was built from
+- [Concept: Experience the Milky Way](concepts/Concept%20Experience%20the%20Milky%20Way.md): rough concept of the whole app
+- [Module A: The journey outwards](concepts/Module%20A%20The%20Journey%20Outwards.md): detailed concept of the zoom from the Earth to the universe
+- [Module B: Travelling at the speed of light](concepts/Module%20B%20Travelling%20at%20the%20Speed%20of%20Light.md): detailed concept of the light-speed travel planner
+- [Module C: The galactic year](concepts/Module%20C%20The%20Galactic%20Year.md): detailed concept of the Sun's journey around the galactic centre and the Earth of the past
+- [Module D: Light as a time machine](concepts/Module%20D%20Light%20as%20a%20Time%20Machine.md): detailed concept of the birth star and the light ladder from the Moon to the oldest light
+- [Tonight](concepts/Tonight.md): detailed concept of what can be seen tonight with the naked eye, and how to find it
 
 The specifications derived from them live in [openspec/specs](openspec/specs), the archived changes in [openspec/changes/archive](openspec/changes/archive).
 
@@ -100,7 +104,7 @@ Light needs time for its way, so every look at the stars is a look into the past
 
 ### Heute Nacht
 
-What can I see tonight from here with the naked eye, and how do I find it? Everything is on one page: the place and how dark it is there on top, below it the conditions of the night, three moments (Abends, Mitternacht, Morgens) and the objects visible at the chosen moment, from the Moon and the planets to bright stars, constellations and, on good nights, the Milky Way. Each object shows where it stands (compass direction and height in fists), a dark night photo as the eye sees it with the object marked, a sentence on what the eye really sees and three or four steps to find it. Below follows what is not visible tonight and why, and the next good night for the Milky Way. Sun, Moon, planets and stars are calculated on the device with [astronomy-engine](https://github.com/cosinekitty/astronomy); the place list (towns in Germany, Austria and Switzerland and the dark-sky places) ships with the app, so no place ever leaves the device.
+What can I see tonight from here with the naked eye, and how do I find it? Everything is on one page: the place and how dark it is there on top, below it the conditions of the night, three moments (Abends, Mitternacht, Morgens) and the objects visible at the chosen moment, from the Moon and the planets to bright stars, constellations and, on good nights, the Milky Way. Each object shows where it stands (compass direction and height in fists), a dark night photo as the eye sees it with the object marked, a sentence on what the eye really sees and three or four steps to find it. Below follows what is not visible tonight and why, and the next good night for the Milky Way. Sun, Moon, planets and stars are calculated on the device with [astronomy-engine](https://github.com/cosinekitty/astronomy); the place list (towns worldwide, graded by size, with their German and English names, and the dark-sky places of Europe, built from GeoNames by `scripts/build-places.mjs`) ships with the app and loads in the background, so no place ever leaves the device. The guides to each object hold for places between 45° and 56° North.
 
 | Desktop: Hamburg on 26 November 2026, a nearly full Moon |
 | --- |

@@ -1,3 +1,5 @@
+import { Lang } from '../../core/language';
+import { SKY_WORDS } from '../i18n';
 /** Local dates and times in a place's IANA time zone, without a date library. */
 
 export interface LocalDate {
@@ -90,10 +92,10 @@ export function clockTime(date: Date, tz: string): string {
   return `${p.hour}:${String(p.minute).padStart(2, '0')}`;
 }
 
-/** "23 Uhr" on the hour, otherwise "23:05 Uhr". */
-export function spokenTime(date: Date, tz: string): string {
+/** "23 Uhr" on the hour, otherwise "23:05 Uhr"; in English "23:00", "23:05". */
+export function spokenTime(date: Date, tz: string, lang: Lang = 'de'): string {
   const p = localParts(roundToFive(date), tz);
-  return p.minute === 0 ? `${p.hour} Uhr` : `${p.hour}:${String(p.minute).padStart(2, '0')} Uhr`;
+  return SKY_WORDS[lang].spoken(p.hour, p.minute);
 }
 
 /** Hours since local midnight, 0–24, rounded to five minutes. */
@@ -102,14 +104,11 @@ export function localHour(date: Date, tz: string): number {
   return p.hour + p.minute / 60;
 }
 
-const WEEKDAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-
-export function weekday(d: LocalDate): string {
-  return WEEKDAYS[new Date(Date.UTC(d.year, d.month - 1, d.day)).getUTCDay()];
+export function weekday(d: LocalDate, lang: Lang = 'de'): string {
+  return SKY_WORDS[lang].weekdays[new Date(Date.UTC(d.year, d.month - 1, d.day)).getUTCDay()];
 }
 
-/** "24. November" */
-export function dayAndMonth(d: LocalDate): string {
-  return `${d.day}. ${MONTHS[d.month - 1]}`;
+/** "24. November", in English "24 November" */
+export function dayAndMonth(d: LocalDate, lang: Lang = 'de'): string {
+  return SKY_WORDS[lang].dayAndMonth(d.day, d.month);
 }

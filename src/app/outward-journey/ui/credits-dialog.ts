@@ -1,5 +1,7 @@
-import { Component, ElementRef, afterNextRender, inject, output, viewChild } from '@angular/core';
-import { CREDITS, CREDIT_KIND_LABEL } from '../data/credits';
+import { Component, ElementRef, afterNextRender, computed, inject, output, viewChild } from '@angular/core';
+import { Language, localized } from '../../core/language';
+import { CREDIT_KIND_LABELS, credits } from '../data/credits';
+import { JOURNEY_TEXT } from '../i18n';
 import { JourneyUi } from '../journey-ui';
 
 /** "Bildnachweise": every picture and data set of the module with source and licence. */
@@ -9,13 +11,13 @@ import { JourneyUi } from '../journey-ui';
   template: `
     <dialog #dialog aria-labelledby="credits-title" (close)="close()" (cancel)="close()">
       <div class="head">
-        <h2 id="credits-title">Bildnachweise</h2>
-        <button type="button" aria-label="Bildnachweise schliessen" (click)="close()">
+        <h2 id="credits-title">{{ t().credits.title }}</h2>
+        <button type="button" [attr.aria-label]="t().credits.close" (click)="close()">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
       </div>
       <ul>
-        @for (c of credits; track c.title) {
+        @for (c of credits(); track c.url + c.title) {
           <li>
             <strong>{{ c.title }}</strong>
             <span>{{ c.kind }} · {{ c.source }} · {{ c.licence }}</span>
@@ -42,7 +44,12 @@ export class CreditsDialog {
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   readonly closed = output<void>();
 
-  protected readonly credits = Object.values(CREDITS).map((c) => ({ ...c, kind: CREDIT_KIND_LABEL[c.kind] }));
+  private readonly lang = inject(Language).current;
+  protected readonly t = localized(JOURNEY_TEXT);
+  protected readonly credits = computed(() => {
+    const lang = this.lang();
+    return Object.values(credits(lang)).map((c) => ({ ...c, kind: CREDIT_KIND_LABELS[lang][c.kind] }));
+  });
 
   constructor() {
     afterNextRender(() => {

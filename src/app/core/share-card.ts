@@ -1,11 +1,16 @@
 import { Service } from '@angular/core';
+import { formatNumber, lowerCase } from './format';
+import { APP_NAME as APP_NAMES } from './i18n';
+import { Lang } from './language';
+import { SHARE_TEXT } from './share-i18n';
 
 export type CardKind = 'kronkorken' | 'muenze' | 'alter' | 'reise' | 'geburtsstern';
 
 /** Width and height of a card image (portrait, fits most social feeds). */
 export const CARD_WIDTH = 1080;
 export const CARD_HEIGHT = 1350;
-export const APP_NAME = 'Die Milchstrasse erleben';
+/** The app name on German cards. */
+export const APP_NAME = APP_NAMES.de;
 
 export interface CardData {
   /** For the age card: the planet in dative form ("dem Mars") and the age ("16"). */
@@ -69,46 +74,52 @@ export interface JourneyCard {
 /** Separates the paragraphs of a card's text. */
 export const PARAGRAPH = '\n\n';
 
-/** File name of the default cards. */
-export const DEFAULT_FILE_NAME = 'milchstrasse.png';
+/** File name of the default cards in German. */
+export const DEFAULT_FILE_NAME = SHARE_TEXT.de.defaultFile;
+
+/** File name of the default cards in a language: "milchstrasse.png" or "milky-way.png". */
+export const defaultFileName = (lang: Lang): string => SHARE_TEXT[lang].defaultFile;
 
 
-function journeyText(j: JourneyCard): string {
-  const min = j.lowerBound ? 'mindestens ' : '';
-  const generations =
-    j.generations === 1 && !j.lowerBound
-      ? 'An Bord vergeht dabei eine Generation.'
-      : `An Bord vergehen dabei ${min}${j.generations.toLocaleString('de-DE')} Generationen.`;
-  return `Nach ${j.destination} mit ${j.percent} % der Lichtgeschwindigkeit: ${min}${j.duration}.${PARAGRAPH}${generations}`;
+function journeyText(j: JourneyCard, lang: Lang): string {
+  const t = SHARE_TEXT[lang];
+  const min = j.lowerBound ? t.atLeast : '';
+  const generations = j.generations === 1 && !j.lowerBound ? t.oneGeneration : t.generations(min, formatNumber(lang, j.generations));
+  return `${t.journey(j.destination, j.percent, min, j.duration)}${PARAGRAPH}${generations}`;
 }
 
 /** A file name from a name: lower case, umlauts written out, other characters as dashes ("Sagittarius A*" → "sagittarius-a.png"). */
-export function cardFileName(name: string): string {
-  const slug = name
-    .toLocaleLowerCase('de-DE')
+export function cardFileName(name: string, lang: Lang = 'de'): string {
+  const slug = lowerCase(lang, name)
     .replaceAll('ä', 'ae')
     .replaceAll('ö', 'oe')
     .replaceAll('ü', 'ue')
     .replaceAll('ß', 'ss')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
-  return slug ? `${slug}.png` : DEFAULT_FILE_NAME;
+  return slug ? `${slug}.png` : defaultFileName(lang);
 }
 
 /** The headline of a card. Cards never contain the birth year. */
-export function cardText(kind: CardKind, data: CardData = {}): string {
+export function cardText(kind: CardKind, data: CardData = {}, lang: Lang = 'de'): string {
+  const t = SHARE_TEXT[lang];
   switch (kind) {
     case 'kronkorken':
-      return 'Wäre die Milchstrasse so gross wie Europa, wäre unser Sonnensystem ein Kronkorken.';
+      return t.kronkorken;
     case 'muenze':
-      return 'Wäre die Milchstrasse eine Münze, läge Andromeda einen halben Meter entfernt.';
+      return t.muenze;
     case 'alter':
-      return `Auf ${data.planetDative ?? 'dem Mars'} wäre ich ${data.age ?? ''}.`;
+      return t.age(data.planetDative ?? t.ageFallback, data.age ?? '');
     case 'reise':
-      return data.journey ? journeyText(data.journey) : 'Reisen mit Lichtgeschwindigkeit';
+      return data.journey ? journeyText(data.journey, lang) : t.journeyTitle;
     case 'geburtsstern':
-      return data.birthStar ? `Mein Geburtsstern: ${data.birthStar.name}.${PARAGRAPH}${data.birthStar.sentence}` : 'Mein Geburtsstern';
+      return data.birthStar ? `${t.birthStar(data.birthStar.name)}${PARAGRAPH}${data.birthStar.sentence}` : t.birthStarTitle;
   }
+}
+
+/** The file name of the birth-star card: "geburtsstern-arktur.png" or "birth-star-arcturus.png". */
+export function birthStarFileName(star: string, lang: Lang = 'de'): string {
+  return cardFileName(`${SHARE_TEXT[lang].birthStarFile} ${star}`, lang);
 }
 
 /** Splits text into lines that fit `maxWidth` with the given measure function. */
@@ -140,7 +151,7 @@ export type ShareResult = 'shared' | 'cancelled' | 'downloaded' | 'failed';
 @Service()
 export class ShareCard {
   /** Draws a card onto `ctx` (CARD_WIDTH × CARD_HEIGHT), with an optional picture above the sentence. */
-  draw(ctx: CanvasRenderingContext2D, text: string, picture: CardPicture | null = null): void {
+  draw(ctx: CanvasRenderingContext2D, text: string, picture: CardPicture | null = null, lang: Lang = 'de'): void {
     const sky = ctx.createLinearGradient(0, 0, CARD_WIDTH * 0.4, CARD_HEIGHT);
     sky.addColorStop(0, '#0b1124');
     sky.addColorStop(1, '#03050c');
@@ -203,7 +214,7 @@ export class ShareCard {
     });
     ctx.fillStyle = '#f3d9a4';
     ctx.font = '600 30px Inter, system-ui, sans-serif';
-    ctx.fillText(APP_NAME.toUpperCase(), 100, CARD_HEIGHT - 140);
+    ctx.fillText(APP_NAMES[lang].toUpperCase(), 100, CARD_HEIGHT - 140);
   }
 
   /** The picture, fitted into its box: spheres centred, photos with rounded corners. */
@@ -225,7 +236,7 @@ export class ShareCard {
   }
 
   /** Renders a card to a PNG blob, or null where canvas is not available. */
-  async render(text: string, picture: CardPicture | null = null): Promise<Blob | null> {
+  async render(text: string, picture: CardPicture | null = null, lang: Lang = 'de'): Promise<Blob | null> {
     if (typeof document === 'undefined') {
       return null;
     }
@@ -237,7 +248,7 @@ export class ShareCard {
     if (!ctx) {
       return null;
     }
-    this.draw(ctx, text, picture);
+    this.draw(ctx, text, picture, lang);
     return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), 'image/png'));
   }
 

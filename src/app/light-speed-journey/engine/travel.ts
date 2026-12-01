@@ -1,3 +1,6 @@
+import { formatNumber } from '../../core/format';
+import { Lang } from '../../core/language';
+import { LIGHT_SPEED_TEXT } from '../i18n';
 import { formatCount } from './format';
 
 /**
@@ -26,14 +29,8 @@ export const TRAVEL_RULES = {
   ],
 } as const;
 
-export const OUTCOMES = {
-  here: 'Du musst nicht reisen. Du bist schon da, und das schon dein ganzes Leben.',
-  blink: 'Ein Wimpernschlag. Kein Gepäck nötig.',
-  arrive: 'Wer abfliegt, kommt an.',
-  arriveAlone: 'Du kommst an. Aber zu Hause kennt dich niemand mehr.',
-  generations: 'Wer abfliegt, kommt nie an. Erst die Enkel, die Urenkel, die Ururenkel.',
-  never: 'Nie. Selbst das Licht kommt dort nicht mehr an. Das Universum wächst schneller, als du dich näherst.',
-} as const;
+/** The closing sentences in German (the English ones are in the catalog). */
+export const OUTCOMES = LIGHT_SPEED_TEXT.de.outcomes;
 
 /** How a destination can be reached: already there, a journey (possibly a lower bound), or never. */
 export type Reach =
@@ -67,17 +64,19 @@ export function generations(years: number): number {
 }
 
 /** The history anchor nearest to a number of generations (on a logarithmic scale). */
-export function historyAnchor(gens: number): string | null {
+export function historyAnchor(gens: number, lang: Lang = 'de'): string | null {
   if (gens <= 1) {
     return null;
   }
+  const t = LIGHT_SPEED_TEXT[lang];
   if (gens > TRAVEL_RULES.beyondHistory) {
-    return `${formatCount(gens)} Generationen: mehr, als es Menschen unserer Art überhaupt gibt (rund 12.000 Generationen).`;
+    return t.beyondHistory(formatCount(gens, lang));
   }
-  const nearest = TRAVEL_RULES.anchors.reduce((best, a) =>
-    Math.abs(Math.log(a.generations / gens)) < Math.abs(Math.log(best.generations / gens)) ? a : best,
-  );
-  return `${formatCount(gens)} Generationen: Ungefähr so weit zurück liegt ${nearest.text}.`;
+  const anchors = TRAVEL_RULES.anchors;
+  const nearest = anchors.reduce((best, a, i) =>
+    Math.abs(Math.log(a.generations / gens)) < Math.abs(Math.log(anchors[best].generations / gens)) ? i : best,
+  0);
+  return t.anchor(formatCount(gens, lang), t.anchors[nearest]);
 }
 
 /** How many figures to draw and how many generations one figure stands for (1, 10, 100 …). */
@@ -89,39 +88,41 @@ export function figuresFor(gens: number): { count: number; unit: number } {
   return { count: Math.ceil(gens / unit), unit };
 }
 
-function outcomeFor(earthYears: number, boardYears: number, generationsEarth: number): string {
+function outcomeFor(earthYears: number, boardYears: number, generationsEarth: number, lang: Lang): string {
+  const outcomes = LIGHT_SPEED_TEXT[lang].outcomes;
   if (earthYears * SECONDS_PER_YEAR < 86_400) {
-    return OUTCOMES.blink;
+    return outcomes.blink;
   }
   if (boardYears <= TRAVEL_RULES.oneGenerationUpTo) {
-    return generationsEarth > 1 ? OUTCOMES.arriveAlone : OUTCOMES.arrive;
+    return generationsEarth > 1 ? outcomes.arriveAlone : outcomes.arrive;
   }
-  return OUTCOMES.generations;
+  return outcomes.generations;
 }
 
 /** A journey started at birth (1 July of the birth year): already arrived, or how far along it would be today. */
-function birthLineFor(earthYears: number, birthYear: number, now: Date): string {
+function birthLineFor(earthYears: number, birthYear: number, now: Date, lang: Lang): string {
+  const t = LIGHT_SPEED_TEXT[lang];
   const born = Date.UTC(birthYear, 6, 1);
   const elapsed = (now.getTime() - born) / MS_PER_YEAR;
   if (elapsed >= earthYears) {
-    const year = Math.floor(birthYear + 0.5 + earthYears);
-    return `Wärst du bei deiner Geburt aufgebrochen, wärst du schon angekommen: im Jahr ${year}.`;
+    return t.birthArrived(Math.floor(birthYear + 0.5 + earthYears));
   }
   const share = (elapsed / earthYears) * 100;
-  const shown = share < 0.01 ? 'noch nicht einmal 0,01 %' : `${share.toLocaleString('de-DE', { maximumSignificantDigits: 2 })} %`;
-  return `Wärst du bei deiner Geburt aufgebrochen, hättest du heute ${shown} des Weges geschafft.`;
+  const shown = share < 0.01 ? t.notEvenAHundredth : `${formatNumber(lang, share, { maximumSignificantDigits: 2 })} %`;
+  return t.birthProgress(shown);
 }
 
 /**
  * The journey to a destination at a speed `beta` (fraction of c): constant speed, no acceleration or braking.
  * Time on board follows the time dilation of special relativity.
  */
-export function travel(reach: Reach, beta: number, now: Date, birthYear: number | null = null): TravelResult {
+export function travel(reach: Reach, beta: number, now: Date, birthYear: number | null = null, lang: Lang = 'de'): TravelResult {
+  const outcomes = LIGHT_SPEED_TEXT[lang].outcomes;
   if (reach.kind === 'here') {
-    return { kind: 'here', outcome: OUTCOMES.here };
+    return { kind: 'here', outcome: outcomes.here };
   }
   if (reach.kind === 'never') {
-    return { kind: 'never', outcome: OUTCOMES.never };
+    return { kind: 'never', outcome: outcomes.never };
   }
   const earthYears = reach.lightYears / beta;
   const boardYears = earthYears * Math.sqrt(1 - beta * beta);
@@ -136,9 +137,9 @@ export function travel(reach: Reach, beta: number, now: Date, birthYear: number 
     generationsEarth,
     arrivalYear: earthYears < TRAVEL_RULES.arrivalYearBelow ? Math.floor(now.getUTCFullYear() + earthYears) : null,
     lowerBound,
-    outcome: outcomeFor(earthYears, boardYears, generationsEarth),
-    anchor: historyAnchor(generationsBoard),
+    outcome: outcomeFor(earthYears, boardYears, generationsEarth, lang),
+    anchor: historyAnchor(generationsBoard, lang),
     figures: figuresFor(generationsBoard),
-    birthLine: birthYear !== null && !lowerBound ? birthLineFor(earthYears, birthYear, now) : null,
+    birthLine: birthYear !== null && !lowerBound ? birthLineFor(earthYears, birthYear, now, lang) : null,
   };
 }

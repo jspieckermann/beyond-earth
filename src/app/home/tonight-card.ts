@@ -1,5 +1,7 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { localized } from '../core/language';
+import { HOME_TEXT } from './i18n';
 import { TonightInfo } from '../core/models';
 
 const SCALE = [1, 2, 3, 4, 5] as const;
@@ -16,9 +18,9 @@ const SCALE = [1, 2, 3, 4, 5] as const;
           <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path>
         </svg>
         @if (info(); as tonight) {
-          Heute Nacht · {{ tonight.location }}
+          {{ t().tonight }} · {{ tonight.location }}
         } @else {
-          Heute Nacht
+          {{ t().tonight }}
         }
       </span>
 
@@ -29,13 +31,13 @@ const SCALE = [1, 2, 3, 4, 5] as const;
         }
         <span class="meta">
           <span class="flex items-center gap-1.5">
-            <span aria-hidden="true">Himmel</span>
+            <span aria-hidden="true">{{ t().sky }}</span>
             <span class="flex gap-[3px]" aria-hidden="true">
               @for (step of scale; track step) {
                 <span class="pip" [class.on]="step <= tonight.darkness"></span>
               }
             </span>
-            <span class="sr-only">Dunkelheit {{ tonight.darkness }} von 5</span>
+            <span class="sr-only">{{ t().darkness(tonight.darkness) }}</span>
           </span>
           @if (tonight.darkFrom) {
             <span>{{ tonight.darkFrom }}</span>
@@ -45,19 +47,19 @@ const SCALE = [1, 2, 3, 4, 5] as const;
           }
         </span>
         <span class="choose">
-          Was du heute siehst
+          {{ t().whatYouSee }}
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
             <path d="M9 6l6 6-6 6"></path>
           </svg>
         </span>
       } @else {
-        <span class="title">Wo stehst du heute Nacht?</span>
+        <span class="title">{{ t().question }}</span>
         <span class="mission">
-          <span>Wähle einen Ort, dann zeigt dir der Himmel, was heute zu sehen ist.</span>
+          <span>{{ t().mission }}</span>
         </span>
         <span class="choose">
-          Ort wählen
+          {{ t().choosePlace }}
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
             <path d="M9 6l6 6-6 6"></path>
@@ -127,4 +129,5 @@ export class TonightCard {
   readonly info = input<TonightInfo | null>(null);
 
   protected readonly scale = SCALE;
+  protected readonly t = localized(HOME_TEXT);
 }

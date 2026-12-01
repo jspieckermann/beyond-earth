@@ -1,3 +1,5 @@
+import { Lang } from '../../core/language';
+import { SKY_WORDS } from '../i18n';
 import { Night, spanMiddle } from './night';
 import { localParts, zonedTime } from './time';
 
@@ -27,8 +29,8 @@ function toHour(date: Date, tz: string, down = false): Date {
   return new Date(!down && p.minute >= 30 ? start + HOUR : start);
 }
 
-function clock(date: Date, tz: string): string {
-  return `${localParts(date, tz).hour} Uhr`;
+function clock(date: Date, tz: string, lang: Lang): string {
+  return SKY_WORDS[lang].momentClock(localParts(date, tz).hour);
 }
 
 /**
@@ -36,11 +38,12 @@ function clock(date: Date, tz: string): string {
  * between sunset and sunrise, „Morgens“ at the start of nautical twilight; all on the full hour. When the Sun does not
  * get 12° below the horizon (or the three would not follow each other), they lie two hours apart around the darkest moment.
  */
-export function momentsFor(night: Night, tz: string): readonly Moment[] {
+export function momentsFor(night: Night, tz: string, lang: Lang = 'de'): readonly Moment[] {
+  const names = SKY_WORDS[lang].moments;
   const make = (evening: Date, middle: Date, morning: Date): Moment[] => [
-    { id: 'abends', name: 'Abends', at: evening, clock: clock(evening, tz) },
-    { id: 'mitternacht', name: 'Mitternacht', at: middle, clock: clock(middle, tz) },
-    { id: 'morgens', name: 'Morgens', at: morning, clock: clock(morning, tz) },
+    { id: 'abends', name: names.abends, at: evening, clock: clock(evening, tz, lang) },
+    { id: 'mitternacht', name: names.mitternacht, at: middle, clock: clock(middle, tz, lang) },
+    { id: 'morgens', name: names.morgens, at: morning, clock: clock(morning, tz, lang) },
   ];
   const around = () => {
     const d = toHour(night.darkest, tz);

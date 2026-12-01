@@ -1,12 +1,15 @@
-import { Component, ElementRef, afterNextRender, computed, inject, input, linkedSignal, output, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, afterNextRender, computed, effect, inject, input, linkedSignal, output, signal, untracked, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CLOCK } from '../core/clock';
 import { FactSheet } from '../core/fact-sheet';
 import { DarknessLevel } from '../core/models';
 import { NightMode } from '../core/night-mode';
 import { TonightService } from '../core/tonight';
-import { TONIGHT_FACTS } from './data/facts';
-import { listedPlace, suggestedDarkness, suggestionReason } from './data/places';
+import { COMMON } from '../core/i18n';
+import { Language, localized } from '../core/language';
+import { tonightFacts } from './data/facts';
+import { PlaceListLoader, listedPlace, storedPlace, suggestedDarkness, suggestionReason } from './data/places';
+import { TONIGHT_UI } from './i18n';
 import { altitude } from './engine/ephemeris';
 import { MomentId, momentsFor, preselectedMoment } from './engine/moments';
 import { tonight } from './engine/night';
@@ -56,13 +59,21 @@ export class Tonight {
   /** Guided journey: „Überspringen“ was activated. */
   protected readonly skipped = signal(false);
   protected readonly factsOpen = signal(false);
-  protected readonly facts = TONIGHT_FACTS;
+  private readonly lang = inject(Language).current;
+  protected readonly ui = localized(TONIGHT_UI);
+  protected readonly common = localized(COMMON);
+  protected readonly facts = computed(() => tonightFacts(this.lang()));
+  private readonly places = inject(PlaceListLoader);
 
   /** The level suggested for the stored place, and the line saying so while it is the chosen one. */
   private readonly suggestion = computed(() => {
     const p = this.place();
-    const listed = p && p.source === 'list' ? listedPlace(p.name, p.lat, p.lon) : null;
-    return p ? { level: suggestedDarkness(listed), reason: suggestionReason(listed) } : null;
+    const list = this.places.list();
+    if (!p || (p.source === 'list' && !list)) {
+      return null;
+    }
+    const listed = p.source === 'list' && list ? listedPlace(list, p) : null;
+    return { level: suggestedDarkness(listed), reason: suggestionReason(listed, this.lang()) };
   });
   protected readonly darknessHint = computed(() => {
     const s = this.suggestion();
@@ -77,12 +88,12 @@ export class Tonight {
     const p = this.place();
     const n = this.night();
     const d = this.darkness();
-    return p && n && d ? new NightSky(p, n, d) : null;
+    return p && n && d ? new NightSky(p, n, d, this.lang()) : null;
   });
   protected readonly moments = computed(() => {
     const p = this.place();
     const n = this.night();
-    return p && n ? momentsFor(n, p.tz) : [];
+    return p && n ? momentsFor(n, p.tz, this.lang()) : [];
   });
   protected readonly momentId = linkedSignal<MomentId>(() => {
     const m = this.moments();
@@ -110,21 +121,21 @@ export class Tonight {
     const p = this.place();
     const n = this.night();
     const l = this.list();
-    return p && n && l ? conditionsFor(n, p.tz, l.moonDisturbs) : null;
+    return p && n && l ? conditionsFor(n, p.tz, l.moonDisturbs, this.lang()) : null;
   });
   protected readonly summary = computed(() => {
     const n = this.night();
     const d = this.darkness();
     const l = this.list();
     const m = this.moment();
-    return n && d && l && m ? summarySentence(l, m, n, d) : '';
+    return n && d && l && m ? summarySentence(l, m, n, d, this.lang()) : '';
   });
   protected readonly milkyWay = computed(() => {
     const p = this.place();
     const n = this.night();
     const d = this.darkness();
     const s = this.sky();
-    return p && n && d && s ? milkyWayNote(p, n, d, milkyWayTonight(s, this.moments())) : null;
+    return p && n && d && s ? milkyWayNote(p, n, d, milkyWayTonight(s, this.moments()), this.lang()) : null;
   });
   protected readonly moonUp = computed(() => {
     const p = this.place();
@@ -133,11 +144,24 @@ export class Tonight {
   });
 
   constructor() {
-    // A place stored without a level (older data) gets the suggested one.
-    const s = this.suggestion();
-    if (s && !this.darkness()) {
-      this.service.setDarkness(s.level);
-    }
+    // The place list loads in the background, so the page never waits for it.
+    void this.places.load();
+    // A place stored without a level (older data) gets the suggested one, as soon as it is known.
+    effect(() => {
+      const s = this.suggestion();
+      if (s && !untracked(() => this.darkness())) {
+        untracked(() => this.service.setDarkness(s.level));
+      }
+    });
+    // A listed place stored before both languages existed gets its names in both languages.
+    effect(() => {
+      const p = this.place();
+      const list = this.places.list();
+      const listed = p && !p.labels && p.source === 'list' && list ? listedPlace(list, p) : null;
+      if (listed) {
+        untracked(() => this.service.choosePlace(storedPlace(listed)));
+      }
+    });
     afterNextRender(() => this.heading()?.nativeElement.focus());
   }
 

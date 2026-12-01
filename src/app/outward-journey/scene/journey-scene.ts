@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
-import { STAGES } from '../data/stages';
+import { STAGES, stages } from '../data/stages';
+import { JourneyUi } from '../journey-ui';
 import { labelOpacity, layerOpacity, layerScale } from '../engine/zoom-math';
 import { ZoomState } from '../engine/zoom-state';
 import { ZoomInput } from '../input/zoom-input';
@@ -34,7 +35,7 @@ interface LayerView {
     OrionSky,
   ],
   template: `
-    <div class="scene" appZoomInput role="group" aria-roledescription="Bild" [attr.aria-label]="description()">
+    <div class="scene" appZoomInput role="group" [attr.aria-roledescription]="ui.text().scene.picture" [attr.aria-label]="description()">
       @for (layer of layers(); track layer.n) {
         <div class="layer" [attr.data-stage]="layer.n" [style.left.px]="earth().x" [style.top.px]="earth().y"
           [style.opacity]="layer.opacity" [style.transform]="layer.transform" [style.--lo]="layer.labels"
@@ -89,5 +90,6 @@ export class JourneyScene {
   });
 
   /** Text alternative of the picture at the nearest stage. */
-  protected readonly description = computed(() => STAGES[this.zoom.nearest()].alt);
+  protected readonly ui = inject(JourneyUi);
+  protected readonly description = computed(() => stages(this.ui.lang())[this.zoom.nearest()].alt);
 }

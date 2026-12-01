@@ -1,6 +1,6 @@
 ## Why
 
-Modul A shows how far everything is, but distances of light-years and millions of light-years still stay abstract. Modul B "Reisen mit Lichtgeschwindigkeit" turns them into time a person can grasp: how long a journey to a place from Modul A takes at a chosen speed, and how many generations it would need. The concept was refined into a travel planner on 23 Nov 2026 (`concepts/Modul B Reisen mit Lichtgeschwindigkeit.md`, prototype reviewed the same day). Its home-screen star and Modul A's "Mit Lichtgeschwindigkeit weiterreisen" branch still lead to a placeholder page.
+Modul A shows how far everything is, but distances of light-years and millions of light-years still stay abstract. Modul B "Reisen mit Lichtgeschwindigkeit" turns them into time a person can grasp: how long a journey to a place from Modul A takes at a chosen speed, and how many generations it would need. The concept was refined into a travel planner on 23 Nov 2026 (`concepts/Module B Travelling at the Speed of Light.md`, prototype reviewed the same day). Its home-screen star and Modul A's "Mit Lichtgeschwindigkeit weiterreisen" branch still lead to a placeholder page.
 
 ## What Changes
 

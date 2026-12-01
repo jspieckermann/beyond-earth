@@ -105,7 +105,7 @@ export interface RulerLabel {
  * The ruler under the slider: in the stretched part a tick per quarter round and a label per round, beyond it
  * a tick per round and a label every fifth round. The end of the stretched part is labelled strongly.
  */
-export function ruler(max: number): { ticks: RulerTick[]; labels: RulerLabel[] } {
+export function ruler(max: number, today = 'heute'): { ticks: RulerTick[]; labels: RulerLabel[] } {
   const near = Math.min(SLIDER_STRETCH.rounds, max);
   const left = (r: number) => `${Number((sliderFraction(r, max) * 100).toFixed(4))}%`;
   const labelled = (r: number) => r <= near || r % 5 === 0;
@@ -119,7 +119,7 @@ export function ruler(max: number): { ticks: RulerTick[]; labels: RulerLabel[] }
   for (let r = 0; r <= max; r++) {
     ticks.push({ left: left(r), kind: labelled(r) ? 'major' : 'round' });
     if (labelled(r)) {
-      labels.push({ left: left(r), text: r === 0 ? 'heute' : String(r), strong: max > near && r === near });
+      labels.push({ left: left(r), text: r === 0 ? today : String(r), strong: max > near && r === near });
     }
   }
   return { ticks, labels };

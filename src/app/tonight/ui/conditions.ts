@@ -1,3 +1,5 @@
+import { localized } from '../../core/language';
+import { TONIGHT_UI } from '../i18n';
 import { Component, input } from '@angular/core';
 import { Conditions } from '../engine/summary';
 
@@ -5,7 +7,7 @@ import { Conditions } from '../engine/summary';
 @Component({
   selector: 'app-conditions',
   template: `
-    <ul aria-label="Bedingungen heute Nacht">
+    <ul [attr.aria-label]="t().conditions">
       <li>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
           <path d="M12 3v2M5.5 6.5L7 8M18.5 6.5L17 8M3 13h2M19 13h2M7.5 17a4.5 4.5 0 019 0M3 20h18" />
@@ -34,6 +36,7 @@ import { Conditions } from '../engine/summary';
 })
 export class ConditionsBox {
   readonly conditions = input.required<Conditions>();
+  protected readonly t = localized(TONIGHT_UI);
 
   protected rest(label: string): string {
     return label ? `, ${label}` : '';

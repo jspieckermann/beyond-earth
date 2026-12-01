@@ -1,0 +1,191 @@
+import type { BirthStarText } from './birth-stars';
+import type { FigureId } from './figures';
+import type { StationText, UnitGroup } from './stations';
+
+/** English names and constellations of the birth stars, by id. */
+export const BIRTH_STAR_EN: Readonly<Record<string, BirthStarText>> = {
+  sirius: { name: 'Sirius', constellation: 'Canis Major' },
+  prokyon: { name: 'Procyon', constellation: 'Canis Minor' },
+  'tau-ceti': { name: 'Tau Ceti', constellation: 'Cetus' },
+  atair: { name: 'Altair', constellation: 'Aquila' },
+  achird: { name: 'Achird', constellation: 'Cassiopeia' },
+  wega: { name: 'Vega', constellation: 'Lyra' },
+  fomalhaut: { name: 'Fomalhaut', constellation: 'Piscis Austrinus' },
+  pollux: { name: 'Pollux', constellation: 'Gemini' },
+  denebola: { name: 'Denebola', constellation: 'Leo' },
+  arktur: { name: 'Arcturus', constellation: 'Boötes' },
+  kapella: { name: 'Capella', constellation: 'Auriga' },
+  rasalhague: { name: 'Rasalhague', constellation: 'Ophiuchus' },
+  kastor: { name: 'Castor', constellation: 'Gemini' },
+  caph: { name: 'Caph', constellation: 'Cassiopeia' },
+  megrez: { name: 'Megrez', constellation: 'Ursa Major' },
+  aldebaran: { name: 'Aldebaran', constellation: 'Taurus' },
+  hamal: { name: 'Hamal', constellation: 'Aries' },
+  regulus: { name: 'Regulus', constellation: 'Leo' },
+  merak: { name: 'Merak', constellation: 'Ursa Major' },
+  alioth: { name: 'Alioth', constellation: 'Ursa Major' },
+  mizar: { name: 'Mizar', constellation: 'Ursa Major' },
+  algol: { name: 'Algol', constellation: 'Perseus' },
+  alpheratz: { name: 'Alpheratz', constellation: 'Andromeda' },
+  ruchbah: { name: 'Ruchbah', constellation: 'Cassiopeia' },
+  alkaid: { name: 'Alkaid', constellation: 'Ursa Major' },
+  dubhe: { name: 'Dubhe', constellation: 'Ursa Major' },
+};
+
+/** English names of the constellation figures. */
+export const FIGURE_NAME_EN: Readonly<Record<FigureId, string>> = {
+  'grosser-hund': 'Canis Major',
+  'kleiner-hund': 'Canis Minor',
+  walfisch: 'Cetus',
+  adler: 'Aquila',
+  kassiopeia: 'Cassiopeia',
+  leier: 'Lyra',
+  'suedlicher-fisch': 'Piscis Austrinus',
+  zwillinge: 'Gemini',
+  loewe: 'Leo',
+  bootes: 'Boötes',
+  fuhrmann: 'Auriga',
+  schlangentraeger: 'Ophiuchus',
+  'grosser-wagen': 'Ursa Major',
+  stier: 'Taurus',
+  widder: 'Aries',
+  perseus: 'Perseus',
+  andromeda: 'Andromeda',
+};
+
+/** English labels of the unit groups of the light ladder. */
+export const UNIT_EN: Readonly<Record<UnitGroup, string>> = {
+  'Sekunden und Minuten': 'Seconds and minutes',
+  Tage: 'Days',
+  Jahre: 'Years',
+  Jahrhunderte: 'Centuries',
+  Jahrtausende: 'Millennia',
+  Jahrmillionen: 'Millions of years',
+  Jahrmilliarden: 'Billions of years',
+};
+
+/** English texts of the stations of the light ladder, by id. */
+export const STATION_EN: Readonly<Record<string, StationText>> = {
+  mond: {
+    time: '1.3 seconds',
+    name: 'Moon',
+    sentence: '“You see the Moon as it was one breath ago.”',
+    then: 'just now.',
+    alt: 'The Moon, bright and almost full.',
+  },
+  sonne: {
+    time: '8 minutes 20 seconds',
+    name: 'Sun',
+    sentence: '“If the Sun went out now, we would only notice eight minutes later.”',
+    then: 'eight minutes ago. Hardly anything is as fresh as sunlight.',
+    alt: 'The Sun as a bright, warm ball.',
+  },
+  jupiter: {
+    time: 'about 43 minutes',
+    name: 'Jupiter',
+    sentence: '“The light from Jupiter takes as long as a school lesson.”',
+    then: 'between 35 and 52 minutes ago, depending on where the planets stand.',
+    alt: 'Jupiter, a calm, bright point.',
+  },
+  voyager: {
+    time: 'almost 1 day',
+    name: 'Voyager 1',
+    sentence: '“A radio message from Voyager 1 travels for almost a whole day.”',
+    then: 'yesterday. At the end of 2026, Voyager 1 becomes the first thing people have built to be one light-day away from us.',
+    alt: 'The space probe Voyager 1 with its large antenna dish.',
+  },
+  'alpha-centauri': {
+    time: 'just over 4 years',
+    name: 'Alpha Centauri',
+    sentence: '“Our nearest neighbours. Their light is a few years old.”',
+    then: '2022. Not visible from Central Europe, only from further south.',
+    alt: 'Two bright, yellowish stars close together.',
+  },
+  sirius: {
+    time: '8.6 years',
+    name: 'Sirius',
+    sentence: '“The brightest star in the sky. Its light set off when you were eight years younger.”',
+    then: '2018.',
+    alt: 'A very bright, bluish-white point.',
+  },
+  arktur: {
+    time: '37 years',
+    name: 'Arcturus',
+    sentence: '“An orange giant in the spring sky.”',
+    then: 'around 1990, shortly after the Berlin Wall fell.',
+    alt: 'A bright orange point.',
+  },
+  aldebaran: {
+    time: '65 years',
+    name: 'Aldebaran',
+    sentence: '“The red eye of the Bull.”',
+    then: '1961. Yuri Gagarin becomes the first person in space.',
+    alt: 'An orange point.',
+  },
+  polarstern: {
+    time: 'about 430 years',
+    name: 'Polaris',
+    sentence: '“It stands still while the sky turns around it.”',
+    then: 'around 1600. A little later, Galileo points a telescope at the sky for the first time.',
+    alt: 'A single star of medium brightness.',
+    reversal: '“And the other way round: someone standing on Polaris today and looking at the Earth through a giant telescope would see the Earth of around 1600.”',
+  },
+  rigel: {
+    time: 'about 860 years',
+    name: 'Rigel',
+    sentence: '“The blue foot of Orion.”',
+    then: 'in the High Middle Ages. Barbarossa is emperor.',
+    alt: 'A bluish-white star.',
+  },
+  deneb: {
+    time: 'about 2,600 years',
+    name: 'Deneb',
+    sentence: '“One of the most luminous stars you can see with the naked eye.”',
+    then: 'In ancient Greece, Thales asks what the world is made of.',
+    alt: 'A white star.',
+  },
+  'h-chi-persei': {
+    time: 'about 7,500 years',
+    name: 'Double Cluster h and χ Persei',
+    sentence: '“Two hazy patches side by side, each made of hundreds of stars.”',
+    then: 'In Central Europe, the first farmers build their longhouses.',
+    alt: 'Two small, hazy patches side by side.',
+  },
+  zentrum: {
+    time: 'about 26,000 years',
+    name: 'Centre of the Milky Way',
+    sentence: '“This light set off when people painted their hands on cave walls.”',
+    then: 'In the middle of the last ice age. In Europe, people hunt mammoths.',
+    alt: 'A bright, dusty veil of light.',
+  },
+  lmc: {
+    time: 'about 160,000 years',
+    name: 'Large Magellanic Cloud',
+    sentence: '“A small galaxy that accompanies the Milky Way.”',
+    then: 'Our species lives only in Africa. Not visible from Central Europe, only further south.',
+    alt: 'A broad, bluish band of stars with glowing pink clouds of gas.',
+  },
+  andromeda: {
+    time: 'about 2.5 million years',
+    name: 'Andromeda Galaxy',
+    sentence: '“The oldest light you can see with the naked eye.”',
+    then: 'The first humans chip tools from stone.',
+    alt: 'A large spiral galaxy lying at an angle, with a bright core.',
+    reversal:
+      '“And the other way round: someone standing in the Andromeda Galaxy today and looking at the Earth through a giant telescope would see no people. Only the first ones, working stones.”',
+  },
+  jades: {
+    time: 'about 13.5 billion years',
+    name: 'JADES-GS-z14-0',
+    sentence: '“We see it as it was shortly after the Big Bang.”',
+    then: 'The Earth will not exist for a long time yet. Nor will the Sun.',
+    alt: 'A tiny reddish smudge among many other galaxies.',
+  },
+  cmb: {
+    time: 'about 13.8 billion years',
+    name: 'Cosmic microwave background',
+    sentence: '“The oldest light there is.”',
+    then: 'There are no stars yet.',
+    alt: 'An oval map of the sky with patchy warm and cool colours.',
+  },
+};

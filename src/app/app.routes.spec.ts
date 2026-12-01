@@ -4,6 +4,8 @@ import { Router, provideRouter, withComponentInputBinding } from '@angular/route
 import { RouterTestingHarness } from '@angular/router/testing';
 import { appConfig } from './app.config';
 import { routes } from './app.routes';
+import { Language } from './core/language';
+import { provideLocalizedTitles } from './core/page-title';
 import { GalacticYearPage } from './galactic-year/galactic-year-page';
 import { HomePage } from './home/home-page';
 import { LightSpeedPage } from './light-speed-journey/light-speed-page';
@@ -17,7 +19,7 @@ describe('routes', { timeout: 30_000 }, () => {
   let harness: RouterTestingHarness;
 
   beforeEach(async () => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes, withComponentInputBinding())] });
+    TestBed.configureTestingModule({ providers: [provideRouter(routes, withComponentInputBinding()), provideLocalizedTitles()] });
     harness = await RouterTestingHarness.create();
   });
 
@@ -82,6 +84,24 @@ describe('routes', { timeout: 30_000 }, () => {
     expect(await harness.navigateByUrl('/module/das-unsichtbare')).toBeInstanceOf(PlaceholderPage);
     expect(heading()).toBe('Das Unsichtbare');
     expect(title()).toBe('Das Unsichtbare · Die Milchstrasse erleben');
+  });
+
+  it('titles and names pages in English, and follows a switch at once', async () => {
+    const language = TestBed.inject(Language);
+    language.set('en');
+    await harness.navigateByUrl('/');
+    expect(title()).toBe('Experience the Milky Way');
+    await harness.navigateByUrl('/einstellungen');
+    expect(title()).toBe('Settings · Experience the Milky Way');
+    await harness.navigateByUrl('/module/das-unsichtbare');
+    expect(heading()).toBe('The unseen');
+    expect(title()).toBe('The unseen · Experience the Milky Way');
+    await harness.navigateByUrl('/module/zeitmaschine');
+    expect(title()).toBe('Light as a time machine · Experience the Milky Way');
+    language.set('de');
+    TestBed.tick();
+    expect(title()).toBe('Licht als Zeitmaschine · Die Milchstrasse erleben');
+    localStorage.clear();
   });
 
   it('sends unknown modules and unknown paths back home', async () => {

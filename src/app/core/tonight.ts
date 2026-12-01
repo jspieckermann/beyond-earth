@@ -1,5 +1,6 @@
 import { Service, computed, inject, signal } from '@angular/core';
 import { CLOCK } from './clock';
+import { Language } from './language';
 import { LocalStore } from './local-store';
 import { DarknessLevel, StoredPlace, TonightInfo, isDarknessLevel } from './models';
 
@@ -19,7 +20,8 @@ function isStoredPlace(value: unknown): value is StoredPlace {
     Math.abs(p.lat) <= 90 &&
     Math.abs(p.lon) <= 180 &&
     typeof p.tz === 'string' &&
-    (p.source === 'list' || p.source === 'device')
+    (p.source === 'list' || p.source === 'device') &&
+    (p.labels === undefined || (typeof p.labels?.de?.name === 'string' && typeof p.labels?.en?.name === 'string'))
   );
 }
 
@@ -35,6 +37,7 @@ type Summary = Omit<TonightInfo, 'location' | 'darkness'>;
 export class TonightService {
   private readonly store = inject(LocalStore);
   private readonly clock = inject(CLOCK);
+  private readonly lang = inject(Language).current;
 
   private readonly placeState = signal<StoredPlace | null>(this.store.readJson(PLACE_KEY, isStoredPlace, null));
   private readonly darknessState = signal<DarknessLevel | null>(this.readDarkness());
@@ -47,7 +50,7 @@ export class TonightService {
   private readonly key = computed(() => {
     const p = this.placeState();
     const d = this.darknessState();
-    return p && d ? `${p.lat},${p.lon},${p.tz},${d}` : null;
+    return p && d ? `${p.lat},${p.lon},${p.tz},${d},${this.lang()}` : null;
   });
 
   /** The card's content: `null` until a place and its darkness are known; „…“ while tonight is being calculated. */
@@ -59,7 +62,7 @@ export class TonightService {
     }
     const summary = this.summaryState();
     const value = summary && summary.key === this.key() ? summary.value : { headline: '…' };
-    return { location: p.name, darkness: d, ...value };
+    return { location: p.labels?.[this.lang()].name ?? p.name, darkness: d, ...value };
   });
 
   choosePlace(place: StoredPlace): void {
@@ -91,7 +94,7 @@ export class TonightService {
       return;
     }
     const { summarize } = await import('../tonight/engine/summary');
-    const s = summarize(p, d, this.clock());
+    const s = summarize(p, d, this.clock(), this.lang());
     if (this.key() === key) {
       this.summaryState.set({ key, value: { headline: s.headline, darkFrom: s.darkFrom, moon: s.moon, milkyWayNext: s.milkyWayNext } });
     }

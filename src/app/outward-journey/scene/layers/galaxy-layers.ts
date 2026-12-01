@@ -57,13 +57,13 @@ export const GALAXY_MARKS: readonly GalaxyMark[] = [
     @for (m of marks; track m.id) {
       <span class="mark" [class.hole]="m.hole" aria-hidden="true" [style.left.px]="m.at.x" [style.top.px]="m.at.y"></span>
       @if (explore()) {
-        <button type="button" class="hit" [attr.aria-label]="m.name + ' ansehen'" (click)="ui.planet.set(m.id)"
+        <button type="button" class="hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName(m.id))" (click)="ui.planet.set(m.id)"
           [style.left.px]="m.at.x" [style.top.px]="m.at.y">
-          <span class="lbl" aria-hidden="true" [style]="m.labelStyle">{{ m.name }}</span>
+          <span class="lbl" aria-hidden="true" [style]="m.labelStyle">{{ ui.bodyName(m.id) }}</span>
         </button>
       } @else {
         <span class="hit static" aria-hidden="true" [style.left.px]="m.at.x" [style.top.px]="m.at.y">
-          <span class="lbl" [style]="m.labelStyle">{{ m.name }}</span>
+          <span class="lbl" [style]="m.labelStyle">{{ ui.bodyName(m.id) }}</span>
         </span>
       }
     }
@@ -120,17 +120,17 @@ export const LOCAL_GROUP_MARKS: readonly LocalGalaxyMark[] = [
     @for (g of marks; track g.id) {
       <div class="galaxy" [class]="g.id" aria-hidden="true" [style.left.px]="g.at.x" [style.top.px]="g.at.y"></div>
       @if (explore()) {
-        <button type="button" class="hit" [attr.aria-label]="g.name + ' ansehen'" (click)="ui.planet.set(g.id)"
+        <button type="button" class="hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName(g.id))" (click)="ui.planet.set(g.id)"
           [style.left.px]="g.at.x" [style.top.px]="g.at.y">
-          <span class="lbl" aria-hidden="true" [style]="g.labelStyle">{{ g.name }}</span>
+          <span class="lbl" aria-hidden="true" [style]="g.labelStyle">{{ ui.bodyName(g.id) }}</span>
         </button>
       } @else {
         <span class="hit static" aria-hidden="true" [style.left.px]="g.at.x" [style.top.px]="g.at.y">
-          <span class="lbl" [style]="g.labelStyle">{{ g.name }}</span>
+          <span class="lbl" [style]="g.labelStyle">{{ ui.bodyName(g.id) }}</span>
         </span>
       }
     }
-    <span class="lbl title" aria-hidden="true">Lokale Gruppe</span>
+    <span class="lbl title" aria-hidden="true">{{ ui.text().scene.localGroup }}</span>
   `,
   styles: `
     :host { position: absolute; left: 0; top: 0; }
@@ -202,13 +202,13 @@ export const UNIVERSE_MARKS: readonly CosmicMark[] = [
     @for (m of marks; track m.id) {
       <span class="mark" aria-hidden="true" [style.left.px]="m.at.x" [style.top.px]="m.at.y" [style.--glow]="m.glow"></span>
       @if (explore()) {
-        <button type="button" class="hit" [attr.aria-label]="m.name + ' ansehen'" (click)="ui.planet.set(m.id)"
+        <button type="button" class="hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName(m.id))" (click)="ui.planet.set(m.id)"
           [style.left.px]="m.at.x" [style.top.px]="m.at.y">
-          <span class="lbl" aria-hidden="true" [style]="m.labelStyle">{{ m.name }}</span>
+          <span class="lbl" aria-hidden="true" [style]="m.labelStyle">{{ ui.bodyName(m.id) }}</span>
         </button>
       } @else {
         <span class="hit static" aria-hidden="true" [style.left.px]="m.at.x" [style.top.px]="m.at.y">
-          <span class="lbl" [style]="m.labelStyle">{{ m.name }}</span>
+          <span class="lbl" [style]="m.labelStyle">{{ ui.bodyName(m.id) }}</span>
         </span>
       }
     }

@@ -1,5 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
+import { Language, localized } from '../../core/language';
 import { STAGE_DISTANCES } from '../data/stages';
+import { JOURNEY_TEXT } from '../i18n';
 import { formatDistance, formatLightTime } from '../engine/format';
 import { distanceAt, stageNearness } from '../engine/zoom-math';
 import { ZoomState } from '../engine/zoom-state';
@@ -10,7 +12,7 @@ import { ZoomState } from '../engine/zoom-state';
   template: `
     <p class="corner">
       <span class="distance">{{ distance() }}</span>
-      <span class="light">Licht · {{ light() }}</span>
+      <span class="light">{{ t().light }} · {{ light() }}</span>
     </p>
     <p class="transit" aria-hidden="true" [style.opacity]="transitOpacity()">{{ distance() }}</p>
   `,
@@ -29,8 +31,10 @@ export class DistanceReadout {
   private readonly zoom = inject(ZoomState);
   private readonly metres = computed(() => distanceAt(this.zoom.z(), STAGE_DISTANCES));
 
-  protected readonly distance = computed(() => formatDistance(this.metres()));
-  protected readonly light = computed(() => formatLightTime(this.metres()));
+  private readonly lang = inject(Language).current;
+  protected readonly t = localized(JOURNEY_TEXT);
+  protected readonly distance = computed(() => formatDistance(this.metres(), this.lang()));
+  protected readonly light = computed(() => formatLightTime(this.metres(), this.lang()));
   protected readonly transitOpacity = computed(() =>
     this.zoom.restingStage() === null ? (1 - stageNearness(this.zoom.z())) * 0.9 : 0,
   );

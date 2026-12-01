@@ -1,6 +1,6 @@
 ## Why
 
-The home screen is in place, but every module behind it is still a placeholder. Modul A "Die Reise nach draussen" is the first movement of the experience (Akt 2 "Aufbrechen") and carries the core learning goal ("Wäre die Milchstrasse so gross wie Europa, wäre unser Sonnensystem ein Kronkorken"). The concept has been reworked into one continuous, immersive zoom from the Earth out to the whole universe (`concepts/Modul A Die Reise nach draussen.md`, 20 Nov 2026), and an interactive mockup of it has been reviewed. This change turns both into the real module.
+The home screen is in place, but every module behind it is still a placeholder. Modul A "Die Reise nach draussen" is the first movement of the experience (Akt 2 "Aufbrechen") and carries the core learning goal ("Wäre die Milchstrasse so gross wie Europa, wäre unser Sonnensystem ein Kronkorken"). The concept has been reworked into one continuous, immersive zoom from the Earth out to the whole universe (`concepts/Module A The Journey Outwards.md`, 20 Nov 2026), and an interactive mockup of it has been reviewed. This change turns both into the real module.
 
 ## What Changes
 

@@ -79,7 +79,7 @@ export const STAR_TARGETS: readonly Target[] = [
       [attr.width]="ring * 2 + 2" [attr.height]="ring * 2 + 2">
       <circle [attr.cx]="ring + 1" [attr.cy]="ring + 1" [attr.r]="ring" />
     </svg>
-    <span class="lbl ring-lbl" aria-hidden="true" [style.left.px]="sun.x - 30" [style.top.px]="sun.y + ring + 3">5 Lichtjahre</span>
+    <span class="lbl ring-lbl" aria-hidden="true" [style.left.px]="sun.x - 30" [style.top.px]="sun.y + ring + 3">{{ ui.text().scene.ring }}</span>
     @for (d of dots; track $index) {
       <span class="star" aria-hidden="true" [style.left.px]="d.x - d.size / 2" [style.top.px]="d.y - d.size / 2"
         [style.width.px]="d.size" [style.height.px]="d.size" [style.background]="d.color"
@@ -87,14 +87,14 @@ export const STAR_TARGETS: readonly Target[] = [
     }
     @for (t of targets; track t.id) {
       @if (explore()) {
-        <button type="button" class="hit" [attr.aria-label]="t.name + ' ansehen'" (click)="select(t.id)"
+        <button type="button" class="hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName(t.id))" (click)="select(t.id)"
           [style.left.px]="t.box.left" [style.top.px]="t.box.top" [style.width.px]="t.box.width" [style.height.px]="t.box.height">
-          <span class="lbl" [class.big]="t.big" aria-hidden="true" [style]="t.labelStyle">{{ t.label }}</span>
+          <span class="lbl" [class.big]="t.big" aria-hidden="true" [style]="t.labelStyle">{{ label(t) }}</span>
         </button>
       } @else {
         <span class="hit static" aria-hidden="true"
           [style.left.px]="t.box.left" [style.top.px]="t.box.top" [style.width.px]="t.box.width" [style.height.px]="t.box.height">
-          <span class="lbl" [class.big]="t.big" [style]="t.labelStyle">{{ t.label }}</span>
+          <span class="lbl" [class.big]="t.big" [style]="t.labelStyle">{{ label(t) }}</span>
         </span>
       }
     }
@@ -116,7 +116,12 @@ export const STAR_TARGETS: readonly Target[] = [
   `,
 })
 export class StarSystemLayer {
-  private readonly ui = inject(JourneyUi);
+  /** The label next to a star: its name in the current language, or a short label that stays the same. */
+  protected label(target: Target): string {
+    return target.label === target.name ? this.ui.bodyName(target.id) : target.label;
+  }
+
+  protected readonly ui = inject(JourneyUi);
   protected readonly explore = computed(() => this.ui.variant() === 'freies-erkunden');
   protected readonly sun = STAR_SUN;
   protected readonly ring = 5 * UNITS_PER_LIGHT_YEAR;

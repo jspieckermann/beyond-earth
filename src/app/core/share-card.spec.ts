@@ -1,7 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { journeyTestProviders } from '../outward-journey/testing';
 import { BirthYear } from './birth-year';
-import { CARD_HEIGHT, CARD_WIDTH, CardKind, CardPicture, JourneyCard, ShareCard, cardFileName, cardText, wrapLines } from './share-card';
+import { catalogProblems } from './catalog-check';
+import { Language } from './language';
+import { CARD_HEIGHT, CARD_WIDTH, CardKind, CardPicture, JourneyCard, PARAGRAPH, ShareCard, birthStarFileName, cardFileName, cardText, defaultFileName, wrapLines } from './share-card';
+import { SHARE_TEXT } from './share-i18n';
 import { ShareCardDialog } from './share-card-dialog';
 
 function fakeCanvas() {
@@ -291,7 +294,7 @@ describe('ShareCardDialog', () => {
     const picture = { image: {} as CanvasImageSource, width: 960, height: 631, round: false, name: 'Andromeda', credit: 'Bild: Adam Evans · CC BY 2.0' };
     const { el } = await render(['reise'], null, journey, picture);
     expect(el.querySelector('img')?.getAttribute('alt')).toMatch(/^Bildkarte mit einem Bild von Andromeda: Nach Andromeda mit 99 %/);
-    expect(TestBed.inject(ShareCard).render).toHaveBeenCalledWith(expect.stringContaining('Nach Andromeda'), picture);
+    expect(TestBed.inject(ShareCard).render).toHaveBeenCalledWith(expect.stringContaining('Nach Andromeda'), picture, 'de');
   });
 
   it('closes on request', async () => {
@@ -300,5 +303,66 @@ describe('ShareCardDialog', () => {
     fixture.componentInstance.closed.subscribe(closed);
     el.querySelector<HTMLButtonElement>('button[aria-label="Schliessen"]')?.click();
     expect(closed).toHaveBeenCalled();
+  });
+});
+
+describe('picture cards in English', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    localStorage.clear();
+    document.documentElement.lang = 'de';
+  });
+
+  it('has complete English texts', () => {
+    expect(catalogProblems(SHARE_TEXT)).toEqual([]);
+  });
+
+  it('writes the cards in English, with English file names', () => {
+    expect(cardText('kronkorken', {}, 'en')).toBe('If the Milky Way were as large as Europe, our solar system would be a bottle cap.');
+    expect(cardText('alter', { planetDative: 'Mars', age: '16' }, 'en')).toBe('On Mars I would be 16.');
+    const one = { destination: 'Proxima Centauri', percent: '20', duration: '21.2 years', generations: 1, lowerBound: false };
+    expect(cardText('reise', { journey: one }, 'en')).toBe(`To Proxima Centauri at 20 % of the speed of light: 21.2 years.${PARAGRAPH}One generation passes on board.`);
+    const far = { destination: 'Bullet Cluster', percent: '50', duration: '7.4 billion years', generations: 2_000_000, lowerBound: true };
+    expect(cardText('reise', { journey: far }, 'en')).toBe(
+      `To Bullet Cluster at 50 % of the speed of light: at least 7.4 billion years.${PARAGRAPH}At least 2,000,000 generations pass on board.`,
+    );
+    expect(cardText('geburtsstern', { birthStar: { name: 'Arcturus', sentence: 'x' } }, 'en')).toBe(`My birth star: Arcturus.${PARAGRAPH}x`);
+    expect(cardFileName('Proxima Centauri', 'en')).toBe('proxima-centauri.png');
+    expect(birthStarFileName('Arcturus', 'en')).toBe('birth-star-arcturus.png');
+    expect(birthStarFileName('Arktur')).toBe('geburtsstern-arktur.png');
+    expect(defaultFileName('en')).toBe('milky-way.png');
+    expect(cardFileName('', 'en')).toBe('milky-way.png');
+  });
+
+  it('draws the English app name on an English card', () => {
+    const ctx = fakeCanvas();
+    TestBed.inject(ShareCard).draw(ctx as unknown as CanvasRenderingContext2D, cardText('muenze', {}, 'en'), null, 'en');
+    expect(ctx.texts.at(-1)).toBe('EXPERIENCE THE MILKY WAY');
+  });
+
+  it('builds the age card in English and downloads the default card as milky-way.png', async () => {
+    localStorage.setItem('be.birthYear', '1996');
+    TestBed.configureTestingModule({ providers: journeyTestProviders() });
+    TestBed.inject(Language).set('en');
+    const cards = TestBed.inject(ShareCard);
+    vi.spyOn(cards, 'render').mockResolvedValue(new Blob(['png'], { type: 'image/png' }));
+    const download = vi.spyOn(cards, 'download').mockReturnValue('downloaded');
+    URL.createObjectURL = vi.fn(() => 'blob:card');
+    URL.revokeObjectURL = vi.fn();
+    const fixture = TestBed.createComponent(ShareCardDialog);
+    fixture.componentRef.setInput('kinds', ['alter', 'kronkorken']);
+    fixture.componentRef.setInput('planet', 'mars');
+    await fixture.whenStable();
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('h2')?.textContent).toBe('Share a picture');
+    expect(el.querySelector('img')?.getAttribute('alt')).toContain('On Mars I would be 16.');
+    expect(el.querySelector('img')?.getAttribute('alt')).toContain('Experience the Milky Way.');
+    ([...el.querySelectorAll('button')].find((b) => b.textContent === 'Bottle cap') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    ([...el.querySelectorAll('button')].find((b) => b.textContent === 'Download') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(download).toHaveBeenCalledWith(expect.any(Blob), 'milky-way.png');
+    expect(el.querySelector('.status')?.textContent).toBe('The picture has been saved.');
   });
 });

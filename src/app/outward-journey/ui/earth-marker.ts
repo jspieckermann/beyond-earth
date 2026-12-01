@@ -1,6 +1,8 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { clamp } from '../engine/zoom-math';
 import { ZoomState } from '../engine/zoom-state';
+import { localized } from '../../core/language';
+import { JOURNEY_TEXT } from '../i18n';
 import { JourneyUi } from '../journey-ui';
 import { SceneGeometry } from '../scene/scene-geometry';
 
@@ -28,19 +30,19 @@ export const MARKER_FROM_Z = 2.2;
   },
   template: `
     @if (selectable()) {
-      <button type="button" class="earth" aria-label="Erde ansehen" (click)="open()">
+      <button type="button" class="earth" [attr.aria-label]="t().earth.view" (click)="open()">
         <span class="dot" aria-hidden="true"></span>
-        <span class="label" aria-hidden="true">Erde</span>
+        <span class="label" aria-hidden="true">{{ t().earth.name }}</span>
       </button>
     } @else {
       <span class="dot" aria-hidden="true"></span>
-      <span class="label">Erde</span>
+      <span class="label">{{ t().earth.name }}</span>
     }
     @if (place().offscreen) {
       <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" [style.transform]="'rotate(' + place().angle + 'deg)'">
         <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
-      <span class="sr-only">, ausserhalb des Bildes</span>
+      <span class="sr-only">{{ t().earth.offscreen }}</span>
     }
   `,
   styles: `
@@ -58,6 +60,7 @@ export const MARKER_FROM_Z = 2.2;
   `,
 })
 export class EarthMarker {
+  protected readonly t = localized(JOURNEY_TEXT);
   protected readonly zoom = inject(ZoomState);
   private readonly geometry = inject(SceneGeometry);
   private readonly ui = inject(JourneyUi);

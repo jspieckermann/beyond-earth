@@ -1,6 +1,7 @@
 import { Component, ElementRef, inject, input, model, signal } from '@angular/core';
 import { DarknessLevel } from '../../core/models';
-import { DARKNESS_NAMES, DARKNESS_SENTENCES } from '../engine/summary';
+import { localized } from '../../core/language';
+import { TONIGHT_SENTENCES, TONIGHT_UI } from '../i18n';
 
 const LEVELS: readonly DarknessLevel[] = [1, 2, 3, 4, 5];
 
@@ -12,7 +13,7 @@ const LEVELS: readonly DarknessLevel[] = [1, 2, 3, 4, 5];
   selector: 'app-darkness-choice',
   host: { '(focusout)': 'close()' },
   template: `
-    <span class="label" id="darkness-label">Wie dunkel ist es dort?</span>
+    <span class="label" id="darkness-label">{{ ui().darkness.question }}</span>
     <div class="wrap">
       <button
         type="button"
@@ -36,7 +37,7 @@ const LEVELS: readonly DarknessLevel[] = [1, 2, 3, 4, 5];
           <span class="name">{{ names[v] }}</span>
           <span class="sentence">{{ sentences[v] }}</span>
         } @else {
-          <span class="name empty">Stufe wählen</span>
+          <span class="name empty">{{ ui().darkness.choose }}</span>
         }
         <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
       </button>
@@ -109,8 +110,14 @@ export class DarknessChoice {
   readonly hint = input<string | null>(null);
 
   protected readonly levels = LEVELS;
-  protected readonly names = DARKNESS_NAMES;
-  protected readonly sentences = DARKNESS_SENTENCES;
+  protected readonly ui = localized(TONIGHT_UI);
+  private readonly words = localized(TONIGHT_SENTENCES);
+  protected get names() {
+    return this.words().darknessNames;
+  }
+  protected get sentences() {
+    return this.words().darknessSentences;
+  }
 
   protected readonly open = signal(false);
   protected readonly active = signal<DarknessLevel>(1);

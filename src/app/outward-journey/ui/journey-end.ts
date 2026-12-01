@@ -1,5 +1,7 @@
 import { Component, computed, inject, output } from '@angular/core';
-import { HANDOVER_LINE } from '../data/stages';
+import { Language, localized } from '../../core/language';
+import { journeyLines } from '../data/stages';
+import { JOURNEY_TEXT } from '../i18n';
 import { ZoomState } from '../engine/zoom-state';
 import { JourneyUi } from '../journey-ui';
 
@@ -8,14 +10,14 @@ import { JourneyUi } from '../journey-ui';
   selector: 'app-journey-end',
   template: `
     @if (shown()) {
-      <nav aria-label="Wie geht es weiter?">
+      <nav [attr.aria-label]="t().end.label">
         @if (explore()) {
-          <button type="button" class="primary" (click)="zoom.restart()">Nochmal reisen</button>
-          <button type="button" (click)="jump.emit()">Zu einer Stufe springen</button>
-          <button type="button" (click)="share()">Bild teilen</button>
+          <button type="button" class="primary" (click)="zoom.restart()">{{ t().end.again }}</button>
+          <button type="button" (click)="jump.emit()">{{ t().end.jump }}</button>
+          <button type="button" (click)="share()">{{ t().end.share }}</button>
         } @else {
-          <p class="handover">{{ handover }}</p>
-          <button type="button" class="primary" (click)="continued.emit()">Weiter</button>
+          <p class="handover">{{ handover() }}</p>
+          <button type="button" class="primary" (click)="continued.emit()">{{ t().end.next }}</button>
         }
       </nav>
     }
@@ -34,7 +36,9 @@ import { JourneyUi } from '../journey-ui';
 export class JourneyEnd {
   protected readonly zoom = inject(ZoomState);
   private readonly ui = inject(JourneyUi);
-  protected readonly handover = HANDOVER_LINE;
+  private readonly lang = inject(Language).current;
+  protected readonly t = localized(JOURNEY_TEXT);
+  protected readonly handover = computed(() => journeyLines(this.lang()).handover);
 
   readonly jump = output<void>();
   readonly continued = output<void>();

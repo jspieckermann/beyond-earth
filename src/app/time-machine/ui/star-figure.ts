@@ -1,5 +1,7 @@
-import { Component, computed, input } from '@angular/core';
-import { FigureId } from '../data/figures';
+import { Component, computed, inject, input } from '@angular/core';
+import { Language } from '../../core/language';
+import { FigureId, figureName } from '../data/figures';
+import { TIME_MACHINE_TEXT } from '../i18n';
 import { FIGURE_WIDTH, figureDrawing } from '../engine/figure-drawing';
 
 /** The constellation of the birth star as a line figure, the star itself glowing warmly. */
@@ -46,5 +48,9 @@ export class StarFigure {
 
   protected readonly viewBox = `0 0 ${FIGURE_WIDTH} 1`;
   protected readonly drawing = computed(() => figureDrawing(this.figure(), this.star()));
-  protected readonly label = computed(() => `Das Sternbild ${this.drawing().name}. ${this.starName()} leuchtet hervorgehoben.`);
+  private readonly lang = inject(Language).current;
+  protected readonly label = computed(() => {
+    const lang = this.lang();
+    return TIME_MACHINE_TEXT[lang].figure(figureName(this.figure(), this.drawing().name, lang), this.starName());
+  });
 }

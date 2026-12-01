@@ -1,49 +1,40 @@
 <div class="page">
   <header class="top">
-    <a routerLink="/" class="icon" aria-label="Zurück zum Himmel">
+    <a routerLink="/" class="icon" [attr.aria-label]="common().backToSky">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
         <path d="M6 6l12 12" />
         <path d="M18 6L6 18" />
       </svg>
     </a>
-    <h1 #heading tabindex="-1">Licht als Zeitmaschine</h1>
+    <h1 #heading tabindex="-1">{{ title() }}</h1>
   </header>
 
   <div class="entry">
-    <p class="lead">„Wenn du einen Stern siehst, siehst du ihn nicht so, wie er jetzt ist. Du siehst ihn so, wie er früher war.“</p>
+    <p class="lead">{{ t().lead }}</p>
     @if (explore()) {
-      <p class="aha">
-        Licht ist schnell, aber es braucht Zeit für seinen Weg. Vom Mond bis zu dir ist es gut eine Sekunde unterwegs, von den Sternen Jahre,
-        Jahrhunderte oder noch viel länger. Das Licht, das jetzt in deinem Auge ankommt, ist also schon vor langer Zeit losgeflogen.
-      </p>
-      <p class="aha">
-        Es ist wie bei einem Brief, der lange unterwegs war: Er erzählt, wie es beim Absender war, als er ihn abgeschickt hat. Jeder Blick zu den
-        Sternen ist ein Blick in die Vergangenheit.
-      </p>
+      <p class="aha">{{ t().aha1 }}</p>
+      <p class="aha">{{ t().aha2 }}</p>
     } @else {
-      <p class="aha">
-        Licht braucht Zeit für seinen Weg: vom Mond gut eine Sekunde, von den Sternen Jahre bis Jahrtausende. Wie ein Brief, der lange unterwegs war,
-        erzählt es, wie es dort war, als es losflog. Jeder Blick zu den Sternen ist ein Blick in die Vergangenheit.
-      </p>
+      <p class="aha">{{ t().ahaCompact }}</p>
     }
   </div>
 
   <div class="body">
     <section #birthPart class="birth" aria-labelledby="part-geburtsstern" data-part="geburtsstern">
-      <h2 id="part-geburtsstern">{{ titles.geburtsstern }}</h2>
+      <h2 id="part-geburtsstern">{{ t().parts.geburtsstern }}</h2>
       <app-birth-star [compact]="!explore()" (found)="found()" (share)="openShare()" (facts)="factsOpen.set(true)" />
     </section>
 
     <section class="ladder" aria-labelledby="part-leiste" data-part="leiste">
-      <h2 id="part-leiste">{{ titles.leiste }}</h2>
-      <p class="aha intro">Je weiter du scrollst, desto älter ist das Licht.</p>
+      <h2 id="part-leiste">{{ t().parts.leiste }}</h2>
+      <p class="aha intro">{{ t().ladderIntro }}</p>
       <app-light-ladder [rows]="rows()" (lifeLinePassed)="lifeLinePassed()" (andromedaSeen)="andromedaSeen()" />
       @if (explore()) {
-        <p class="line closing">„Weiter zurück kann niemand sehen.“</p>
+        <p class="line closing">{{ t().closingExplore }}</p>
       } @else {
         <div class="end">
-          <p class="line closing">„Und manches Licht kommt nie bei uns an. Der Staub schluckt es.“</p>
-          <button type="button" class="primary" (click)="finish()">Weiter</button>
+          <p class="line closing">{{ t().closingMain }}</p>
+          <button type="button" class="primary" (click)="finish()">{{ t().next }}</button>
         </div>
       }
     </section>
@@ -52,7 +43,7 @@
 
 @if (factsOpen()) {
   <div class="facts-layer">
-    <app-fact-sheet [content]="facts" (closed)="closeFacts()" />
+    <app-fact-sheet [content]="t().facts" (closed)="closeFacts()" />
   </div>
 }
 

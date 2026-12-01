@@ -1,3 +1,6 @@
+import { Lang } from '../../core/language';
+import { formatNumber } from '../../core/format';
+
 /** Metres in one light year (IAU, Julian year). */
 export const LIGHT_YEAR_M = 9.4607304725808e15;
 /** Speed of light in m/s. */
@@ -10,47 +13,81 @@ const AGE_OF_UNIVERSE_YEARS = 13.8e9;
 
 /** German number with at most `fraction` decimals (no trailing zeros). */
 export function de(value: number, fraction = 0): string {
-  return value.toLocaleString('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: fraction });
+  return num('de', value, fraction);
+}
+
+/** A number in a language's format with at most `fraction` decimals (no trailing zeros). */
+export function num(lang: Lang, value: number, fraction = 0): string {
+  return formatNumber(lang, value, { minimumFractionDigits: 0, maximumFractionDigits: fraction });
 }
 
 /** Rounds to the nearest multiple of `step`. */
 const roundTo = (value: number, step: number) => Math.round(value / step) * step;
 
-/** A distance in metres in its most familiar unit, German formatting. */
-export function formatDistance(metres: number): string {
+const UNITS = {
+  de: {
+    million: 'Mio. km',
+    billion: 'Mrd. km',
+    lightYears: 'Lichtjahre',
+    millionLightYears: 'Mio. Lichtjahre',
+    billionLightYears: 'Mrd. Lichtjahre',
+    days: 'Tage',
+    years: (n: string) => `${n} Jahre`,
+    millionYears: 'Mio. Jahre',
+    sinceUniverse: 'seit 13,8 Mrd. Jahren',
+  },
+  en: {
+    million: 'million km',
+    billion: 'billion km',
+    lightYears: 'light-years',
+    millionLightYears: 'million light-years',
+    billionLightYears: 'billion light-years',
+    days: 'days',
+    years: (n: string) => (n === '1' ? '1 year' : `${n} years`),
+    millionYears: 'million years',
+    sinceUniverse: 'for 13.8 billion years',
+  },
+} as const;
+
+/** A distance in metres in its most familiar unit, in a language's format. */
+export function formatDistance(metres: number, lang: Lang = 'de'): string {
+  const u = UNITS[lang];
+  const n = (value: number, fraction = 0) => num(lang, value, fraction);
   const km = metres / 1000;
   if (km < 1e6) {
-    return `${de(Math.round(km))} km`;
+    return `${n(Math.round(km))} km`;
   }
   if (km < 1e9) {
     const mio = km / 1e6;
-    return `${de(mio, mio < 100 ? 1 : 0)} Mio. km`;
+    return `${n(mio, mio < 100 ? 1 : 0)} ${u.million}`;
   }
   const ly = metres / LIGHT_YEAR_M;
   if (ly < 0.1) {
     const mrd = km / 1e9;
-    return `${de(mrd, mrd < 100 ? 1 : 0)} Mrd. km`;
+    return `${n(mrd, mrd < 100 ? 1 : 0)} ${u.billion}`;
   }
   if (ly < 10) {
-    return `${de(ly, 2)} Lichtjahre`;
+    return `${n(ly, 2)} ${u.lightYears}`;
   }
   if (ly < 1000) {
-    return `${de(Math.round(ly))} Lichtjahre`;
+    return `${n(Math.round(ly))} ${u.lightYears}`;
   }
   if (ly < 1e6) {
-    return `${de(roundTo(ly, 100))} Lichtjahre`;
+    return `${n(roundTo(ly, 100))} ${u.lightYears}`;
   }
   if (ly < 1e9) {
-    return `${de(ly / 1e6, 1)} Mio. Lichtjahre`;
+    return `${n(ly / 1e6, 1)} ${u.millionLightYears}`;
   }
-  return `${de(ly / 1e9)} Mrd. Lichtjahre`;
+  return `${n(ly / 1e9)} ${u.billionLightYears}`;
 }
 
-/** How long light needs for a distance in metres, German formatting. */
-export function formatLightTime(metres: number): string {
+/** How long light needs for a distance in metres, in a language's format. */
+export function formatLightTime(metres: number, lang: Lang = 'de'): string {
+  const u = UNITS[lang];
+  const n = (value: number, fraction = 0) => num(lang, value, fraction);
   const s = metres / SPEED_OF_LIGHT;
   if (s < 60) {
-    return `${de(s, s < 1 ? 2 : 1)} s`;
+    return `${n(s, s < 1 ? 2 : 1)} s`;
   }
   if (s < 3600) {
     const min = Math.floor(s / 60);
@@ -64,17 +101,17 @@ export function formatLightTime(metres: number): string {
   }
   const days = s / SECONDS_PER_DAY;
   if (days < DAYS_PER_YEAR) {
-    return `${de(Math.round(days))} Tage`;
+    return `${n(Math.round(days))} ${u.days}`;
   }
   const years = days / DAYS_PER_YEAR;
   if (years < 10) {
-    return `${de(years, 1)} Jahre`;
+    return u.years(n(years, 1));
   }
   if (years < 1e6) {
-    return `${de(years < 1000 ? Math.round(years) : roundTo(years, 100))} Jahre`;
+    return u.years(n(years < 1000 ? Math.round(years) : roundTo(years, 100)));
   }
   if (years < AGE_OF_UNIVERSE_YEARS) {
-    return `${de(years / 1e6, 1)} Mio. Jahre`;
+    return `${n(years / 1e6, 1)} ${u.millionYears}`;
   }
-  return 'seit 13,8 Mrd. Jahren';
+  return u.sinceUniverse;
 }

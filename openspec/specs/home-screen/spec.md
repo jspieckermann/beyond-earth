@@ -7,12 +7,17 @@ The home screen is the calm, night-sky start page for returning users of "Die Mi
 ## Requirements
 
 ### Requirement: Home screen is the start page
-The application SHALL show the home screen at its root address. The home screen SHALL be presented in German, and the document language SHALL be declared as German.
+The application SHALL show the home screen at its root address. The home screen SHALL be presented in the current language (see the localization capability), and the document language SHALL be declared as that language.
 
 #### Scenario: Opening the app
-- **WHEN** a user opens the application root address
-- **THEN** the home screen is displayed
+- **WHEN** a user whose browser prefers German opens the application root address for the first time
+- **THEN** the home screen is displayed in German
 - **AND** the page's language is declared as German
+
+#### Scenario: Opening the app in English
+- **WHEN** a user who has chosen "English" in the settings opens the application root address
+- **THEN** the home screen is displayed in English
+- **AND** the page's language is declared as English
 
 ### Requirement: Night-sky presentation
 The home screen SHALL fill the viewport with a dark night sky showing the Milky Way band running diagonally from lower left to upper right, a dark dust lane within it, and a faint field of background stars. These visual elements SHALL be purely decorative and hidden from assistive technology.
@@ -26,11 +31,15 @@ The home screen SHALL fill the viewport with a dark night sky showing the Milky 
 - **THEN** the sky does not animate
 
 ### Requirement: Date and greeting
-The top of the home screen SHALL show the current date in German long form (weekday, day, month) and exactly one short poetic greeting line. The greeting SHALL NOT contain numbers.
+The top of the home screen SHALL show the current date in the long form of the current language (weekday, day, month) and exactly one short poetic greeting line in that language. The greeting SHALL NOT contain numbers.
 
 #### Scenario: Date shown
-- **WHEN** the home screen is displayed on Wednesday, 18 November
+- **WHEN** the home screen is displayed in German on Wednesday 18 November
 - **THEN** the date line reads "Mittwoch, 18. November"
+
+#### Scenario: Date shown in English
+- **WHEN** the home screen is displayed in English on Wednesday 18 November
+- **THEN** the date line reads "Wednesday 18 November"
 
 #### Scenario: Greeting shown
 - **WHEN** the home screen is displayed

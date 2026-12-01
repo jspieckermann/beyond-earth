@@ -1,4 +1,7 @@
+import { perLanguage } from '../../core/i18n';
+import { Lang } from '../../core/language';
 import { CreditId } from './credits';
+import { BACK_EN, BODY_EN, MOON_EN, PLANET_BODY_EN, PLANET_EN } from './planets.en';
 import { StageId } from './stages';
 
 export type PlanetId = 'merkur' | 'venus' | 'erde' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptun';
@@ -31,6 +34,9 @@ export interface Planet {
   readonly credit: CreditId;
   readonly alt: string;
 }
+
+/** The texts of a planet in one language. */
+export type PlanetText = Pick<Planet, 'name' | 'dative' | 'distance' | 'light' | 'line' | 'aha' | 'facts' | 'alt'>;
 
 export interface Moon {
   readonly id: MoonId;
@@ -177,14 +183,6 @@ export const MOONS: Readonly<Record<MoonId, Moon>> = {
   enceladus: { id: 'enceladus', name: 'Enceladus', line: 'Aus seinem Südpol schiessen Fontänen aus Wasser ins All.' },
 };
 
-export function findPlanet(id: PlanetId): Planet {
-  const planet = PLANETS.find((p) => p.id === id);
-  if (!planet) {
-    throw new Error(`Unknown planet ${id}`);
-  }
-  return planet;
-}
-
 /** The three stars of the Alpha Centauri system and the next star systems around the Sun. */
 export type StarId =
   | 'alpha-centauri-a'
@@ -248,10 +246,26 @@ export interface Body {
   readonly backLabel: string;
 }
 
+/** The texts of a close-up in one language. */
+export type BodyText = Pick<Body, 'name' | 'distance' | 'reference' | 'light' | 'line' | 'aha' | 'facts' | 'alt'>;
+
+/** The stages a close-up can return to. */
+export type BackId = 'earthMoon' | 'solarSystem' | 'neighbours' | 'milkyWay' | 'localGroup' | 'universe';
+
+const BACK_DE: Readonly<Record<BackId, { readonly backTo: string; readonly backLabel: string }>> = {
+  earthMoon: { backTo: 'Erde und Mond', backLabel: 'Zurück zu Erde und Mond' },
+  solarSystem: { backTo: 'Sonnensystem', backLabel: 'Zurück zum Sonnensystem' },
+  neighbours: { backTo: 'Benachbarte Sternensysteme', backLabel: 'Zurück zu den benachbarten Sternensystemen' },
+  milkyWay: { backTo: 'Milchstrasse', backLabel: 'Zurück zur Milchstrasse' },
+  localGroup: { backTo: 'Lokale Gruppe', backLabel: 'Zurück zur Stufe Lokale Gruppe' },
+  universe: { backTo: 'Universum', backLabel: 'Zurück zur Stufe Universum' },
+};
+
+const BACK: Readonly<Record<Lang, typeof BACK_DE>> = { de: BACK_DE, en: BACK_EN };
+
 const MOON: Body = {
   id: 'mond',
-  backTo: 'Erde und Mond',
-  backLabel: 'Zurück zu Erde und Mond',
+  ...BACK_DE.earthMoon,
   name: 'Mond',
   distance: '384.400 km',
   reference: 'zur Erde',
@@ -274,8 +288,7 @@ const MOON: Body = {
 
 const SUN: Body = {
   id: 'sonne',
-  backTo: 'Sonnensystem',
-  backLabel: 'Zurück zum Sonnensystem',
+  ...BACK_DE.solarSystem,
   name: 'Sonne',
   distance: '150 Mio. km',
   reference: 'zur Erde',
@@ -299,8 +312,7 @@ const SUN: Body = {
 
 const VOYAGER: Body = {
   id: 'voyager',
-  backTo: 'Sonnensystem',
-  backLabel: 'Zurück zum Sonnensystem',
+  ...BACK_DE.solarSystem,
   name: 'Voyager 1',
   distance: 'ca. 25,9 Mrd. km',
   reference: 'zur Erde',
@@ -323,7 +335,7 @@ const VOYAGER: Body = {
   alt: 'Die Raumsonde Voyager 1 vor dem Sternenhimmel: eine grosse weisse Parabolantenne, darunter der goldene Sondenkörper und lange Messausleger.',
 };
 
-const ALPHA_CENTAURI_BACK = { backTo: 'Benachbarte Sternensysteme', backLabel: 'Zurück zu den benachbarten Sternensystemen' } as const;
+const ALPHA_CENTAURI_BACK = BACK_DE.neighbours;
 
 const STARS: Readonly<Record<StarId, Body>> = {
   'alpha-centauri-a': {
@@ -547,7 +559,7 @@ export function isStarId(id: BodyId): id is StarId {
   return id in STARS;
 }
 
-const MILKY_WAY_BACK = { backTo: 'Milchstrasse', backLabel: 'Zurück zur Milchstrasse' } as const;
+const MILKY_WAY_BACK = BACK_DE.milkyWay;
 const MILKY_WAY_PICTURE = { src: 'journey/img/milky-way-960.webp', width: 960, height: 960 } as const;
 
 /** Parts of the Milky Way: shown as pictures, not as rotatable spheres. */
@@ -669,7 +681,7 @@ export function isGalaxyPartId(id: BodyId): id is GalaxyPartId {
   return id in GALAXY_PARTS;
 }
 
-const LOCAL_GROUP_BACK = { backTo: 'Lokale Gruppe', backLabel: 'Zurück zur Stufe Lokale Gruppe' } as const;
+const LOCAL_GROUP_BACK = BACK_DE.localGroup;
 
 /** The named galaxies of the Local Group: shown as pictures. */
 const GALAXIES: Readonly<Record<GalaxyId, Body>> = {
@@ -791,7 +803,7 @@ export function isGalaxyId(id: BodyId): id is GalaxyId {
   return id in GALAXIES;
 }
 
-const UNIVERSE_BACK = { backTo: 'Universum', backLabel: 'Zurück zur Stufe Universum' } as const;
+const UNIVERSE_BACK = BACK_DE.universe;
 const COSMIC_WEB_PICTURE = { src: 'journey/img/cosmic-web-678.webp', width: 678, height: 452 } as const;
 
 /** The giant structures and remarkable places of the whole universe: shown as pictures. */
@@ -981,20 +993,43 @@ export function isCosmicId(id: BodyId): id is CosmicId {
   return id in COSMIC;
 }
 
+/** The planets with their texts in a language. */
+export const planets = perLanguage((lang): readonly Planet[] => (lang === 'de' ? PLANETS : PLANETS.map((p) => ({ ...p, ...PLANET_EN[p.id] }))));
+
+/** The moons with their texts in a language. */
+export const moons = perLanguage(
+  (lang): Readonly<Record<MoonId, Moon>> =>
+    lang === 'de' ? MOONS : (Object.fromEntries(Object.values(MOONS).map((m) => [m.id, { ...m, ...MOON_EN[m.id] }])) as Record<MoonId, Moon>),
+);
+
+export function findPlanet(id: PlanetId, lang: Lang = 'de'): Planet {
+  const planet = planets(lang).find((p) => p.id === id);
+  if (!planet) {
+    throw new Error(`Unknown planet ${id}`);
+  }
+  return planet;
+}
+
+const PLANET_BODY: Readonly<Record<Lang, { readonly reference: string; readonly facts: (f: PlanetFacts) => string[] }>> = {
+  de: {
+    reference: 'zur Sonne',
+    facts: (f) => [`Durchmesser ${f.diameter}`, `Ein Tag dauert ${f.day}, ein Jahr ${f.year}.`, `Temperatur ${f.temperature}`, `Licht von der Sonne braucht ${f.light}.`],
+  },
+  en: PLANET_BODY_EN,
+};
+
 /** The close-up form of a planet. */
-function planetBody(p: Planet): Body {
-  const f = p.facts;
+function planetBody(p: Planet, lang: Lang): Body {
   return {
     id: p.id,
     name: p.name,
     distance: p.distance,
-    reference: 'zur Sonne',
-    backTo: 'Sonnensystem',
-    backLabel: 'Zurück zum Sonnensystem',
+    reference: PLANET_BODY[lang].reference,
+    ...BACK[lang].solarSystem,
     light: p.light,
     line: p.line,
     aha: p.aha,
-    facts: [`Durchmesser ${f.diameter}`, `Ein Tag dauert ${f.day}, ein Jahr ${f.year}.`, `Temperatur ${f.temperature}`, `Licht von der Sonne braucht ${f.light}.`],
+    facts: PLANET_BODY[lang].facts(p.facts),
     planet: p,
     color: p.orbit.color,
     moons: p.moons,
@@ -1020,46 +1055,46 @@ export function isBodyId(id: string | null | undefined): id is BodyId {
 }
 
 /** Where a close-up returns to, per stage: the Earth can be opened from every stage after the first. */
-const STAGE_BACK: Readonly<Record<Exclude<StageId, 'erde'>, { readonly backTo: string; readonly backLabel: string }>> = {
-  mond: { backTo: MOON.backTo, backLabel: MOON.backLabel },
-  sonnensystem: { backTo: SUN.backTo, backLabel: SUN.backLabel },
-  'alpha-centauri': ALPHA_CENTAURI_BACK,
-  milchstrasse: MILKY_WAY_BACK,
-  'lokale-gruppe': LOCAL_GROUP_BACK,
-  universum: UNIVERSE_BACK,
+const STAGE_BACK: Readonly<Record<Exclude<StageId, 'erde'>, BackId>> = {
+  mond: 'earthMoon',
+  sonnensystem: 'solarSystem',
+  'alpha-centauri': 'neighbours',
+  milchstrasse: 'milkyWay',
+  'lokale-gruppe': 'localGroup',
+  universum: 'universe',
 };
 
-/**
- * The body shown in the close-up view. `stage` is the stage it was opened from: the Sun can also be
- * selected at Alpha Centauri and then returns there.
- */
-export function findBody(id: BodyId, stage?: StageId): Body {
-  if (id === 'sonne' && stage === 'alpha-centauri') {
-    return { ...SUN, ...ALPHA_CENTAURI_BACK };
-  }
-  if (id === 'erde' && stage && stage !== 'erde') {
-    return { ...planetBody(findPlanet('erde')), ...STAGE_BACK[stage] };
-  }
+/** A close-up that is not a planet, in German, and the stage it returns to by default. */
+function otherBody(id: Exclude<BodyId, PlanetId>): { readonly body: Body; readonly back: BackId } {
   if (isStarId(id)) {
-    return STARS[id];
+    return { body: STARS[id], back: 'neighbours' };
   }
   if (isGalaxyPartId(id)) {
-    return GALAXY_PARTS[id];
+    return { body: GALAXY_PARTS[id], back: 'milkyWay' };
   }
   if (isGalaxyId(id)) {
-    return GALAXIES[id];
+    return { body: GALAXIES[id], back: 'localGroup' };
   }
   if (isCosmicId(id)) {
-    return COSMIC[id];
+    return { body: COSMIC[id], back: 'universe' };
   }
   if (id === 'mond') {
-    return MOON;
+    return { body: MOON, back: 'earthMoon' };
   }
-  if (id === 'sonne') {
-    return SUN;
+  return { body: id === 'sonne' ? SUN : VOYAGER, back: 'solarSystem' };
+}
+
+/**
+ * The body shown in the close-up view, in a language. `stage` is the stage it was opened from: the Sun can also be
+ * selected at Alpha Centauri and then returns there; the Earth returns to the stage it was opened from.
+ */
+export function findBody(id: BodyId, stage?: StageId, lang: Lang = 'de'): Body {
+  if (isPlanetId(id)) {
+    const body = planetBody(findPlanet(id, lang), lang);
+    return id === 'erde' && stage && stage !== 'erde' ? { ...body, ...BACK[lang][STAGE_BACK[stage]] } : body;
   }
-  if (id === 'voyager') {
-    return VOYAGER;
-  }
-  return planetBody(findPlanet(id));
+  const { body, back } = otherBody(id);
+  const text = lang === 'de' ? {} : BODY_EN[id];
+  const returnsTo = id === 'sonne' && stage === 'alpha-centauri' ? 'neighbours' : back;
+  return { ...body, ...text, ...BACK[lang][returnsTo] };
 }

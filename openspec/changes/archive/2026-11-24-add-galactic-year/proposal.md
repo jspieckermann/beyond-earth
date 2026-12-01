@@ -1,6 +1,6 @@
 ## Why
 
-Modul A shows how big the Milky Way is and Modul B how far away everything is. Neither shows that none of it stands still: the whole Solar System races around the galactic centre at about 230 km/s, and one round takes so long that the Earth was a different world each time. Modul C "Das galaktische Jahr" measures Earth's history in rounds of the Sun and belongs to the guided journey's fifth act, "Heimkehren". The concept was refined on 24 Nov 2026 (`concepts/Modul C Das galaktische Jahr.md`) and a canvas prototype "Modul E – Das galaktische Jahr · Prototyp" (made under the module's earlier letter) was reviewed the same day. The home-screen star and Modul A's branch "Wie lange dauert eine Runde um die Galaxie?" still lead to a placeholder page.
+Modul A shows how big the Milky Way is and Modul B how far away everything is. Neither shows that none of it stands still: the whole Solar System races around the galactic centre at about 230 km/s, and one round takes so long that the Earth was a different world each time. Modul C "Das galaktische Jahr" measures Earth's history in rounds of the Sun and belongs to the guided journey's fifth act, "Heimkehren". The concept was refined on 24 Nov 2026 (`concepts/Module C The Galactic Year.md`) and a canvas prototype "Modul E – Das galaktische Jahr · Prototyp" (made under the module's earlier letter) was reviewed the same day. The home-screen star and Modul A's branch "Wie lange dauert eine Runde um die Galaxie?" still lead to a placeholder page.
 
 ## What Changes
 

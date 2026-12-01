@@ -82,7 +82,7 @@ describe('Hamburg on 26 November 2026, darkness 2', () => {
 
   it('chooses Saturn as the evening highlight and knows the Milky Way is not visible tonight', () => {
     expect(milkyWayTonight(sky, moments)).toBe(false);
-    expect(highlightFor(sky, moments, at('abends'))).toEqual({ id: 'saturn', name: 'Saturn', direction: 'Süden' });
+    expect(highlightFor(sky, moments, at('abends'))).toEqual({ id: 'saturn', name: 'Saturn', direction: 'im Süden' });
     expect(highlightFor(sky, moments, at('morgens'))?.id).toBe('venus');
   });
 

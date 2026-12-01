@@ -1,3 +1,6 @@
+import { perLanguage } from '../../core/i18n';
+import { Lang } from '../../core/language';
+
 /** What kind of picture or data a credit stands for; reconstructions and simulations are labelled as such. */
 export type CreditKind = 'photo' | 'data' | 'reconstruction' | 'simulation' | 'illustration';
 
@@ -159,6 +162,65 @@ export const CREDIT_KIND_LABEL: Readonly<Record<CreditKind, string>> = {
   simulation: 'Simulation',
   illustration: 'Illustration',
 };
+
+/** The kinds of credit, per language. */
+export const CREDIT_KIND_LABELS: Readonly<Record<Lang, Readonly<Record<CreditKind, string>>>> = {
+  de: CREDIT_KIND_LABEL,
+  en: { photo: 'Photograph', data: 'Measurements', reconstruction: 'Reconstruction', simulation: 'Simulation', illustration: 'Illustration' },
+};
+
+const SSS_EN = 'Solar System Scope (INOVE), based on NASA images and data';
+
+/** English titles of the credits, and sources or licences where they contain German words. */
+const CREDIT_EN: Readonly<Record<CreditId, Partial<Pick<Credit, 'source' | 'licence'>> & Pick<Credit, 'title'>>> = {
+  'earth-day': { title: 'The Earth by day', source: SSS_EN },
+  'earth-night': { title: 'The Earth at night (city lights)', source: SSS_EN },
+  'sun-texture': { title: 'The Sun (surface)', source: SSS_EN },
+  moon: { title: 'The Moon', source: SSS_EN },
+  mercury: { title: 'Mercury', source: SSS_EN },
+  venus: { title: 'Venus (cloud cover)', source: SSS_EN },
+  mars: { title: 'Mars', source: SSS_EN },
+  jupiter: { title: 'Jupiter', source: SSS_EN },
+  saturn: { title: 'Saturn', source: SSS_EN },
+  uranus: { title: 'Uranus', source: SSS_EN },
+  neptune: { title: 'Neptune', source: SSS_EN },
+  voyager: { title: 'Voyager 1' },
+  stars: { title: 'Star positions (HYG database v4.1, from Gaia, Hipparcos and Yale)' },
+  'orion-arm': { title: 'The Orion Arm (detail of the Milky Way reconstruction)' },
+  'sgr-a': { title: 'Sagittarius A*' },
+  'milky-way': { title: 'The Milky Way from above' },
+  andromeda: { title: 'The Andromeda Galaxy' },
+  triangulum: { title: 'The Triangulum Galaxy (M33)' },
+  lmc: { title: 'The Large Magellanic Cloud' },
+  smc: { title: 'The Small Magellanic Cloud', source: 'ESA/Hubble and Digitized Sky Survey 2' },
+  'local-group': { title: 'The Local Group', source: 'Own schematic drawing', licence: 'Free to use' },
+  'cosmic-web': { title: 'The cosmic web (Millennium Simulation)', source: 'Volker Springel / Max Planck Institute for Astrophysics' },
+  laniakea: { title: 'The Laniakea Supercluster (after the map by Tully et al. 2014)' },
+  'bullet-cluster': {
+    title: 'The Bullet Cluster (1E 0657-56)',
+    source: 'X-ray: NASA/CXC/M. Markevitch et al.; optical: NASA/STScI, Magellan/U. Arizona/D. Clowe et al.; mass map: NASA/STScI, ESO WFI, Magellan/U. Arizona/D. Clowe et al.',
+  },
+  'webb-deep-field': { title: 'Webb’s First Deep Field (SMACS 0723)', source: 'NASA, ESA, CSA and STScI' },
+  'jades-gs-z14-0': { title: 'The galaxy JADES-GS-z14-0' },
+  'ton-618': { title: 'The quasar TON 618' },
+  cmb: { title: 'The cosmic microwave background', source: 'ESA and the Planck Collaboration' },
+};
+
+/** Licences that are words, in English. */
+const LICENCE_EN: Readonly<Record<string, string>> = { Gemeinfrei: 'Public domain', 'Darstellung frei': 'Free to use' };
+
+/** The credits with their texts in a language. */
+export const credits = perLanguage(
+  (lang): Readonly<Record<CreditId, Credit>> =>
+    lang === 'de'
+      ? CREDITS
+      : (Object.fromEntries(
+          (Object.keys(CREDITS) as CreditId[]).map((id) => {
+            const credit: Credit = CREDITS[id];
+            return [id, { ...credit, licence: LICENCE_EN[credit.licence] ?? credit.licence, ...CREDIT_EN[id] }];
+          }),
+        ) as Record<CreditId, Credit>),
+);
 
 /** Files under public/journey that each credit stands for (checked by a unit test against the manifest). */
 export const CREDIT_FILES: Readonly<Partial<Record<CreditId, readonly string[]>>> = {

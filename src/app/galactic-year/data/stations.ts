@@ -1,4 +1,7 @@
+import { perLanguage } from '../../core/i18n';
+import { Lang } from '../../core/language';
 import { GEO, LandDetail } from './earth-drawings';
+import { STATION_EN } from './stations.en';
 
 /** A simplified drawing of the Earth at a station, in a 100 × 100 box with the globe of radius 48 in the middle. */
 export interface EarthDrawing {
@@ -36,6 +39,9 @@ export interface Station {
   /** The Earth at this time; the globe blends between neighbouring stations. */
   readonly earth: EarthDrawing;
 }
+
+/** The texts of a station in one language. */
+export type StationText = Pick<Station, 'title' | 'time' | 'timeLong' | 'roundsText' | 'sentence' | 'caption'>;
 
 const OCEAN = '#1f4f86';
 const DEEP = '#1d4a7e';
@@ -357,8 +363,14 @@ export const STATIONS: readonly Station[] = [
 ];
 
 /** The stations of a variant: all for free exploration, today and 1, 2, 3 rounds for the main journey. */
-export function stationsFor(mainJourney: boolean): readonly Station[] {
-  return mainJourney ? STATIONS.filter((s) => s.main) : STATIONS;
+/** The stations with their texts in a language. */
+export const stations = perLanguage((lang): readonly Station[] =>
+  lang === 'de' ? STATIONS : STATIONS.map((s) => ({ ...s, ...STATION_EN[s.id] })),
+);
+
+export function stationsFor(mainJourney: boolean, lang: Lang = 'de'): readonly Station[] {
+  const all = stations(lang);
+  return mainJourney ? all.filter((s) => s.main) : all;
 }
 
 /** A station that lies a whole number of rounds back (1, 2, 3, 4, 16, 20): settling there gives a pulse. */

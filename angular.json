@@ -72,7 +72,8 @@
             "coverageThresholds": {
               "lines": 85
             },
-            "runnerConfig": true
+            "runnerConfig": true,
+            "setupFiles": ["src/test-setup.ts"]
           }
         },
         "lint": {
