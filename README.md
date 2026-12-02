@@ -24,6 +24,10 @@ Each concept is written in German and English in the same file: the German text 
 
 The specifications derived from them live in [openspec/specs](openspec/specs), the archived changes in [openspec/changes/archive](openspec/changes/archive).
 
+## Vorgehensmodell
+
+![AI assisted Product Development with SDD: Step 1 provide the vision, Step 2 review the concept, Step 3 create a detailed module concept, Step 4 create a visual module mockup, Step 5 start spec-driven development with guardrails (5.1 create artifacts, 5.2 implement the module, 5.3 review in the application, 5.4 archive and continue), then continue with the next module](docs/vorgehensmodell.png)
+
 ## Screenshots
 
 ### Home screen
