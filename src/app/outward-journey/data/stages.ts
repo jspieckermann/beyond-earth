@@ -141,7 +141,7 @@ export const STAGES: readonly Stage[] = [
     credits: ['milky-way'],
     factBranches: [
       { label: 'Wie lange dauert eine Runde um die Galaxie?', slug: 'galaktisches-jahr' },
-      { label: 'Was verbirgt der Staub?', slug: 'das-unsichtbare' },
+      { label: 'Was verbirgt der Staub?', slug: 'das-unsichtbare', queryParams: { teil: 'lichter' } },
     ],
   },
   {

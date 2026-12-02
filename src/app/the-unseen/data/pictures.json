@@ -1,0 +1,62 @@
+{
+  "sichtbar-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "sichtbar-960.webp": {
+    "width": 960,
+    "height": 640
+  },
+  "sichtbar-1920.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "nah-ir-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "nah-ir-960.webp": {
+    "width": 960,
+    "height": 640
+  },
+  "nah-ir-1920.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "fern-ir-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "fern-ir-960.webp": {
+    "width": 960,
+    "height": 640
+  },
+  "fern-ir-1920.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "radio-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "radio-960.webp": {
+    "width": 960,
+    "height": 640
+  },
+  "radio-1920.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "gamma-480.webp": {
+    "width": 480,
+    "height": 320
+  },
+  "gamma-960.webp": {
+    "width": 960,
+    "height": 640
+  },
+  "gamma-1920.webp": {
+    "width": 1920,
+    "height": 1280
+  }
+}

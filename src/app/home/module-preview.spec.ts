@@ -7,7 +7,7 @@ describe('ModulePreview', () => {
   async function render(explored: boolean) {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(ModulePreview);
-    fixture.componentRef.setInput('module', SKY_MODULES.find((m) => m.slug === 'sterne-zaehlen'));
+    fixture.componentRef.setInput('module', SKY_MODULES.find((m) => m.slug === 'das-unsichtbare'));
     fixture.componentRef.setInput('explored', explored);
     fixture.componentRef.setInput('x', 30);
     fixture.componentRef.setInput('y', 200);
@@ -23,8 +23,8 @@ describe('ModulePreview', () => {
   it('shows "Noch nicht vertieft" otherwise, with title, line and position', async () => {
     const el = await render(false);
     expect(el.textContent).toContain('Noch nicht vertieft');
-    expect(el.querySelector('h2')?.textContent?.trim()).toBe('Sterne zählen');
-    expect(el.textContent).toContain('Eins. Zwei. Drei.');
+    expect(el.querySelector('h2')?.textContent?.trim()).toBe('Das Unsichtbare');
+    expect(el.textContent).toContain('Was hinter dem Staub liegt.');
     expect(el.style.left).toBe('30px');
     expect(el.style.top).toBe('200px');
   });
@@ -36,6 +36,6 @@ describe('ModulePreview', () => {
     expect(el.querySelector('h2')?.id).toBe('module-preview-title');
     const link = el.querySelector('a');
     expect(link?.textContent).toContain('Eintauchen');
-    expect(link?.getAttribute('href')).toBe('/module/sterne-zaehlen');
+    expect(link?.getAttribute('href')).toBe('/module/das-unsichtbare');
   });
 });

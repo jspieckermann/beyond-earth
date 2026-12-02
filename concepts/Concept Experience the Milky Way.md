@@ -2,7 +2,7 @@
 
 # Konzept: Die Milchstrasse erleben
 
-Nov 17, 2026 · @Joerg · aktualisiert am 30. Nov 2026
+Nov 17, 2026 · @Joerg · aktualisiert am 1. Dez 2026
 
 ## Vision
 
@@ -62,8 +62,8 @@ Beim ersten Start führt eine geführte Hauptreise durch das Erlebnis. Danach si
 
 1. **Ankommen:** Hier bist du. Der Blick auf das Band der Milchstrasse am Nachthimmel.
 2. **Aufbrechen:** Die Reise nach draussen (A), dann die Reise zum nächsten Stern, mit Lichtgeschwindigkeit und darunter (B).
-3. **Staunen:** Wie riesig alles ist, beim Sterne-Zählen (E).
-4. **Verstehen:** Licht als Zeitmaschine (D) und das Unsichtbare (F).
+3. **Staunen:** Das Unsichtbare (E): Hinter dem Staub liegt eine Milchstrasse, die kein Auge sieht.
+4. **Verstehen:** Licht als Zeitmaschine (D).
 5. **Heimkehren:** Das galaktische Jahr (C): Unser Sonnensystem auf seiner langen Bahn um das Zentrum, Runde um Runde zurück durch die Geschichte der Erde.
 6. **Rausgehen:** Was du heute Nacht selbst sehen kannst.
 
@@ -71,7 +71,7 @@ Beim ersten Start führt eine geführte Hauptreise durch das Erlebnis. Danach si
 
 ## Erlebnismodule
 
-Sechs Module tragen das Erlebnis. Jedes macht eine Dimension mit einem eigenen Werkzeug greifbar.
+Fünf Module tragen das Erlebnis. Jedes macht eine Dimension mit einem eigenen Werkzeug greifbar.
 
 ### A) Die Reise nach draussen
 
@@ -98,7 +98,7 @@ Orion-Arm, Zentrum und Andromeda sind keine eigenen Stufen mehr, sondern Ziele z
 - **Die Erde bleibt markiert:** Die Erde bleibt bis zum Rand des Universums als kleiner, leuchtender Punkt markiert, auch wenn sie längst unsichtbar wäre. Sie ist der Weg zurück, und sie lässt sich auf jeder Stufe antippen.
 - **Die Leere spüren:** Zwischen dem Sonnensystem und dem nächsten Stern zieht sich der Zoom bewusst lang durch fast nichts.
 - **Antippen und vertiefen:** Planeten, Monde, Sterne, Teile der Milchstrasse, Galaxien und Orte des Universums öffnen beim freien Erkunden eine Nahansicht.
-- **Abzweige:** Die Milchstrasse führt zum Unsichtbaren (F) und zum galaktischen Jahr (C). Licht als Zeitmaschine (D) steht für sich und hat keine Abzweige. Jede Nahansicht bietet „Wie lange bräuchte ich dorthin?“ und öffnet damit Reisen mit Lichtgeschwindigkeit (B) mit diesem Ziel.
+- **Abzweige:** Die Milchstrasse führt zum Unsichtbaren (E) und zum galaktischen Jahr (C). Licht als Zeitmaschine (D) steht für sich und hat keine Abzweige. Jede Nahansicht bietet „Wie lange bräuchte ich dorthin?“ und öffnet damit Reisen mit Lichtgeschwindigkeit (B) mit diesem Ziel.
 
 ### B) Reisen mit Lichtgeschwindigkeit
 
@@ -133,13 +133,13 @@ Das Modul ist eine ruhige Seite mit zwei Abschnitten:
 
 Details stehen im Konzept zu Modul D.
 
-### E) Sterne zählen
+### E) Das Unsichtbare
 
-Wer jede Sekunde einen Stern zählt, ohne Pause, braucht für die 100 bis 400 Milliarden Sterne der Milchstrasse zwischen 3.000 und 13.000 Jahre. Umgesetzt als ruhiges, meditatives Element.
+Staub verdeckt einen grossen Teil unserer Galaxie, und unser Auge sieht nur einen schmalen Ausschnitt des Lichts. Das Modul ist eine ruhige Seite:
 
-### F) Das Unsichtbare
+- **Ein Band, viele Lichter:** das Band der Milchstrasse, umschaltbar zwischen sichtbarem Licht, nahem und fernem Infrarot, Radio und Gamma. Jede Ansicht zeigt etwas, das dem Auge verborgen bleibt.
 
-Staub verdeckt einen grossen Teil unserer Galaxie. Ein Umschalten zwischen sichtbarem Licht, Infrarot und Radio zeigt, was dahinter liegt, bis hin zum Schwarzen Loch im Zentrum mit rund 4 Millionen Sonnenmassen.
+Das Modul „Sterne zählen“ ist entfallen (1. Dez 2026), ebenso die Abschnitte „Der Weg ins Zentrum“ und „Was gar nicht leuchtet“ (2. Dez 2026). Details stehen im Konzept zu Modul E.
 
 ## Brücke in die reale Welt
 
@@ -185,7 +185,7 @@ Die Anwendung ist frei verfügbar. Deshalb zählen eine niedrige Einstiegshürde
 
 # Concept: Experience the Milky Way
 
-17 Nov 2026 · @Joerg · updated on 30 Nov 2026
+17 Nov 2026 · @Joerg · updated on 1 Dec 2026
 
 ## Vision
 
@@ -245,8 +245,8 @@ On first start, a guided main journey leads through the experience. After that, 
 
 1. **Arriving:** Here you are. The view of the band of the Milky Way in the night sky.
 2. **Setting out:** The journey outwards (A), then the journey to the nearest star, at the speed of light and below (B).
-3. **Wondering:** How huge everything is, while counting stars (E).
-4. **Understanding:** Light as a time machine (D) and the unseen (F).
+3. **Wondering:** The unseen (E): behind the dust lies a Milky Way that no eye can see.
+4. **Understanding:** Light as a time machine (D).
 5. **Coming home:** The galactic year (C): our solar system on its long path around the centre, round by round back through the history of the Earth.
 6. **Going outside:** What you can see for yourself tonight.
 
@@ -254,7 +254,7 @@ On first start, a guided main journey leads through the experience. After that, 
 
 ## Experience modules
 
-Six modules carry the experience. Each makes one dimension tangible with a tool of its own.
+Five modules carry the experience. Each makes one dimension tangible with a tool of its own.
 
 ### A) The journey outwards
 
@@ -281,7 +281,7 @@ The Orion Arm, the centre and Andromeda are no longer stages of their own, but t
 - **The Earth stays marked:** the Earth stays marked as a small, glowing point up to the edge of the universe, even when it would long since be invisible. It is the way back, and it can be tapped at every stage.
 - **Feeling the emptiness:** between the solar system and the nearest star the zoom deliberately stretches long through almost nothing.
 - **Tap and explore in depth:** in free exploration, planets, moons, stars, parts of the Milky Way, galaxies and places in the universe open a close-up.
-- **Branches:** the Milky Way leads to the unseen (F) and to the galactic year (C). Light as a time machine (D) stands on its own and has no branches. Every close-up offers "How long would it take me to get there?" and so opens Travelling at the speed of light (B) with this destination.
+- **Branches:** the Milky Way leads to the unseen (E) and to the galactic year (C). Light as a time machine (D) stands on its own and has no branches. Every close-up offers "How long would it take me to get there?" and so opens Travelling at the speed of light (B) with this destination.
 
 ### B) Travelling at the speed of light
 
@@ -316,13 +316,13 @@ The module is a calm page with two sections:
 
 Details are in the concept for Module D.
 
-### E) Counting stars
+### E) The unseen
 
-Anyone who counts one star every second, without a break, needs between 3,000 and 13,000 years for the 100 to 400 billion stars of the Milky Way. Realised as a calm, meditative element.
+Dust hides a large part of our galaxy, and our eye sees only a narrow slice of the light. The module is a calm page:
 
-### F) The unseen
+- **One band, many lights:** the band of the Milky Way, switchable between visible light, near and far infrared, radio and gamma. Each view shows something hidden from the eye.
 
-Dust hides a large part of our galaxy. Switching between visible light, infrared and radio shows what lies behind it, up to the black hole in the centre with about 4 million solar masses.
+The module "Counting stars" has been dropped (1 Dec 2026), as have the sections "The way to the centre" and "What does not shine at all" (2 Dec 2026). Details are in the concept for Module E.
 
 ## Bridge into the real world
 

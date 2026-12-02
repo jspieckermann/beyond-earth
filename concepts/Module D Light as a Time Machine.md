@@ -8,8 +8,8 @@ Nov 27, 2026 · @Joerg · Verfeinerung von Modul D aus „Concept Experience the
 
 Modul A zeigt, wie weit alles entfernt ist, Modul B, wie lange wir dorthin bräuchten. Modul D dreht die Richtung um: Nicht wir reisen, das Licht reist zu uns. Und weil es unterwegs Zeit braucht, ist jeder Blick nach oben ein Blick in die Vergangenheit. Die Nutzer finden ihren eigenen Geburtsstern und sehen dann auf einer Leiste, wann das Licht der Dinge am Himmel losgeflogen ist und was zu dieser Zeit auf der Erde geschah.
 
-- **Platz in der Hauptreise:** Akt 4 „Verstehen“, nach dem Sterne-Zählen (E) und vor dem Unsichtbaren (F).
-- **Platz auf dem Startbildschirm:** der fünfte Stern am Band, zwischen „Sterne zählen“ und „Das Unsichtbare“. Seine Zeile in der Vorschau lautet: *„Dein Geburtsstern wartet auf dich.“*
+- **Platz in der Hauptreise:** Akt 4 „Verstehen“, nach dem Unsichtbaren (E) und vor dem galaktischen Jahr (C).
+- **Platz auf dem Startbildschirm:** der vierte Stern am Band, zwischen „Das galaktische Jahr“ und „Das Unsichtbare“. Seine Zeile in der Vorschau lautet: *„Dein Geburtsstern wartet auf dich.“*
 - **Eigenständig:** Das Modul wird nur über den Startbildschirm und die Hauptreise erreicht. Es gibt keine Links aus anderen Modulen hierher und keine Links von hier zu anderen Modulen.
 - **Lernziel:** Nach dem Modul können Nutzer einen Satz wiedergeben wie: „Das Licht von Arktur ist 37 Jahre zu uns unterwegs. Wenn ich ihn heute sehe, sehe ich ihn so, wie er war, als die Mauer fiel.“
 - **Gefühl am Ende:** Eine persönliche Verbindung zu einem Stern. Und das leise Staunen, dass der Himmel keine Gegenwart hat, sondern lauter verschiedene Vergangenheiten.
@@ -204,7 +204,7 @@ Die Hauptreise dauert ca. 2–3 Minuten. „Weiter“ meldet der Hauptreise nur,
 
 ## Bewusst nicht vorgesehen
 
-- **Links zu und aus anderen Modulen:** keine Einstiege aus Modul A (Lokale Gruppe) oder Modul B (ferne Ziele) und kein Abzweig zu Modul F (Staub vor dem Zentrum). Das Modul steht für sich (27. Nov 2026).
+- **Links zu und aus anderen Modulen:** keine Einstiege aus Modul A (Lokale Gruppe) oder Modul B (ferne Ziele) und kein Abzweig zu Modul E (Staub vor dem Zentrum). Das Modul steht für sich (27. Nov 2026).
 - **Ein Verweis auf „Heute Nacht“:** wo der Geburtsstern heute Nacht steht, mit Link dorthin. Er wurde nach dem ersten Mockup entfernt (27. Nov 2026).
 - **„Ein anderes Jahr“:** ein Feld für ein beliebiges Jahr, etwa das der Kinder oder Grosseltern. Ebenfalls nach dem ersten Mockup entfernt.
 - **Eine Animation des Lichtstrahls,** der in Echtzeit zur Erde fliegt. Sie wäre entweder zu langsam, um etwas zu zeigen, oder zu schnell, um ehrlich zu sein.
@@ -260,8 +260,8 @@ Die Hauptreise dauert ca. 2–3 Minuten. „Weiter“ meldet der Hauptreise nur,
 
 Module A shows how far away everything is, Module B how long we would need to get there. Module D turns the direction around: we do not travel, the light travels to us. And because it takes time on the way, every look up is a look into the past. Users find their own birth star and then see on a ladder when the light of the things in the sky set off and what happened on Earth at that time.
 
-- **Place in the main journey:** Act 4 "Understanding", after counting stars (E) and before the unseen (F).
-- **Place on the home screen:** the fifth star along the band, between "Counting stars" and "The unseen". Its line in the preview reads: *"Your birth star is waiting for you."*
+- **Place in the main journey:** Act 4 "Understanding", after the unseen (E) and before the galactic year (C).
+- **Place on the home screen:** the fourth star along the band, between "The galactic year" and "The unseen". Its line in the preview reads: *"Your birth star is waiting for you."*
 - **On its own:** the module is only reached via the home screen and the main journey. There are no links from other modules to here and no links from here to other modules.
 - **Learning goal:** after the module, users can repeat a sentence like: "The light of Arcturus takes 37 years to reach us. When I see it today, I see it as it was when the Berlin Wall fell."
 - **Feeling at the end:** a personal connection to a star. And the quiet wonder that the sky has no present, but many different pasts.
@@ -456,7 +456,7 @@ The main journey takes about 2–3 minutes. "Continue" only tells the main journ
 
 ## Deliberately not planned
 
-- **Links to and from other modules:** no entries from Module A (Local Group) or Module B (distant destinations) and no branch to Module F (dust in front of the centre). The module stands on its own (27 Nov 2026).
+- **Links to and from other modules:** no entries from Module A (Local Group) or Module B (distant destinations) and no branch to Module E (dust in front of the centre). The module stands on its own (27 Nov 2026).
 - **A pointer to "Tonight":** where the birth star stands tonight, with a link there. It was removed after the first mockup (27 Nov 2026).
 - **"Another year":** a field for any year, for example that of the children or grandparents. Also removed after the first mockup.
 - **An animation of the ray of light** flying to the Earth in real time. It would either be too slow to show anything or too fast to be honest.

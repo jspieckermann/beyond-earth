@@ -36,8 +36,8 @@ describe('Modul C in English', () => {
     expect(formatTimeBack(0.5)).toBe('vor 115 Mio. Jahren');
   });
 
-  it('offers the branch in English only in free exploration', () => {
-    expect(factsFor('runde', true, 'en').branches?.[0].label).toBe('What keeps the Sun on its orbit?');
+  it('gives the facts in English, without a branch', () => {
+    expect(factsFor('runde', true, 'en').branches ?? []).toEqual([]);
     expect(factsFor('runde', false, 'en').branches).toEqual([]);
     expect(factsFor('zurueck', true, 'en').sources[0].kind).toBe('Picture (reconstruction)');
     expect(factsFor('zurueck', true, 'en').sources[0].source).toContain('Public domain');

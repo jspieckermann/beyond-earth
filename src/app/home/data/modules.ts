@@ -23,16 +23,14 @@ export const MODULE_TEXT: Readonly<Record<Lang, Readonly<Record<ModuleId, Module
     B: { title: 'Reisen mit Lichtgeschwindigkeit', short: 'Lichtgeschwindigkeit', line: 'Acht Minuten bis zur Sonne. Dann weiter.' },
     C: { title: 'Das galaktische Jahr', short: 'Das galaktische Jahr', line: 'Eine Runde um das Zentrum. Damals: die ersten Dinosaurier.' },
     D: { title: 'Licht als Zeitmaschine', short: 'Zeitmaschine', line: 'Dein Geburtsstern wartet auf dich.' },
-    E: { title: 'Sterne zählen', short: 'Sterne zählen', line: 'Eins. Zwei. Drei. Und dann noch Tausende Jahre lang.' },
-    F: { title: 'Das Unsichtbare', short: 'Das Unsichtbare', line: 'Was hinter dem Staub liegt.' },
+    E: { title: 'Das Unsichtbare', short: 'Das Unsichtbare', line: 'Was hinter dem Staub liegt.' },
   },
   en: {
     A: { title: 'The journey outwards', short: 'Journey outwards', line: 'From your front door to the edge of the galaxy.' },
     B: { title: 'Travelling at the speed of light', short: 'Speed of light', line: 'Eight minutes to the Sun. Then onwards.' },
     C: { title: 'The galactic year', short: 'The galactic year', line: 'One lap around the centre. Back then: the first dinosaurs.' },
     D: { title: 'Light as a time machine', short: 'Time machine', line: 'Your birth star is waiting for you.' },
-    E: { title: 'Counting stars', short: 'Counting stars', line: 'One. Two. Three. And then for thousands of years more.' },
-    F: { title: 'The unseen', short: 'The unseen', line: 'What lies behind the dust.' },
+    E: { title: 'The unseen', short: 'The unseen', line: 'What lies behind the dust.' },
   },
 };
 
@@ -56,8 +54,9 @@ export interface SkyModule extends ModuleText {
 export const WIDE_PREVIEW_ANCHOR = { x: 0.6, y: 0.655 } as const;
 
 /**
- * The six modules along the Milky Way band, from lower left to upper right (A, B, C, E, D, F). The places along
- * the band stay fixed; "Das galaktische Jahr" sits between "Lichtgeschwindigkeit" and "Sterne zählen".
+ * The five modules along the Milky Way band, from lower left to upper right (A, B, C, D, E), spread evenly: the
+ * places lie at equal distances along the band's path. On wide layouts the path starts a little further down the band and
+ * ends a little lower, so that the label of B ends before the preview spot even on a 1024 px wide screen.
  */
 const PLACES: readonly Omit<SkyModule, keyof ModuleText>[] = [
   {
@@ -66,52 +65,43 @@ const PLACES: readonly Omit<SkyModule, keyof ModuleText>[] = [
     x: 43,
     y: 531,
     labelSide: 'right',
-    wide: { x: 0.09, y: 0.87 },
+    wide: { x: 0.04, y: 0.912 },
   },
   {
     id: 'B',
     slug: 'lichtgeschwindigkeit',
-    x: 123,
-    y: 505,
+    x: 145,
+    y: 477,
     labelSide: 'right',
-    wide: { x: 0.2, y: 0.785 },
+    wide: { x: 0.212, y: 0.774 },
   },
   {
     id: 'C',
     slug: 'galaktisches-jahr',
-    // A little further left than the other places along the band, so its long label fits on a 320 px phone.
-    x: 210,
-    y: 398,
+    x: 215,
+    y: 382,
     labelSide: 'right',
-    wide: { x: 0.4, y: 0.6 },
-  },
-  {
-    id: 'E',
-    slug: 'sterne-zaehlen',
-    x: 238,
-    y: 314,
-    labelSide: 'right',
-    wide: { x: 0.48, y: 0.47 },
+    wide: { x: 0.376, y: 0.622 },
   },
   {
     id: 'D',
     slug: 'zeitmaschine',
-    x: 319,
-    y: 290,
+    x: 284,
+    y: 300,
     labelSide: 'left',
-    wide: { x: 0.6, y: 0.405 },
+    wide: { x: 0.515, y: 0.451 },
   },
   {
-    id: 'F',
+    id: 'E',
     slug: 'das-unsichtbare',
     x: 339,
     y: 209,
     labelSide: 'left',
-    wide: { x: 0.71, y: 0.26 },
+    wide: { x: 0.677, y: 0.303 },
   },
 ];
 
-/** The six modules with their texts in a language. */
+/** The five modules with their texts in a language. */
 export const skyModules = perLanguage((lang): readonly SkyModule[] => PLACES.map((m) => ({ ...m, ...MODULE_TEXT[lang][m.id] })));
 
 /** The modules in German; for places that only need positions, ids and slugs. */

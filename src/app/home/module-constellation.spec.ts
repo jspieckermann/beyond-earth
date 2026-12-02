@@ -8,7 +8,7 @@ describe('ModuleConstellation', () => {
   let el: HTMLElement;
 
   async function render(explored: string[] = []) {
-    localStorage.setItem('be.explored.v2', JSON.stringify(explored));
+    localStorage.setItem('be.explored.v4', JSON.stringify(explored));
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     fixture = TestBed.createComponent(ModuleConstellation);
     el = fixture.nativeElement as HTMLElement;
@@ -27,14 +27,14 @@ describe('ModuleConstellation', () => {
     localStorage.clear();
   });
 
-  it('renders six stars in journey order with full-title accessible names and short labels', async () => {
+  it('renders five stars in journey order with full-title accessible names and short labels', async () => {
     await render();
     const buttons = [...el.querySelectorAll('button.star')];
-    expect(buttons.map((b) => b.getAttribute('data-module'))).toEqual(['A', 'B', 'C', 'E', 'D', 'F']);
+    expect(buttons.map((b) => b.getAttribute('data-module'))).toEqual(['A', 'B', 'C', 'D', 'E']);
     expect(star('B')?.getAttribute('aria-label')).toBe('Reisen mit Lichtgeschwindigkeit');
     const labels = [...el.querySelectorAll('.label')].map((l) => l.textContent?.trim());
     expect(labels).toContain('Lichtgeschwindigkeit');
-    expect(labels).toHaveLength(6);
+    expect(labels).toHaveLength(5);
   });
 
   describe('clickable labels', () => {
@@ -42,7 +42,7 @@ describe('ModuleConstellation', () => {
 
     it('puts each label inside its star control, keeping one control per module', async () => {
       await render();
-      expect(el.querySelectorAll('button.star')).toHaveLength(6);
+      expect(el.querySelectorAll('button.star')).toHaveLength(5);
       expect(label('B')?.textContent?.trim()).toBe('Lichtgeschwindigkeit');
       expect(star('B')?.getAttribute('aria-label')).toBe('Reisen mit Lichtgeschwindigkeit');
     });
@@ -52,7 +52,7 @@ describe('ModuleConstellation', () => {
       label('E')?.click();
       await fixture.whenStable();
       expect(fixture.componentInstance.selected()).toBe('E');
-      expect(el.querySelector('app-module-preview')?.textContent).toContain('Sterne zählen');
+      expect(el.querySelector('app-module-preview')?.textContent).toContain('Das Unsichtbare');
     });
 
     it('closes the preview when the label is clicked again (wide layout)', async () => {
@@ -68,10 +68,10 @@ describe('ModuleConstellation', () => {
 
     it('anchors left-side labels from the right so the star stays in place', async () => {
       await render();
-      expect(star('F')?.classList).toContain('left');
-      // F (Das Unsichtbare) sits at x = 339 of 390: anchored 100 % − 86.92 % from the right.
-      expect(parseFloat((star('F')?.style.right ?? '').replace('calc(', ''))).toBeCloseTo(100 - (339 / 390) * 100, 2);
-      expect(star('F')?.style.left).toBe('');
+      expect(star('E')?.classList).toContain('left');
+      // E (Das Unsichtbare) sits at x = 339 of 390: anchored 100 % − 86.92 % from the right.
+      expect(parseFloat((star('E')?.style.right ?? '').replace('calc(', ''))).toBeCloseTo(100 - (339 / 390) * 100, 2);
+      expect(star('E')?.style.left).toBe('');
       expect(parseFloat(star('A')?.style.left ?? '')).toBeCloseTo((43 / 390) * 100, 2);
     });
 
@@ -107,7 +107,7 @@ describe('ModuleConstellation', () => {
     await click('B');
     await click('E');
     expect(el.querySelectorAll('[aria-expanded="true"]')).toHaveLength(1);
-    expect(el.querySelector('app-module-preview')?.textContent).toContain('Sterne zählen');
+    expect(el.querySelector('app-module-preview')?.textContent).toContain('Das Unsichtbare');
     expect(el.querySelector('app-module-preview')?.textContent).toContain('Noch nicht vertieft');
   });
 
@@ -139,7 +139,7 @@ describe('ModuleConstellation', () => {
 
   it('hides the label of the selected star while its preview shows the title', async () => {
     await render();
-    await click('F');
+    await click('E');
     const hidden = [...el.querySelectorAll<HTMLElement>('.label')].filter((l) => l.hidden);
     expect(hidden.map((l) => l.textContent?.trim())).toEqual(['Das Unsichtbare']);
   });
@@ -159,14 +159,14 @@ describe('ModuleConstellation', () => {
       expect(el.classList).toContain('wide');
       expect(el.querySelectorAll('.band .layer')).toHaveLength(4);
       expect(el.querySelectorAll('.cloud circle').length).toBeGreaterThan(100);
-      expect(star('A')?.style.left).toBe('9%');
-      expect(star('F')?.style.top).toBe('26%');
-      expect(star('C')?.style.top).toBe('60%');
+      expect(parseFloat(star('A')?.style.left ?? '')).toBeCloseTo(4, 6);
+      expect(parseFloat(star('E')?.style.top ?? '')).toBeCloseTo(30.3, 6);
+      expect(parseFloat(star('C')?.style.top ?? '')).toBeCloseTo(62.2, 6);
     });
 
     it('keeps the label of the selected star visible', async () => {
       await renderWide('tablet', 834, 738);
-      await click('F');
+      await click('E');
       const hidden = [...el.querySelectorAll<HTMLElement>('.label')].filter((l) => l.hidden);
       expect(hidden).toEqual([]);
       expect(el.querySelector('.label.selected')?.textContent?.trim()).toBe('Das Unsichtbare');
@@ -182,7 +182,7 @@ describe('ModuleConstellation', () => {
       const line = el.querySelector('.connector line');
       expect(line?.getAttribute('x2')).toBe('570');
 
-      await click('F');
+      await click('E');
       expect(el.querySelector<HTMLElement>('app-module-preview')?.style.left).toBe('570px');
       expect(el.querySelector('.connector line')?.getAttribute('y2')).toBe('589.5');
     });

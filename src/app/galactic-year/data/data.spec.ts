@@ -81,8 +81,8 @@ describe('sections', () => {
     expect(SECTION_FACTS.zurueck.sources[0].source).toContain('R. Hurt');
   });
 
-  it('offer the branch to the invisible only with branches', () => {
-    expect(factsFor('runde', true).branches).toEqual([{ label: 'Was hält die Sonne auf ihrer Bahn?', slug: 'das-unsichtbare' }]);
+  it('offer no branch to another module', () => {
+    expect(factsFor('runde', true).branches ?? []).toEqual([]);
     expect(factsFor('runde', false).branches).toEqual([]);
   });
 });

@@ -8,8 +8,8 @@ Nov 24, 2026 · @Joerg · Verfeinerung von Modul C aus „Concept Experience the
 
 Modul A zeigt, wie gross die Milchstrasse ist, Modul B, wie weit alles entfernt ist. Modul C zeigt, dass nichts davon stillsteht: Unser ganzes Sonnensystem zieht mit rund 230 Kilometern pro Sekunde um das Zentrum der Milchstrasse. Eine Runde dauert so lange, dass die Erde dabei jedes Mal eine andere Welt war. Die Nutzer drehen die Sonne auf ihrer Bahn zurück und sehen, wie sich die Erde Runde um Runde verändert hat.
 
-- **Platz in der Hauptreise:** Akt 5 „Heimkehren“, nach Licht als Zeitmaschine (D) und dem Unsichtbaren (F), vor dem Rausgehen (Akt 6).
-- **Platz auf dem Startbildschirm:** der dritte Stern am Band, zwischen „Lichtgeschwindigkeit“ und „Sterne zählen“.
+- **Platz in der Hauptreise:** Akt 5 „Heimkehren“, nach dem Unsichtbaren (E) und Licht als Zeitmaschine (D), vor dem Rausgehen (Akt 6).
+- **Platz auf dem Startbildschirm:** der dritte Stern am Band, zwischen „Lichtgeschwindigkeit“ und „Zeitmaschine“.
 - **Einstieg aus Modul A:** Bei der Stufe „Die ganze Milchstrasse“ führt „Wie lange dauert eine Runde um die Galaxie?“ in der Faktenebene zu Modul C.
 - **Lernziel:** Nach dem Modul können Nutzer einen Satz wiedergeben wie: „Die Sonne braucht für eine Runde um die Milchstrasse 230 Millionen Jahre. Als sie das letzte Mal hier war, lebten die ersten Dinosaurier.“
 - **Gefühl am Ende:** Staunen über die Zeit, und Ruhe: Wir sind auf einer langen, gleichmässigen Bahn unterwegs.
@@ -118,7 +118,7 @@ Jeder Abschnitt hat sein eigenes „Wie genau weiss man das?“.
   - Die Sonne ist ca. 26.000 Lichtjahre vom Zentrum entfernt.
   - Ein galaktisches Jahr dauert je nach Messung etwa 210 bis 250 Millionen Jahre; die Anwendung rechnet mit 230.
   - Die Bahn ist im Bild als Kreis vereinfacht. Die Sonne kreuzt alle 30 bis 40 Millionen Jahre die Mitte der Scheibe.
-  - Eigentlich ist die Sonne zu schnell. Mit Abzweig „Was hält die Sonne auf ihrer Bahn?“ zu Modul F.
+  - Eigentlich ist die Sonne zu schnell. (Der frühere Abzweig „Was hält die Sonne auf ihrer Bahn?“ zu Modul E ist entfallen, 2. Dez 2026: Modul E erklärt die dunkle Materie nicht mehr.)
 - **Zurückdrehen:**
   - Runden sind die Zeitspanne geteilt durch 230 Millionen Jahre.
   - Die feinen Ringe zeigen, wie viele Runden die Sonne zu der Zeit schon gedreht hatte. „Rund 20“ ist gerundet: Mit den gemessenen 210 bis 250 Millionen Jahren pro Runde wären es 18 bis 22.
@@ -138,8 +138,8 @@ Jeder Abschnitt hat sein eigenes „Wie genau weiss man das?“.
 
 | Fassung | Stationen | Faktenebene | Ende |
 | --- | --- | --- | --- |
-| Freies Erkunden | alle 24, Regler bis 20 Runden | mit Abzweig zu Modul F | keins, zurück über „Zurück zum Himmel“ |
-| Hauptreise | heute, 1, 2 und 3 Runden, Regler bis 3 Runden (einfach linear) | ohne Abzweig | *„Und all das kannst du sehen. Heute Nacht, über dir.“* und „Weiter: Rausgehen“ |
+| Freies Erkunden | alle 24, Regler bis 20 Runden | ganz | keins, zurück über „Zurück zum Himmel“ |
+| Hauptreise | heute, 1, 2 und 3 Runden, Regler bis 3 Runden (einfach linear) | ganz | *„Und all das kannst du sehen. Heute Nacht, über dir.“* und „Weiter: Rausgehen“ |
 
 Das Modul gilt als erkundet, sobald die Sonne mindestens eine Runde zurückgedreht wurde.
 
@@ -200,8 +200,8 @@ Diese Teile wurden ausprobiert und nach dem Review wieder entfernt, weil sie die
 
 Module A shows how big the Milky Way is, Module B how far away everything is. Module C shows that none of it stands still: our whole solar system travels around the centre of the Milky Way at about 230 kilometres per second. One round takes so long that the Earth was a different world each time. Users turn the Sun back along its orbit and see how the Earth has changed round by round.
 
-- **Place in the main journey:** Act 5 "Coming home", after light as a time machine (D) and the unseen (F), before going outside (Act 6).
-- **Place on the home screen:** the third star along the band, between "Speed of light" and "Counting stars".
+- **Place in the main journey:** Act 5 "Coming home", after the unseen (E) and light as a time machine (D), before going outside (Act 6).
+- **Place on the home screen:** the third star along the band, between "Speed of light" and "Time machine".
 - **Entry from Module A:** at the stage "The whole Milky Way", "How long does one lap around the galaxy take?" in the layer of facts leads to Module C.
 - **Learning goal:** after the module, users can repeat a sentence like: "The Sun takes 230 million years for one round of the Milky Way. When it was last here, the first dinosaurs lived."
 - **Feeling at the end:** wonder at time, and calm: we are on a long, steady path.
@@ -310,7 +310,7 @@ Each section has its own "How do we know this?".
   - The Sun is about 26,000 light-years from the centre.
   - Depending on the measurement, a galactic year lasts about 210 to 250 million years; the application works with 230.
   - The orbit is simplified to a circle in the picture. The Sun crosses the middle of the disc every 30 to 40 million years.
-  - Actually the Sun is too fast. With the branch "What keeps the Sun on its orbit?" to Module F.
+  - Actually the Sun is too fast. (The former branch "What keeps the Sun on its orbit?" to Module E has been dropped, 2 Dec 2026: Module E no longer explains dark matter.)
 - **Turning back:**
   - Rounds are the span of time divided by 230 million years.
   - The fine rings show how many rounds the Sun had already gone at the time. "About 20" is rounded: with the measured 210 to 250 million years per round it would be 18 to 22.
@@ -330,8 +330,8 @@ Each section has its own "How do we know this?".
 
 | Version | Stations | Layer of facts | End |
 | --- | --- | --- | --- |
-| Free exploration | all 24, slider up to 20 rounds | with a branch to Module F | none, back via "Back to the sky" |
-| Main journey | today, 1, 2 and 3 rounds, slider up to 3 rounds (simply linear) | without a branch | *"And you can see all of this. Tonight, above you."* and "Continue: go outside" |
+| Free exploration | all 24, slider up to 20 rounds | complete | none, back via "Back to the sky" |
+| Main journey | today, 1, 2 and 3 rounds, slider up to 3 rounds (simply linear) | complete | *"And you can see all of this. Tonight, above you."* and "Continue: go outside" |
 
 The module counts as explored as soon as the Sun has been turned back at least one round.
 

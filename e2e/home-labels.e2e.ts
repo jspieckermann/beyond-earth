@@ -34,7 +34,7 @@ test.describe('clickable module labels', () => {
     await page.goto('/');
     const label = page.locator('button.star[data-module="E"] .label');
     await label.click();
-    await expect(page.getByRole('region')).toContainText('Sterne zählen');
+    await expect(page.getByRole('region')).toContainText('Das Unsichtbare');
     await label.click();
     await expect(page.getByRole('region')).toHaveCount(0);
   });
@@ -54,7 +54,7 @@ test.describe('clickable module labels', () => {
     await page.goto('/');
     await page.locator('button.star').first().waitFor();
     await page.keyboard.press('Tab'); // settings
-    for (const id of ['A', 'B', 'C', 'E', 'D', 'F']) {
+    for (const id of ['A', 'B', 'C', 'D', 'E']) {
       await page.keyboard.press('Tab');
       const focused = page.locator(`button.star[data-module="${id}"]`);
       await expect(focused).toBeFocused();

@@ -18,6 +18,7 @@ Each concept is written in German and English in the same file: the German text 
 - [Module B: Travelling at the speed of light](concepts/Module%20B%20Travelling%20at%20the%20Speed%20of%20Light.md): detailed concept of the light-speed travel planner
 - [Module C: The galactic year](concepts/Module%20C%20The%20Galactic%20Year.md): detailed concept of the Sun's journey around the galactic centre and the Earth of the past
 - [Module D: Light as a time machine](concepts/Module%20D%20Light%20as%20a%20Time%20Machine.md): detailed concept of the birth star and the light ladder from the Moon to the oldest light
+- [Module E: The unseen](concepts/Module%20E%20The%20Unseen.md): detailed concept of the Milky Way in five kinds of light
 - [Tonight](concepts/Tonight.md): detailed concept of what can be seen tonight with the naked eye, and how to find it
 
 The specifications derived from them live in [openspec/specs](openspec/specs), the archived changes in [openspec/changes/archive](openspec/changes/archive).
@@ -101,6 +102,18 @@ Light needs time for its way, so every look at the stars is a look into the past
 | The oldest light, from the galactic centre to the cosmic microwave background (tablet) | Sharing the birth star (phone) |
 | --- | --- |
 | ![The end of the light ladder on a tablet: the galactic centre, the Large Magellanic Cloud, Andromeda, JADES-GS-z14-0 and the cosmic microwave background](docs/screenshots/d-andromeda-tablet.jpg) | ![Share dialog with the birth-star card: "Mein Geburtsstern: Arktur."](docs/screenshots/d-share-card-phone.jpg) |
+
+### Modul E: Das Unsichtbare
+
+Your eye sees only one colour of the sky. One quiet page shows the others. The band of the Milky Way can be switched between five kinds of light, all cut to the same part of the sky: visible (Gaia), near infrared (2MASS), far infrared (IRIS), radio (408 MHz) and gamma rays (the Fermi bubbles). The pictures are real sky surveys, built into `public/unseen/img` by `scripts/build-unseen-assets.mjs`, with a credit line under each. Modul A's „Was verbirgt der Staub?“ leads straight to the views.
+
+| Desktop: the band in near infrared |
+| --- |
+| ![Modul E on a desktop: the Milky Way in near infrared, the dust gone and a bright bulge of stars in the middle, with the five views below](docs/screenshots/e-desktop.jpg) |
+
+| The Fermi bubbles in gamma rays (phone) |
+| --- |
+| ![The view "Gamma": two huge bubbles above and below the disc, with its sentence](docs/screenshots/e-gamma-phone.jpg) |
 
 ### Heute Nacht
 

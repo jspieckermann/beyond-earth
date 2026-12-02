@@ -276,13 +276,13 @@ describe('GalacticYear', { timeout: 30_000 }, () => {
     expect(text()).not.toContain('galaktische Jahre alt.');
   });
 
-  it('opens the facts of each part with the branch and returns focus to its opener', async () => {
+  it('opens the facts of each part and returns focus to its opener', async () => {
     await render();
     factsButton('runde').click();
     await stable();
     const sheet = el.querySelector('app-fact-sheet') as HTMLElement;
     expect(sheet.textContent).toContain('210 bis 250 Millionen Jahre');
-    expect(sheet.querySelector('a.branch')?.getAttribute('href')).toBe('/module/das-unsichtbare');
+    expect(sheet.querySelector('a.branch')).toBeNull();
     (sheet.querySelector('button.close') as HTMLButtonElement).click();
     await stable();
     expect(el.querySelector('app-fact-sheet')).toBeNull();

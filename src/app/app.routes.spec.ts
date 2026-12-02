@@ -10,6 +10,7 @@ import { GalacticYearPage } from './galactic-year/galactic-year-page';
 import { HomePage } from './home/home-page';
 import { LightSpeedPage } from './light-speed-journey/light-speed-page';
 import { OutwardJourneyPage } from './outward-journey/outward-journey-page';
+import { TheUnseenPage } from './the-unseen/the-unseen-page';
 import { PlaceholderPage } from './placeholder/placeholder-page';
 import { SettingsPage } from './settings/settings-page';
 import { TimeMachinePage } from './time-machine/time-machine-page';
@@ -77,11 +78,14 @@ describe('routes', { timeout: 30_000 }, () => {
     expect(await harness.navigateByUrl('/module/zeitmaschine')).toBeInstanceOf(TimeMachinePage);
     expect(title()).toBe('Licht als Zeitmaschine · Die Milchstrasse erleben');
     expect(heading()).toBe('Licht als Zeitmaschine');
-    expect(await harness.navigateByUrl('/module/sterne-zaehlen')).toBeInstanceOf(PlaceholderPage);
   });
 
-  it('titles module placeholders from the catalog', async () => {
-    expect(await harness.navigateByUrl('/module/das-unsichtbare')).toBeInstanceOf(PlaceholderPage);
+  it('sends the address of the removed module "Sterne zählen" home', async () => {
+    expect(await harness.navigateByUrl('/module/sterne-zaehlen')).toBeInstanceOf(HomePage);
+  });
+
+  it('opens Modul E "Das Unsichtbare"', async () => {
+    expect(await harness.navigateByUrl('/module/das-unsichtbare')).toBeInstanceOf(TheUnseenPage);
     expect(heading()).toBe('Das Unsichtbare');
     expect(title()).toBe('Das Unsichtbare · Die Milchstrasse erleben');
   });

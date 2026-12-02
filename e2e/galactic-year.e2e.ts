@@ -145,9 +145,7 @@ test.describe('Modul C: Das galaktische Jahr', () => {
     await facts.click();
     const sheet = page.getByRole('region', { name: 'Wie genau weiss man das?' });
     await expect(sheet).toContainText('210 bis 250 Millionen Jahre');
-    await expect(
-      sheet.getByRole('link', { name: /Was hält die Sonne auf ihrer Bahn\?/ }),
-    ).toBeVisible();
+    await expect(sheet.getByRole('link', { name: /Was hält die Sonne/ })).toHaveCount(0);
     expect(await axe(page)).toEqual([]);
     await page.keyboard.press('Escape');
     await expect(facts).toBeFocused();

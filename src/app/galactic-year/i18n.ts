@@ -43,7 +43,6 @@ const de = {
   km: (billions: string) => `${billions} Milliarden Kilometer`,
   facts: {
     picture: 'Bild (Rekonstruktion)',
-    branch: 'Was hält die Sonne auf ihrer Bahn?',
     runde: [
       'Die Sonne zieht mit allen Planeten, also mit dem ganzen Sonnensystem, um das Zentrum der Milchstrasse, mit rund 230 Kilometern pro Sekunde.',
       'Alles um uns fliegt mit: die Erde, die Luft, die Nachbarsterne. Ohne Ruck und ohne Bremsen spürt man keine Geschwindigkeit, wie in einem ruhig fliegenden Flugzeug.',
@@ -109,7 +108,6 @@ const en: GalacticTexts = {
   km: (billions: string) => `${billions} billion kilometres`,
   facts: {
     picture: 'Picture (reconstruction)',
-    branch: 'What keeps the Sun on its orbit?',
     runde: [
       'The Sun travels with all its planets, that is with the whole solar system, around the centre of the Milky Way, at about 230 kilometres per second.',
       'Everything around us flies along: the Earth, the air, the neighbouring stars. Without jolts or braking you feel no speed, as in a plane flying smoothly.',

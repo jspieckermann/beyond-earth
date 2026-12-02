@@ -10,13 +10,13 @@ export type Section = (typeof SECTIONS)[number];
 /** The titles of the parts in German. */
 export const SECTION_TITLES: Readonly<Record<Section, string>> = GALACTIC_TEXT.de.parts;
 
-/** "Wie genau weiss man das?" per part, in a language. The branch to "Das Unsichtbare" is offered in free exploration only. */
+/** "Wie genau weiss man das?" per part, in a language. */
 export function sectionFacts(lang: Lang): Readonly<Record<Section, FactSheetContent>> {
   const t = GALACTIC_TEXT[lang];
   const milkyWay = credits(lang)['milky-way'];
   const picture = { kind: t.facts.picture, source: `${milkyWay.source} · ${milkyWay.licence}` };
   return {
-    runde: { kicker: t.parts.runde, facts: t.facts.runde, sources: [picture], branches: [{ label: t.facts.branch, slug: 'das-unsichtbare' }] },
+    runde: { kicker: t.parts.runde, facts: t.facts.runde, sources: [picture] },
     zurueck: { kicker: t.parts.zurueck, facts: t.facts.zurueck, sources: [picture] },
   };
 }

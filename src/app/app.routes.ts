@@ -47,6 +47,11 @@ export const routes: Routes = [
     loadComponent: () => import('./time-machine/time-machine-page').then((m) => m.TimeMachinePage),
   },
   {
+    path: 'module/das-unsichtbare',
+    data: { pageName: moduleTitle('E') },
+    loadComponent: () => import('./the-unseen/the-unseen-page').then((m) => m.TheUnseenPage),
+  },
+  {
     path: 'module/:slug',
     canActivate: [knownModule],
     resolve: { pageName: modulePageName },

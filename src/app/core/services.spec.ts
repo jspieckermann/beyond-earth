@@ -12,15 +12,17 @@ function blockedStorage(): Storage {
 }
 
 describe('isModuleId', () => {
-  it('accepts the six module letters only', () => {
-    expect(['A', 'B', 'C', 'D', 'E', 'F'].every(isModuleId)).toBe(true);
-    expect(isModuleId('G')).toBe(false);
+  it('accepts the five module letters only', () => {
+    expect(['A', 'B', 'C', 'D', 'E'].every(isModuleId)).toBe(true);
+    expect(isModuleId('F')).toBe(false);
     expect(isModuleId(1)).toBe(false);
   });
 });
 
 describe('ExplorationProgress', () => {
   beforeEach(() => localStorage.clear());
+
+  const stored = () => JSON.parse(localStorage.getItem('be.explored.v4') ?? '[]').sort();
 
   it('starts with nothing explored', () => {
     const progress = TestBed.inject(ExplorationProgress);
@@ -30,7 +32,7 @@ describe('ExplorationProgress', () => {
 
   it('persists explored modules across visits', () => {
     TestBed.inject(ExplorationProgress).markExplored('B');
-    expect(JSON.parse(localStorage.getItem('be.explored.v3') ?? '[]')).toEqual(['B']);
+    expect(stored()).toEqual(['B']);
 
     TestBed.resetTestingModule();
     const nextVisit = TestBed.inject(ExplorationProgress);
@@ -39,38 +41,45 @@ describe('ExplorationProgress', () => {
   });
 
   it('ignores unknown or malformed stored values', () => {
-    localStorage.setItem('be.explored.v3', '["B","X",3]');
+    localStorage.setItem('be.explored.v4', '["B","X","F",3]');
     expect([...TestBed.inject(ExplorationProgress).exploredIds()]).toEqual(['B']);
     TestBed.resetTestingModule();
-    localStorage.setItem('be.explored.v3', '{"B":true}');
+    localStorage.setItem('be.explored.v4', '{"B":true}');
     expect(TestBed.inject(ExplorationProgress).exploredIds().size).toBe(0);
   });
 
-  it('moves "Das galaktische Jahr" to C, "Licht als Zeitmaschine" to D and "Sterne zählen" to E', () => {
-    // Previous letters: C Zeitmaschine, D Sterne zählen, E galaktisches Jahr.
-    localStorage.setItem('be.explored.v2', '["A","C","E"]');
+  it('moves "Das Unsichtbare" from F to E and drops "Sterne zählen"', () => {
+    // v3 letters: D Zeitmaschine, E Sterne zählen, F das Unsichtbare.
+    localStorage.setItem('be.explored.v3', '["D","E","F"]');
     const progress = TestBed.inject(ExplorationProgress);
-    expect([...progress.exploredIds()].sort()).toEqual(['A', 'C', 'D']);
+    expect([...progress.exploredIds()].sort()).toEqual(['D', 'E']);
+    expect(localStorage.getItem('be.explored.v3')).toBeNull();
+    expect(stored()).toEqual(['D', 'E']);
+  });
+
+  it('moves "Das galaktische Jahr" to C and "Licht als Zeitmaschine" to D from v2, dropping "Sterne zählen"', () => {
+    // v2 letters: C Zeitmaschine, D Sterne zählen, E galaktisches Jahr, F das Unsichtbare.
+    localStorage.setItem('be.explored.v2', '["A","C","D","E","F"]');
+    const progress = TestBed.inject(ExplorationProgress);
+    expect([...progress.exploredIds()].sort()).toEqual(['A', 'C', 'D', 'E']);
+    expect(localStorage.getItem('be.explored.v2')).toBeNull();
+    expect(stored()).toEqual(['A', 'C', 'D', 'E']);
+  });
+
+  it('shows "Das Unsichtbare" unexplored when only "Das galaktische Jahr" was stored under its earlier letter E', () => {
+    localStorage.setItem('be.explored.v2', '["E"]');
+    const progress = TestBed.inject(ExplorationProgress);
     expect(progress.isExplored('C')).toBe(true);
     expect(progress.isExplored('E')).toBe(false);
-    expect(localStorage.getItem('be.explored.v2')).toBeNull();
-    expect(JSON.parse(localStorage.getItem('be.explored.v3') ?? '[]').sort()).toEqual(['A', 'C', 'D']);
   });
 
-  it('carries the first-version letters straight over to the current ones', () => {
-    // First letters: D Zeitmaschine, E Sterne zählen, F galaktisches Jahr.
-    localStorage.setItem('be.explored', '["F","D"]');
-    const progress = TestBed.inject(ExplorationProgress);
-    expect([...progress.exploredIds()].sort()).toEqual(['C', 'D']);
-  });
-
-  it('carries every old letter over to the new one and drops the Sandkorn-Welt', () => {
-    // Old letters: A Reise, B Sandkorn-Welt, C Lichtgeschwindigkeit, D Zeitmaschine, E Sterne zählen, F galaktisches Jahr, G Unsichtbares.
+  it('carries every first-version letter over and drops the Sandkorn-Welt and "Sterne zählen"', () => {
+    // First letters: A Reise, B Sandkorn-Welt, C Lichtgeschwindigkeit, D Zeitmaschine, E Sterne zählen, F galaktisches Jahr, G Unsichtbares.
     localStorage.setItem('be.explored', '["A","B","C","D","E","F","G"]');
     const progress = TestBed.inject(ExplorationProgress);
-    expect([...progress.exploredIds()].sort()).toEqual(['A', 'B', 'C', 'D', 'E', 'F']);
+    expect([...progress.exploredIds()].sort()).toEqual(['A', 'B', 'C', 'D', 'E']);
     expect(localStorage.getItem('be.explored')).toBeNull();
-    expect(JSON.parse(localStorage.getItem('be.explored.v3') ?? '[]').sort()).toEqual(['A', 'B', 'C', 'D', 'E', 'F']);
+    expect(stored()).toEqual(['A', 'B', 'C', 'D', 'E']);
   });
 
   it('maps the light-speed module from old C to new B and forgets the old B', () => {
@@ -80,13 +89,14 @@ describe('ExplorationProgress', () => {
     expect(progress.isExplored('C')).toBe(false);
   });
 
-  it('migrates only once', () => {
-    localStorage.setItem('be.explored', '["G"]');
-    expect([...TestBed.inject(ExplorationProgress).exploredIds()]).toEqual(['F']);
+  it('prefers the newest stored key and migrates only once', () => {
+    localStorage.setItem('be.explored.v3', '["F"]');
+    localStorage.setItem('be.explored', '["C"]');
+    expect([...TestBed.inject(ExplorationProgress).exploredIds()]).toEqual(['E']);
     TestBed.resetTestingModule();
     // An old key that appears again later (another tab of an old version) does not override the migrated state.
-    localStorage.setItem('be.explored', '["C"]');
-    expect([...TestBed.inject(ExplorationProgress).exploredIds()]).toEqual(['F']);
+    localStorage.setItem('be.explored.v3', '["A"]');
+    expect([...TestBed.inject(ExplorationProgress).exploredIds()]).toEqual(['E']);
   });
 
   it('shows nothing explored when storage is unavailable', () => {

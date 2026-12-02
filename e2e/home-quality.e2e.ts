@@ -18,13 +18,13 @@ test.describe('home screen quality', () => {
     await page.locator('button.star').first().waitFor();
     expect(await axe(page)).toEqual([]);
 
-    await page.getByRole('button', { name: 'Sterne zählen' }).click();
+    await page.getByRole('button', { name: 'Das Unsichtbare' }).click();
     await expect(page.getByRole('region')).toBeVisible();
     expect(await axe(page)).toEqual([]);
   });
 
   test('placeholder pages have no axe violations', async ({ page }) => {
-    await page.goto('/module/sterne-zaehlen');
+    await page.goto('/reise');
     await page.getByRole('heading', { level: 1 }).waitFor();
     expect(await axe(page)).toEqual([]);
   });
@@ -33,7 +33,7 @@ test.describe('home screen quality', () => {
     await page.goto('/');
     await page.locator('button.star').first().waitFor();
     const order: string[] = [];
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 9; i++) {
       await page.keyboard.press('Tab');
       order.push(
         await page.evaluate(() => {
@@ -47,7 +47,6 @@ test.describe('home screen quality', () => {
       'Die Reise nach draussen',
       'Reisen mit Lichtgeschwindigkeit',
       'Das galaktische Jahr',
-      'Sterne zählen',
       'Licht als Zeitmaschine',
       'Das Unsichtbare',
       'Heute Nacht Wo stehst du',
@@ -66,7 +65,7 @@ test.describe('home screen quality', () => {
 
   test('controls have touch targets of at least 44 px', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Sterne zählen' }).click();
+    await page.getByRole('button', { name: 'Das Unsichtbare' }).click();
     const small = await page.locator('main a, main button').evaluateAll((els) =>
       els
         .map((e) => ({ name: e.getAttribute('aria-label') ?? e.textContent?.trim(), r: e.getBoundingClientRect() }))

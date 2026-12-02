@@ -128,7 +128,7 @@ Weitere Vertiefungen an den Planeten:
 - **Text:** *„Das ist sie. Unsere Galaxie. Und irgendwo darin, viel zu klein, um sie zu sehen: die Erde.“*
 - **Aha:** Wäre die Milchstrasse so gross wie Europa, wäre unser ganzes Sonnensystem bis Neptun etwa ein Kronkorken.
 - **Zusatz:** Die Scheibe ist im Verhältnis so flach wie eine CD.
-- **Abzweige in der Faktenebene:** „Wie lange dauert eine Runde um die Galaxie?“ führt zum galaktischen Jahr (C), „Was verbirgt der Staub?“ zum Unsichtbaren (F).
+- **Abzweige in der Faktenebene:** „Wie lange dauert eine Runde um die Galaxie?“ führt zum galaktischen Jahr (C), „Was verbirgt der Staub?“ zum Unsichtbaren (E).
 - **Faktenebene:** Durchmesser ca. 100.000 Lichtjahre, Scheibe ca. 1.000 Lichtjahre dick, 100 bis 400 Milliarden Sterne. Der nächste Stern läge im Europa-Modell 170 m neben dem Kronkorken. Wichtig: Niemand hat die Milchstrasse je von aussen fotografiert. Das Bild ist eine Rekonstruktion aus Messdaten. Wo genau die Arme verlaufen, ist noch Gegenstand der Forschung.
 - **Antippen:**
   - **Sagittarius A*:** die echte Aufnahme des Event Horizon Telescope. *„Im Herzen unserer Galaxie: etwas, aus dem nicht einmal Licht entkommt.“* Aha: rund 4 Millionen Sonnenmassen, zusammengedrückt auf einen Raum, der in die Bahn des Merkur passen würde.
@@ -405,7 +405,7 @@ More to explore at the planets:
 - **Text:** *"This is it. Our galaxy. And somewhere in it, far too small to see: the Earth."*
 - **Aha:** If the Milky Way were as large as Europe, our whole solar system out to Neptune would be about the size of a bottle cap.
 - **Extra:** Relative to its size, the disc is as flat as a CD.
-- **Branches in the layer of facts:** "How long does one lap around the galaxy take?" leads to the galactic year (C), "What does the dust hide?" to the unseen (F).
+- **Branches in the layer of facts:** "How long does one lap around the galaxy take?" leads to the galactic year (C), "What does the dust hide?" to the unseen (E).
 - **Layer of facts:** diameter about 100,000 light-years, disc about 1,000 light-years thick, 100 to 400 billion stars. In the Europe model the nearest star would lie 170 m from the bottle cap. Important: no one has ever photographed the Milky Way from outside. The picture is a reconstruction from measurements. Exactly where the arms run is still being researched.
 - **Tapping:**
   - **Sagittarius A*:** the real image from the Event Horizon Telescope. *"At the heart of our galaxy: something from which not even light escapes."* Aha: about 4 million solar masses, squeezed into a space that would fit inside the orbit of Mercury.

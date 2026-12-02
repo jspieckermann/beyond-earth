@@ -5,7 +5,7 @@ const preview = (page: Page) => page.getByRole('region');
 
 async function seed(page: Page, data: { explored?: string[]; legacyExplored?: string[]; moments?: number }) {
   await page.addInitScript((d) => {
-    if (d.explored) localStorage.setItem('be.explored.v3', JSON.stringify(d.explored));
+    if (d.explored) localStorage.setItem('be.explored.v4', JSON.stringify(d.explored));
     if (d.legacyExplored) localStorage.setItem('be.explored', JSON.stringify(d.legacyExplored));
     if (d.moments !== undefined) localStorage.setItem('be.moments', String(d.moments));
   }, data);
@@ -20,25 +20,25 @@ test.describe('home screen', () => {
     await expect(page.getByText('„Heute Nacht zieht das Band über dich hinweg.“')).toBeVisible();
   });
 
-  test('shows the six module stars in journey order, without the Sandkorn-Welt', async ({ page }) => {
+  test('shows the five module stars in journey order, without the Sandkorn-Welt or Sterne zählen', async ({ page }) => {
     await page.goto('/');
     const names = await page.locator('button.star').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
     expect(names).toEqual([
       'Die Reise nach draussen',
       'Reisen mit Lichtgeschwindigkeit',
       'Das galaktische Jahr',
-      'Sterne zählen',
       'Licht als Zeitmaschine',
       'Das Unsichtbare',
     ]);
     await expect(page.getByText('Sandkorn-Welt')).toHaveCount(0);
+    await expect(page.getByText('Sterne zählen')).toHaveCount(0);
   });
 
   test('shows explored modules brighter, without scores', async ({ page }) => {
     await seed(page, { explored: ['B'] });
     await page.goto('/');
     await expect(star(page, 'Reisen mit Lichtgeschwindigkeit')).toHaveClass(/explored/);
-    await expect(star(page, 'Sterne zählen')).not.toHaveClass(/explored/);
+    await expect(star(page, 'Das Unsichtbare')).not.toHaveClass(/explored/);
     await expect(page.locator('main')).not.toContainText('%');
   });
 
@@ -52,10 +52,10 @@ test.describe('home screen', () => {
 
   test('selects, switches and closes the preview', async ({ page }) => {
     await page.goto('/');
-    await star(page, 'Sterne zählen').click();
-    await expect(preview(page)).toContainText('Sterne zählen');
+    await star(page, 'Das Unsichtbare').click();
+    await expect(preview(page)).toContainText('Das Unsichtbare');
     await expect(preview(page)).toContainText('Noch nicht vertieft');
-    await expect(star(page, 'Sterne zählen')).toHaveAttribute('aria-expanded', 'true');
+    await expect(star(page, 'Das Unsichtbare')).toHaveAttribute('aria-expanded', 'true');
 
     await page.keyboard.press('Escape');
     await star(page, 'Das galaktische Jahr').click();
@@ -85,16 +85,21 @@ test.describe('home screen', () => {
     await expect(star(page, 'Licht als Zeitmaschine')).toBeFocused();
   });
 
-  test('enters a module placeholder and comes back', async ({ page }) => {
+  test('enters a placeholder and comes back', async ({ page }) => {
     await page.goto('/');
-    await star(page, 'Das Unsichtbare').click();
-    await preview(page).getByRole('link', { name: 'Eintauchen' }).click();
-    await expect(page).toHaveURL(/\/module\/das-unsichtbare$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Das Unsichtbare');
+    await page.getByRole('link', { name: 'Die Reise', exact: true }).click();
+    await expect(page).toHaveURL(/\/reise$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Die Reise');
     await expect(page.getByText('Bald verfügbar')).toBeVisible();
     await page.getByRole('link', { name: 'Zurück zum Himmel' }).click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.locator('button.star')).toHaveCount(6);
+    await expect(page.locator('button.star')).toHaveCount(5);
+  });
+
+  test('sends the address of the removed module "Sterne zählen" home', async ({ page }) => {
+    await page.goto('/module/sterne-zaehlen');
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator('button.star')).toHaveCount(5);
   });
 
   test('opens the Modul B travel planner instead of a placeholder', async ({ page }) => {
@@ -193,7 +198,7 @@ test.describe('home screen', () => {
 
   test('is quiet: no audio or video', async ({ page }) => {
     await page.goto('/');
-    await star(page, 'Sterne zählen').click();
+    await star(page, 'Das Unsichtbare').click();
     await expect(page.locator('audio, video')).toHaveCount(0);
   });
 });

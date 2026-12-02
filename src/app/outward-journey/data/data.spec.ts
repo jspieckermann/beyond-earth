@@ -84,6 +84,8 @@ describe('stage data', () => {
     branches.forEach((b) => expect(slugs).toContain(b.slug));
     // The light-time branch of the solar system opens the travel planner with Proxima Centauri.
     expect(STAGES[2].factBranches?.[0]).toEqual({ label: 'Mit Lichtgeschwindigkeit weiterreisen', slug: 'lichtgeschwindigkeit', queryParams: { ziel: 'proxima' } });
+    // "Was verbirgt der Staub?" opens Modul E at its views.
+    expect(branches.find((b) => b.slug === 'das-unsichtbare')?.queryParams).toEqual({ teil: 'lichter' });
   });
 });
 

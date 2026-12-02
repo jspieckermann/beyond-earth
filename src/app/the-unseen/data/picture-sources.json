@@ -1,0 +1,42 @@
+{
+  "views": {
+    "sichtbar": {
+      "url": "https://storage.noirlab.edu/media/archives/images/large/AllSky-18_Optical330-1100nm-Gaia-DR3-StarMap.jpg",
+      "projection": "car-allsky"
+    },
+    "nah-ir": {
+      "url": "https://storage.noirlab.edu/media/archives/images/large/AllSky-14_IR2%CE%BCm-2mass.jpg",
+      "projection": "car-allsky"
+    },
+    "fern-ir": {
+      "skyview": "IRIS 100",
+      "projection": "car-cut",
+      "colours": [
+        "#000000",
+        "#3a0805",
+        "#a3260b",
+        "#f07a1e",
+        "#ffd27a",
+        "#fff6dc"
+      ]
+    },
+    "radio": {
+      "skyview": "408MHz",
+      "projection": "car-cut",
+      "colours": [
+        "#000000",
+        "#061238",
+        "#16408f",
+        "#2f8fd0",
+        "#8fe0f0",
+        "#ffffff"
+      ],
+      "stretch": 0.6
+    },
+    "gamma": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Fermi_all-sky_survey%2C_1-10_GeV%2C_revealing_Fermi_Bubbles.jpg",
+      "projection": "hammer"
+    }
+  },
+  "photos": {}
+}
