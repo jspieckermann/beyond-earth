@@ -73,7 +73,7 @@ export class EarthMarker {
    * In free exploration the marker opens the Earth up close from the neighbouring stars outwards;
    * nearer in, the Earth sphere itself is the target.
    */
-  protected readonly selectable = computed(() => this.ui.isExplore() && this.zoom.nearest() >= 3);
+  protected readonly selectable = computed(() => this.zoom.nearest() >= 3);
 
   constructor() {
     let timer: ReturnType<typeof setTimeout> | undefined;

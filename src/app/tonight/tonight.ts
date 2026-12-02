@@ -1,4 +1,4 @@
-import { Component, ElementRef, afterNextRender, computed, effect, inject, input, linkedSignal, output, signal, untracked, viewChild } from '@angular/core';
+import { Component, ElementRef, afterNextRender, computed, effect, inject, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CLOCK } from '../core/clock';
 import { FactSheet } from '../core/fact-sheet';
@@ -21,16 +21,9 @@ import { ConditionsBox } from './ui/conditions';
 import { HiddenList } from './ui/hidden-list';
 import { ObjectCard } from './ui/object-card';
 
-export type TonightVariant = 'frei' | 'hauptreise';
-
-/** Objects shown in the guided journey's short variant. */
-export const JOURNEY_OBJECTS = 3;
-
 /**
  * „Heute Nacht“ on one page: the place and how dark it is there at the top, below what can be seen tonight with the
  * naked eye, where it stands and how to find it. A chosen place is stored at once and the list follows it.
- * Embeddable like the modules: the page uses `frei`; the guided journey's act 6 embeds `hauptreise` (place, summary
- * and the first objects) and listens to `completed`.
  */
 @Component({
   selector: 'app-tonight',
@@ -39,9 +32,6 @@ export const JOURNEY_OBJECTS = 3;
   styleUrl: './tonight.css',
 })
 export class Tonight {
-  readonly variant = input<TonightVariant>('frei');
-  /** Guided journey: the closing control was activated. */
-  readonly completed = output<void>();
 
   protected readonly service = inject(TonightService);
   /** Read only: night mode is switched in the settings; the tip pointing there is shown while it is off. */
@@ -52,12 +42,10 @@ export class Tonight {
   /** "Now" is read once: the page describes tonight as it was when it was opened. */
   private readonly now = inject(CLOCK)();
 
-  protected readonly free = computed(() => this.variant() === 'frei');
   protected readonly place = this.service.place;
   protected readonly darkness = this.service.darkness;
 
   /** Guided journey: „Überspringen“ was activated. */
-  protected readonly skipped = signal(false);
   protected readonly factsOpen = signal(false);
   private readonly lang = inject(Language).current;
   protected readonly ui = localized(TONIGHT_UI);
@@ -107,15 +95,15 @@ export class Tonight {
   });
   protected readonly shown = computed(() => {
     const visible = this.list()?.visible ?? [];
-    return this.free() ? visible : visible.slice(0, JOURNEY_OBJECTS);
+    return visible;
   });
   /**
-   * The expanded cards: the first one when the list changes, none in the guided journey. Cards open and close on their
+   * The expanded cards: the first one when the list changes. Cards open and close on their
    * own; opening one never closes another, so nothing above it moves and the page does not appear to scroll.
    */
   protected readonly openIds = linkedSignal<ReadonlySet<string>>(() => {
     const first = this.shown()[0]?.id;
-    return new Set(this.free() && first ? [first] : []);
+    return new Set(first ? [first] : []);
   });
   protected readonly conditions = computed(() => {
     const p = this.place();
@@ -169,7 +157,6 @@ export class Tonight {
   protected picked(p: PickedPlace): void {
     this.service.choosePlace(p.place);
     this.service.setDarkness(p.suggestion);
-    this.skipped.set(false);
   }
 
   protected setDarkness(level: DarknessLevel | null): void {
@@ -193,7 +180,4 @@ export class Tonight {
     this.factsButton()?.nativeElement.focus();
   }
 
-  protected finish(): void {
-    this.completed.emit();
-  }
 }

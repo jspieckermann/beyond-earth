@@ -29,9 +29,8 @@ export function viewsAround(pos: number, count: number): number[] {
  * "Ein Band, viele Lichter": the picture of the band in the chosen kind of light and a slider through the views,
  * from the visible light to gamma rays. Dragging blends the pictures of the two neighbouring views into each other;
  * letting go settles on the nearest view with a soft cross-fade, and the arrow keys move one whole view. Below it
- * the view's sentence (announced once when the view changes) and "Bild teilen". In free exploration the sentence is
- * followed by what the view shows compared with the eye and what only this light reveals (not announced, read on
- * demand); in the main journey by the short explanation. Only the pictures around the slider are requested.
+ * the view's sentence (announced once when the view changes) and "Bild teilen". The sentence is followed by what the view
+ * shows compared with the eye and what only this light reveals (not announced, read on demand). Only the pictures around the slider are requested.
  */
 @Component({
   selector: 'app-view-switcher',
@@ -87,23 +86,18 @@ export function viewsAround(pos: number, count: number): number[] {
 
     <div class="words" aria-live="polite">
       <p class="line">{{ current().line }}</p>
-      @if (!detailed()) {
-        <p class="explanation">{{ current().explanation }}</p>
-      }
     </div>
 
-    @if (detailed()) {
-      <dl class="detail">
-        <div>
-          <dt>{{ t().views.seen }}</dt>
-          <dd>{{ current().seen }}</dd>
-        </div>
-        <div>
-          <dt>{{ current().id === 'sichtbar' ? t().views.limit : t().views.learned }}</dt>
-          <dd>{{ current().learned }}</dd>
-        </div>
-      </dl>
-    }
+    <dl class="detail">
+      <div>
+        <dt>{{ t().views.seen }}</dt>
+        <dd>{{ current().seen }}</dd>
+      </div>
+      <div>
+        <dt>{{ current().id === 'sichtbar' ? t().views.limit : t().views.learned }}</dt>
+        <dd>{{ current().learned }}</dd>
+      </div>
+    </dl>
   `,
   styles: `
     :host { display: flex; flex-direction: column; gap: 14px; }
@@ -135,7 +129,6 @@ export function viewsAround(pos: number, count: number): number[] {
     .tick.on { color: var(--color-star-explored); font-weight: 600; }
     .words { display: flex; flex-direction: column; gap: 6px; }
     .line { margin: 0; font-family: var(--font-serif); font-size: 21px; font-style: italic; font-weight: 500; line-height: 1.3; color: var(--color-ink-bright); }
-    .explanation { margin: 0; font-size: 15px; line-height: 1.55; color: var(--color-ink-soft); }
     .detail { margin: 0; display: grid; gap: 12px; }
     @media (min-width: 720px) { .detail { grid-template-columns: 1fr 1fr; gap: 24px; } }
     .detail dt { margin: 0 0 4px; font: 600 13px var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-muted); }
@@ -146,8 +139,6 @@ export function viewsAround(pos: number, count: number): number[] {
 export class ViewSwitcher {
   readonly views = input.required<readonly View[]>();
   readonly chosen = model.required<ViewId>();
-  /** Free exploration: "what you see" and "what only this light reveals" instead of the short explanation. */
-  readonly detailed = input(true);
 
   private readonly lang = inject(Language).current;
   protected readonly t = localized(UNSEEN_TEXT);

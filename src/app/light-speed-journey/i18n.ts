@@ -58,7 +58,6 @@ const de = {
     speed: 'Tempo',
     ofLight: 'der Lichtgeschwindigkeit',
     arrival: 'Ankunft',
-    next: 'Weiter',
   },
   arrival: {
     board: 'An Bord',
@@ -164,7 +163,6 @@ const en: LightSpeedTexts = {
     speed: 'Speed',
     ofLight: 'of the speed of light',
     arrival: 'Arrival',
-    next: 'Continue',
   },
   arrival: {
     board: 'On board',

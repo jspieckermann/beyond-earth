@@ -131,18 +131,6 @@ button.goal {
   color: var(--color-ink-dim);
 }
 
-.fixed-speed {
-  margin: 0;
-  color: var(--color-ink-soft);
-}
-
-.number {
-  font-family: var(--font-serif);
-  font-size: 40px;
-  font-weight: 600;
-  color: var(--color-ink-bright);
-}
-
 .actions {
   margin-top: 12px;
 }

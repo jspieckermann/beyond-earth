@@ -51,11 +51,6 @@ describe('GalacticYear', { timeout: 30_000 }, () => {
   const slider = () => el.querySelector<HTMLInputElement>('#time-slider') as HTMLInputElement;
   const time = () => el.querySelector('.time-row .big')?.textContent;
 
-  async function click(name: string) {
-    button(name).click();
-    await stable();
-  }
-
   async function slide(value: number, release = true) {
     slider().value = String(value);
     slider().dispatchEvent(new Event('input'));
@@ -298,24 +293,6 @@ describe('GalacticYear', { timeout: 30_000 }, () => {
     expect(el.querySelector('app-fact-sheet')?.textContent).toContain('mit dem ganzen Sonnensystem, um das Zentrum der Milchstrasse');
   });
 
-  it('runs the main journey with four stations and signals completion', async () => {
-    await render({ variant: 'hauptreise' });
-    const done = vi.fn();
-    fixture.componentInstance.completed.subscribe(done);
-    expect(slider().max).toBe('1000');
-    expect([...el.querySelectorAll('.ruler .label')].map((s) => s.textContent)).toEqual(['heute', '1', '2', '3']);
-    expect(el.querySelectorAll('.ruler .dot')).toHaveLength(4);
-    await slide(400);
-    expect(time()).toBe('vor 230 Mio. Jahren');
-    factsButton('runde').click();
-    await stable();
-    expect(el.querySelector('app-fact-sheet a.branch')).toBeNull();
-    (el.querySelector('app-fact-sheet button.close') as HTMLButtonElement).click();
-    await stable();
-    expect(text()).toContain('Und all das kannst du sehen. Heute Nacht, über dir.');
-    await click('Weiter: Rausgehen');
-    expect(done).toHaveBeenCalledTimes(1);
-  });
 
   it('shows one ray with the first 5 rounds stretched and every station as a dot at its true place', async () => {
     await render();

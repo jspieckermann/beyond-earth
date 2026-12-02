@@ -6,7 +6,7 @@ import { DarknessLevel, StoredPlace } from '../core/models';
 import { NightMode } from '../core/night-mode';
 import { TonightService } from '../core/tonight';
 import { GEOLOCATE } from './place/geolocation';
-import { Tonight, TonightVariant } from './tonight';
+import { Tonight } from './tonight';
 
 const HAMBURG: StoredPlace = { name: 'Hamburg', region: 'Hamburg', lat: 53.55, lon: 9.99, tz: 'Europe/Berlin', source: 'list' };
 const MADRID: StoredPlace = { name: 'Dein Standort', lat: 40.42, lon: -3.7, tz: 'Europe/Madrid', source: 'device' };
@@ -21,7 +21,7 @@ describe('Tonight', () => {
   let el: HTMLElement;
   let geolocate: ReturnType<typeof vi.fn>;
 
-  async function render(options: { place?: StoredPlace; darkness?: DarknessLevel; now?: Date; variant?: TonightVariant } = {}) {
+  async function render(options: { place?: StoredPlace; darkness?: DarknessLevel; now?: Date } = {}) {
     geolocate = vi.fn(() => Promise.resolve({ lat: 53.55, lon: 10 }));
     TestBed.configureTestingModule({
       providers: [provideRouter([]), { provide: CLOCK, useValue: () => options.now ?? NOV_26 }, { provide: GEOLOCATE, useValue: geolocate }],
@@ -33,9 +33,6 @@ describe('Tonight', () => {
       tonight.setDarkness(options.darkness ?? 2);
     }
     fixture = TestBed.createComponent(Tonight);
-    if (options.variant) {
-      fixture.componentRef.setInput('variant', options.variant);
-    }
     el = fixture.nativeElement as HTMLElement;
     document.body.append(el);
     await fixture.whenStable();
@@ -226,26 +223,4 @@ describe('Tonight', () => {
     });
   });
 
-  describe('the guided journey', () => {
-    it('shows only the summary and the first three objects, collapsed', async () => {
-      let completed = false;
-      await render({ place: HAMBURG, variant: 'hauptreise' });
-      fixture.componentInstance.completed.subscribe(() => (completed = true));
-      expect(text()).toContain('„Und all das kannst du sehen. Heute Nacht, über dir.“');
-      expect(el.querySelector('.moments')).toBeNull();
-      expect(cards()).toHaveLength(3);
-      expect(el.querySelectorAll('[aria-expanded="true"]')).toHaveLength(0);
-      expect(el.querySelector('app-hidden-list')).toBeNull();
-      expect(button('Wie genau')).toBeUndefined();
-      await click(button('Zurück zum Himmel'));
-      expect(completed).toBe(true);
-    });
-
-    it('lets the journey skip the place', async () => {
-      await render({ variant: 'hauptreise' });
-      await click(button('Überspringen'));
-      expect(text()).toContain('Such dir heute Nacht einen dunklen Platz, weg von Strassenlaternen, und schau nach oben.');
-      expect(text()).toContain('„Die Reise endet hier. Die Milchstrasse nicht.“');
-    });
-  });
 });

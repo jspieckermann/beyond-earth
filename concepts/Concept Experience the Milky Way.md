@@ -56,18 +56,11 @@ Die Anwendung fühlt sich an wie eine nächtliche Wanderung, nicht wie eine Schu
 
 ## Nutzungsstruktur und Dramaturgie
 
-Beim ersten Start führt eine geführte Hauptreise durch das Erlebnis. Danach sind alle Module frei erkundbar.
+Der Startbildschirm ist der Einstieg. Von dort sind alle Module frei erkundbar.
 
-**Die geführte Hauptreise** hat einen klaren Anfang und ein klares Ende, Richtwert ca. 10–15 Minuten. Sie folgt einem Bogen in sechs Akten:
+**Die Reise** ist ein kurzes Tutorial durch die Module, kein eigenes Erlebnis. Sie stellt jedes Modul in wenigen Sätzen und mit Bildern aus dem Modul vor und führt mit „Eintauchen“ direkt hinein. Die Bilder erscheinen in der Sprache, in der die Anwendung gerade läuft. Die Reise ist jederzeit über „Die Reise“ auf dem Startbildschirm erreichbar und dauert ca. 2–3 Minuten. Details stehen im Konzept „Die Reise“.
 
-1. **Ankommen:** Hier bist du. Der Blick auf das Band der Milchstrasse am Nachthimmel.
-2. **Aufbrechen:** Die Reise nach draussen (A), dann die Reise zum nächsten Stern, mit Lichtgeschwindigkeit und darunter (B).
-3. **Staunen:** Das Unsichtbare (E): Hinter dem Staub liegt eine Milchstrasse, die kein Auge sieht.
-4. **Verstehen:** Licht als Zeitmaschine (D).
-5. **Heimkehren:** Das galaktische Jahr (C): Unser Sonnensystem auf seiner langen Bahn um das Zentrum, Runde um Runde zurück durch die Geschichte der Erde.
-6. **Rausgehen:** Was du heute Nacht selbst sehen kannst.
-
-**Freies Erkunden** beginnt nach der ersten Reise. Jedes Modul ist einzeln zugänglich und kann vertieft werden. Die Hauptreise bleibt jederzeit wiederholbar. Ein wiederkehrender Anlass zur Rückkehr ist die Heute-Nacht-Funktion.
+**Freies Erkunden** ist der eigentliche Gebrauch: Jedes Modul ist einzeln zugänglich und kann vertieft werden. Ein wiederkehrender Anlass zur Rückkehr ist die Heute-Nacht-Funktion.
 
 ## Erlebnismodule
 
@@ -97,7 +90,7 @@ Orion-Arm, Zentrum und Andromeda sind keine eigenen Stufen mehr, sondern Ziele z
 - **Infos an den Stufen:** Wo eine Stufe erreicht ist, rastet das Bild sanft ein. Dann erscheinen ein poetischer Satz und ein Aha-Vergleich direkt im Bild. Unterwegs zählt nur die Entfernung mit.
 - **Die Erde bleibt markiert:** Die Erde bleibt bis zum Rand des Universums als kleiner, leuchtender Punkt markiert, auch wenn sie längst unsichtbar wäre. Sie ist der Weg zurück, und sie lässt sich auf jeder Stufe antippen.
 - **Die Leere spüren:** Zwischen dem Sonnensystem und dem nächsten Stern zieht sich der Zoom bewusst lang durch fast nichts.
-- **Antippen und vertiefen:** Planeten, Monde, Sterne, Teile der Milchstrasse, Galaxien und Orte des Universums öffnen beim freien Erkunden eine Nahansicht.
+- **Antippen und vertiefen:** Planeten, Monde, Sterne, Teile der Milchstrasse, Galaxien und Orte des Universums öffnen eine Nahansicht.
 - **Abzweige:** Die Milchstrasse führt zum Unsichtbaren (E) und zum galaktischen Jahr (C). Licht als Zeitmaschine (D) steht für sich und hat keine Abzweige. Jede Nahansicht bietet „Wie lange bräuchte ich dorthin?“ und öffnet damit Reisen mit Lichtgeschwindigkeit (B) mit diesem Ziel.
 
 ### B) Reisen mit Lichtgeschwindigkeit
@@ -173,8 +166,7 @@ Die Anwendung ist frei verfügbar. Deshalb zählen eine niedrige Einstiegshürde
 **Offene Punkte**
 
 - [x] Aha-Vergleiche für die Stufen der Reise nach draussen (A) festlegen (sieben Stufen, siehe Konzept Modul A)
-- [ ] Reicht die Reise in A über die Milchstrasse hinaus bis zum ganzen Universum, oder endet die Hauptreise bei der Milchstrasse und der Rest ist eine Vertiefung?
-- [ ] Dauer der geführten Hauptreise festlegen
+- [x] Dauer der Reise: ca. 2–3 Minuten als Tutorial durch die Module (2. Dez 2026)
 - [x] Rolle der Erzählstimme klären: gar nicht. Die Anwendung hat keinen Ton.
 - [ ] Fachliche Prüfung aller Zahlen durch eine Astronomin oder einen Astronomen
 - [ ] Heute Nacht: Fotos mit blossem Auge, Karte der Lichtverschmutzung, dunklere Orte in der Nähe, Sternwarten, Wetter und andere Regionen (siehe Konzept „Heute Nacht“)
@@ -239,18 +231,11 @@ The application feels like a walk at night, not like a school lesson. It works w
 
 ## Structure of use and dramaturgy
 
-On first start, a guided main journey leads through the experience. After that, all modules can be explored freely.
+The home screen is the way in. From there, all modules can be explored freely.
 
-**The guided main journey** has a clear beginning and a clear end, about 10–15 minutes as a guideline. It follows an arc in six acts:
+**The journey** is a short tutorial through the modules, not an experience of its own. It introduces each module in a few sentences and with pictures from the module, and "Eintauchen" leads straight into it. The pictures appear in the language the application is currently running in. The journey can be reached at any time through "Die Reise" on the home screen and takes about 2–3 minutes. Details are in the concept "The journey".
 
-1. **Arriving:** Here you are. The view of the band of the Milky Way in the night sky.
-2. **Setting out:** The journey outwards (A), then the journey to the nearest star, at the speed of light and below (B).
-3. **Wondering:** The unseen (E): behind the dust lies a Milky Way that no eye can see.
-4. **Understanding:** Light as a time machine (D).
-5. **Coming home:** The galactic year (C): our solar system on its long path around the centre, round by round back through the history of the Earth.
-6. **Going outside:** What you can see for yourself tonight.
-
-**Free exploration** begins after the first journey. Every module can be opened on its own and explored in depth. The main journey can be repeated at any time. A recurring reason to come back is the Tonight feature.
+**Free exploration** is the actual use: every module can be opened on its own and explored in depth. A recurring reason to come back is the Tonight feature.
 
 ## Experience modules
 
@@ -280,7 +265,7 @@ The Orion Arm, the centre and Andromeda are no longer stages of their own, but t
 - **Information at the stages:** where a stage is reached, the picture gently snaps into place. Then a poetic sentence and an aha comparison appear directly in the picture. On the way, only the distance counts along.
 - **The Earth stays marked:** the Earth stays marked as a small, glowing point up to the edge of the universe, even when it would long since be invisible. It is the way back, and it can be tapped at every stage.
 - **Feeling the emptiness:** between the solar system and the nearest star the zoom deliberately stretches long through almost nothing.
-- **Tap and explore in depth:** in free exploration, planets, moons, stars, parts of the Milky Way, galaxies and places in the universe open a close-up.
+- **Tap and explore in depth:** planets, moons, stars, parts of the Milky Way, galaxies and places in the universe open a close-up.
 - **Branches:** the Milky Way leads to the unseen (E) and to the galactic year (C). Light as a time machine (D) stands on its own and has no branches. Every close-up offers "How long would it take me to get there?" and so opens Travelling at the speed of light (B) with this destination.
 
 ### B) Travelling at the speed of light
@@ -356,8 +341,7 @@ The application is freely available. That is why a low barrier to entry and a wi
 **Open points**
 
 - [x] Define the aha comparisons for the stages of the journey outwards (A) (seven stages, see the concept for Module A)
-- [ ] Does the journey in A reach beyond the Milky Way to the whole universe, or does the main journey end at the Milky Way and the rest is a deepening?
-- [ ] Define the length of the guided main journey
+- [x] Length of the journey: about 2–3 minutes as a tutorial through the modules (2 Dec 2026)
 - [x] Clarify the role of the narrator: none at all. The application has no sound.
 - [ ] Subject review of all numbers by an astronomer
 - [ ] Tonight: naked-eye photos, map of light pollution, darker places nearby, observatories, weather and other regions (see the concept "Tonight")

@@ -1,4 +1,4 @@
-import { Component, ElementRef, afterNextRender, computed, effect, inject, input, linkedSignal, output, signal, untracked, viewChild } from '@angular/core';
+import { Component, ElementRef, afterNextRender, computed, effect, inject, input, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BirthYear } from '../core/birth-year';
 import { CLOCK } from '../core/clock';
@@ -16,19 +16,14 @@ import { STAGES } from '../outward-journey/data/stages';
 import { DEFAULT_DESTINATION_ID, Destination, findDestination } from './data/destinations';
 import { loadDestinationPicture } from './data/destination-picture';
 import { formatDuration, formatPercent } from './engine/format';
-import { PRESETS } from './engine/speed-scale';
 import { TravelResult, travel } from './engine/travel';
 import { LIGHT_SPEED_TEXT } from './i18n';
 import { Arrival } from './ui/arrival';
 import { DestinationPicker } from './ui/destination-picker';
 import { SpeedControl } from './ui/speed-control';
 
-export type LightSpeedVariant = 'freies-erkunden' | 'hauptreise';
-
-/** The speed the free exploration starts with. */
+/** The speed the planner starts with. */
 export const START_BETA = 0.1;
-/** The three speeds of the main journey, each after "Weiter". */
-export const MAIN_JOURNEY_BETAS: readonly number[] = [PRESETS[0].beta, 0.2, 0.99];
 
 /** One sentence for assistive technology: destination, speed, both durations and the outcome. */
 export function announce(destination: string, beta: number, r: TravelResult, lang: Lang = 'de'): string {
@@ -43,8 +38,7 @@ export function announce(destination: string, beta: number, r: TravelResult, lan
 
 /**
  * Modul B "Reisen mit Lichtgeschwindigkeit": a travel planner from a place of Modul A and a speed to the
- * duration on Earth and on board and the generations it takes. Embeddable like Modul A: the module page
- * uses the free-exploration variant; the guided journey can embed `hauptreise` and listen to `completed`.
+ * duration on Earth and on board and the generations it takes.
  */
 @Component({
   selector: 'app-light-speed-journey',
@@ -54,13 +48,10 @@ export function announce(destination: string, beta: number, r: TravelResult, lan
   styleUrl: './light-speed-journey.css',
 })
 export class LightSpeedJourney {
-  readonly variant = input<LightSpeedVariant>('freies-erkunden');
   /** Destination to start with (a Modul A body id), e.g. from Modul A's close-up. */
   readonly destinationId = input<string | null>(null);
   /** Modul A stage the user came from, for "Zurück zu …". */
   readonly from = input<string | null>(null);
-  /** Main-journey variant: "Weiter" after the third speed. */
-  readonly completed = output<void>();
 
   private readonly clock = inject(CLOCK);
   private readonly birthYear = inject(BirthYear);
@@ -70,8 +61,6 @@ export class LightSpeedJourney {
   private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
   private readonly factsButton = viewChild<ElementRef<HTMLElement>>('factsButton');
 
-  protected readonly explore = computed(() => this.variant() === 'freies-erkunden');
-
   private readonly lang = inject(Language).current;
   protected readonly t = localized(LIGHT_SPEED_TEXT);
   protected readonly common = localized(COMMON);
@@ -79,19 +68,16 @@ export class LightSpeedJourney {
 
   /** The chosen destination by id, so that it stays when the language changes. */
   private readonly chosenId = linkedSignal<BodyId>(() => {
-    const wanted = this.explore() ? this.destinationId() : null;
-    return findDestination(wanted)?.id ?? DEFAULT_DESTINATION_ID;
+    return findDestination(this.destinationId())?.id ?? DEFAULT_DESTINATION_ID;
   });
   protected readonly destination = computed<Destination>(
     () => findDestination(this.chosenId(), this.lang()) ?? (findDestination(DEFAULT_DESTINATION_ID, this.lang()) as Destination),
   );
 
-  /** Main journey: which of the three speeds is shown. */
-  protected readonly step = signal(0);
-  protected readonly beta = linkedSignal(() => (this.explore() ? START_BETA : MAIN_JOURNEY_BETAS[this.step()]));
+  protected readonly beta = signal(START_BETA);
 
   protected readonly result = computed(() =>
-    travel(this.destination().reach, this.beta(), this.clock(), this.explore() ? this.birthYear.year() : null, this.lang()),
+    travel(this.destination().reach, this.beta(), this.clock(), this.birthYear.year(), this.lang()),
   );
 
   /** The live-region text: set only when a result settles, never while the slider moves. */
@@ -106,7 +92,7 @@ export class LightSpeedJourney {
   protected readonly back = computed(() => {
     const stage = STAGES.find((s) => s.id === this.from());
     const target = findDestination(this.destinationId(), this.lang());
-    if (!this.explore() || !stage || !target) {
+    if (!stage || !target) {
       return null;
     }
     return { name: target.name, queryParams: { stufe: stage.id, nah: target.id } };
@@ -150,14 +136,6 @@ export class LightSpeedJourney {
     this.settle();
   }
 
-  protected next(): void {
-    if (this.step() >= MAIN_JOURNEY_BETAS.length - 1) {
-      this.completed.emit();
-      return;
-    }
-    this.step.update((s) => s + 1);
-    this.settle();
-  }
 
   /** "Bild teilen": loads the destination's picture first, so the preview shows the finished card at once. */
   protected async openShare(): Promise<void> {

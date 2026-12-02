@@ -8,7 +8,7 @@ Nov 24, 2026 · @Joerg · Verfeinerung der Heute-Nacht-Funktion aus „Concept E
 
 Die Module zeigen die Milchstrasse auf dem Bildschirm. Heute Nacht holt den Himmel an den echten Ort. Die Funktion beantwortet eine einfache Frage: **Was kann ich heute Nacht von hier aus mit blossem Auge sehen, und wie finde ich es?** Die Milchstrasse ist eines dieser Dinge, das wichtigste, aber nicht das einzige. In einer Vollmondnacht oder in der Stadt bleibt so trotzdem etwas zum Hochschauen: der Mond, die Planeten, helle Sterne und Sternbilder.
 
-- **Platz in der Hauptreise:** Akt 6 „Rausgehen“, der Abschluss der Reise. Nach dem galaktischen Jahr (C) heisst es: „Und all das kannst du sehen. Heute Nacht, über dir.“
+- **Platz in der Reise:** die letzte Karte „Und jetzt: raus“ im Tutorial durch die Module weist auf Heute Nacht hin (siehe Konzept „Die Reise“).
 - **Platz auf dem Startbildschirm:** die Karte „Heute Nacht“ unter dem Band. Sie zeigt den Ort, die Bedingungen und das Highlight der Nacht. Ohne Ort fragt sie: „Wo stehst du heute Nacht?“
 - **Lernziel:** Nach der Funktion können Nutzer sagen: „Heute steht Saturn im Süden, vier Fäuste hoch. Er funkelt nicht, daran erkenne ich ihn. Die Milchstrasse sehe ich heute nicht, weil der Mond zu hell ist. Am Samstag geht es für zwei Stunden.“
 - **Gefühl am Ende:** Lust, die Jacke anzuziehen und rauszugehen.
@@ -193,14 +193,9 @@ Die erste Fassung nutzt ausgewählte Fotos von Wikimedia Commons. Ersetzt wurden
 
 Draussen soll das Handy die Augen nicht blenden. Der Nachtmodus färbt die ganze Anwendung dunkelrot auf Schwarz, ohne Weiss und ohne Blau. Er lässt sich **nur in den Einstellungen** ein- und ausschalten (Symbol mit den drei Reglern oben rechts, Schalter „Nachtmodus“; „Zurück“ führt von dort wieder auf die Seite, von der man kam), nicht auf dieser Seite und nicht auf dem Startbildschirm (entschieden am 26. Nov 2026). Solange er aus ist, verweist ein Tipp unter „Bevor du rausgehst“ auf die Einstellungen: „Nachtmodus: In den Einstellungen färbst du die Anwendung rot, damit sie draussen nicht blendet.“ Der Modus bleibt aktiv, bis man ihn dort ausschaltet, auch in den Modulen. Animationen und Bilder werden darin gedimmt und rot eingefärbt. Die Bildschirmhelligkeit selbst kann die Anwendung nicht verändern. Ein Hinweis bittet darum, sie herunterzudrehen.
 
-## Zwei Fassungen: Hauptreise und freies Erkunden
+## Umfang
 
-| Fassung | Inhalt | Ende |
-| --- | --- | --- |
-| Hauptreise, Akt 6 „Rausgehen“ | Der Abschlusssatz, der Ort (überspringbar, solange keiner gewählt ist), die Bedingungen, der Satz und die ersten drei Objekte, zugeklappt; ohne Zeitpunkte | „Die Reise endet hier. Die Milchstrasse nicht.“ und zurück zum Startbildschirm |
-| Freies Erkunden | die ganze Seite | „Zurück zum Himmel“ |
-
-Wer in der Hauptreise keinen Ort angibt, sieht einen Satz ohne Ort: „Such dir heute Nacht einen dunklen Platz, weg von Strassenlaternen, und schau nach oben.“
+Die ganze Seite, zurück über „Zurück zum Himmel“. Eine Kurzfassung für eine geführte Reise gibt es nicht mehr (2. Dez 2026); die Reise weist auf ihrer letzten Karte nur auf Heute Nacht hin.
 
 ## Die Karte auf dem Startbildschirm
 
@@ -307,7 +302,7 @@ Alle Angaben sind auf dem Gerät aus Ort, Datum und Uhrzeit berechenbar, ausser 
 
 The modules show the Milky Way on the screen. Tonight brings the sky to the real place. The feature answers a simple question: **What can I see from here tonight with the naked eye, and how do I find it?** The Milky Way is one of these things, the most important, but not the only one. So on a night with a full moon or in the city, there is still something to look up at: the Moon, the planets, bright stars and constellations.
 
-- **Place in the main journey:** Act 6 "Going outside", the end of the journey. After the galactic year (C) it says: "And you can see all of this. Tonight, above you."
+- **Place in the journey:** the last card "And now: outside" in the tutorial through the modules points to Tonight (see the concept "The journey").
 - **Place on the home screen:** the card "Tonight" below the band. It shows the place, the conditions and the highlight of the night. Without a place it asks: "Where are you tonight?"
 - **Learning goal:** after the feature, users can say: "Tonight Saturn stands in the south, four fists high. It does not twinkle, that is how I recognise it. I do not see the Milky Way tonight because the Moon is too bright. On Saturday it works for two hours."
 - **Feeling at the end:** the urge to put on a jacket and go outside.
@@ -492,14 +487,9 @@ The first version uses selected photos from Wikimedia Commons. On 26 Nov 2026 al
 
 Outdoors the phone should not dazzle the eyes. Night mode turns the whole application dark red on black, without white and without blue. It can **only be switched on and off in the settings** (icon with three sliders at the top right, switch "Night mode"; "Back" leads from there to the page you came from), not on this page and not on the home screen (decided on 26 Nov 2026). As long as it is off, a tip under "Before you go out" points to the settings: "Night mode: in the settings you can turn the app red so that it does not dazzle you outdoors." The mode stays active until you switch it off there, also in the modules. Animations and pictures are dimmed and tinted red in it. The application cannot change the screen brightness itself. A note asks you to turn it down.
 
-## Two versions: main journey and free exploration
+## Scope
 
-| Version | Content | End |
-| --- | --- | --- |
-| Main journey, Act 6 "Going outside" | The closing sentence, the place (can be skipped as long as none is chosen), the conditions, the sentence and the first three objects, closed; without the times | "The journey ends here. The Milky Way does not." and back to the home screen |
-| Free exploration | the whole page | "Back to the sky" |
-
-Whoever gives no place in the main journey sees a sentence without a place: "Find yourself a dark spot tonight, away from street lights, and look up."
+The whole page, back via "Back to the sky". There is no longer a short version for a guided journey (2 Dec 2026); the journey only points to Tonight on its last card.
 
 ## The card on the home screen
 

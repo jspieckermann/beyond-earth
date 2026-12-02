@@ -259,28 +259,4 @@ describe('TimeMachine', { timeout: 30_000 }, () => {
     expect(el.querySelector('app-share-card-dialog .card-text, app-share-card-dialog img')).not.toBeNull();
   });
 
-  describe('main-journey variant', () => {
-    it('shows four stations with Arktur as the example, no sharing, and signals completion', async () => {
-      await render({ variant: 'hauptreise' });
-      expect(names()).toEqual(['Sonne', 'Arktur', 'Zentrum der Milchstrasse', 'Andromedagalaxie']);
-      expect(el.querySelectorAll('li.unit, li.life, .reverse')).toHaveLength(0);
-      control('Überspringen').click();
-      await fixture.whenStable();
-      expect(text()).toContain('Zum BeispielArktur');
-      expect(control('Bild teilen')).toBeUndefined();
-      expect(text()).toContain('„Und manches Licht kommt nie bei uns an. Der Staub schluckt es.“');
-      expect(control('Wie genau weiss man das?').getAttribute('aria-label')).toBe('Wie genau weiss man das?');
-      const done = vi.fn();
-      fixture.componentInstance.completed.subscribe(done);
-      control('Weiter').click();
-      expect(done).toHaveBeenCalledTimes(1);
-    });
-
-    it('puts the birth star among the four stations', async () => {
-      await render({ variant: 'hauptreise' }, { birthYear: 1983 });
-      expect(names()).toEqual(['Sonne', 'Kapella', 'Zentrum der Milchstrasse', 'Andromedagalaxie']);
-      expect(el.querySelector('app-birth-star .card .name')?.textContent).toBe('Kapella');
-      expect(text()).not.toContain('Nächstes Jahr');
-    });
-  });
 });

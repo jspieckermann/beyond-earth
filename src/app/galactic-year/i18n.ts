@@ -12,8 +12,6 @@ const de = {
   earthThen: 'Die Erde damals: ',
   slider: 'Zieh die Sonne zurück auf ihrer Bahn',
   unit: 'Runden · 1 Runde = 230 Mio. Jahre',
-  closing: '„Und all das kannst du sehen. Heute Nacht, über dir.“',
-  next: 'Weiter: Rausgehen',
   back: (text: string) => `${text} zurück`,
   globe: {
     today: 'Die Erde heute',
@@ -77,8 +75,6 @@ const en: GalacticTexts = {
   earthThen: 'The Earth back then: ',
   slider: 'Drag the Sun back along its orbit',
   unit: 'rounds · 1 round = 230 million years',
-  closing: '“And you can see all of this. Tonight, above you.”',
-  next: 'Continue: go outside',
   back: (text: string) => `${text} back`,
   globe: {
     today: 'The Earth today',

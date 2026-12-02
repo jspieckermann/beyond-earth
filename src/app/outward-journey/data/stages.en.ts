@@ -101,5 +101,4 @@ export const STAGE_EN: Readonly<Record<StageId, StageText>> = {
 /** The way-home line and the hand-over line, in English. */
 export const LINES_EN = {
   home: '“All of this. And in the middle of it: us.”',
-  handover: '“Now you fly yourself. As fast as anything can.”',
 };

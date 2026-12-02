@@ -55,10 +55,8 @@ export class PlanetCloseup {
   private readonly back = viewChild.required<ElementRef<HTMLButtonElement>>('back');
 
   protected readonly radius = PLANET_RADIUS;
-  /** Free exploration: the link to the travel planner of Modul B, with this object and the stage to return to. */
-  protected readonly travel = computed(() =>
-    this.ui.isExplore() ? { ziel: this.planet().id, von: STAGES[this.zoom.nearest()].id } : null,
-  );
+  /** The link to the travel planner of Modul B, with this object and the stage to return to. */
+  protected readonly travel = computed(() => ({ ziel: this.planet().id, von: STAGES[this.zoom.nearest()].id }));
   protected readonly rotation = signal(0);
   protected readonly moon = signal<MoonId | null>(null);
   private readonly lang = inject(Language).current;

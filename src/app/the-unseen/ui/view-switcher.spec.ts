@@ -6,12 +6,11 @@ import { ViewSwitcher, layerOpacity, viewsAround } from './view-switcher';
 
 @Component({
   imports: [ViewSwitcher],
-  template: `<app-view-switcher [views]="views" [(chosen)]="chosen" [detailed]="detailed()" />`,
+  template: `<app-view-switcher [views]="views" [(chosen)]="chosen" />`,
 })
 class Host {
   readonly views = VIEWS.de;
   readonly chosen = signal<ViewId>('sichtbar');
-  readonly detailed = signal(true);
 }
 
 describe('layerOpacity and viewsAround', () => {
@@ -146,13 +145,6 @@ describe('ViewSwitcher', () => {
     expect(el.querySelector('.explanation')).toBeNull();
   });
 
-  it('shows the short explanation instead in the main journey', async () => {
-    await render();
-    fixture.componentInstance.detailed.set(false);
-    await fixture.whenStable();
-    expect(el.querySelector('.detail')).toBeNull();
-    expect(el.querySelector('.explanation')?.textContent).toBe('Dunkle Wolken aus Staub verdecken das Zentrum.');
-  });
 
   it('offers no "Bild teilen"', async () => {
     await render();

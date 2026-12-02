@@ -12,7 +12,6 @@ const de = {
     again: 'Nochmal reisen',
     jump: 'Zu einer Stufe springen',
     share: 'Bild teilen',
-    next: 'Weiter',
   },
   credits: {
     title: 'Bildnachweise',
@@ -71,7 +70,6 @@ const en: JourneyTexts = {
     again: 'Travel again',
     jump: 'Jump to a stage',
     share: 'Share a picture',
-    next: 'Continue',
   },
   credits: {
     title: 'Picture credits',

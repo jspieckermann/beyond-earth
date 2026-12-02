@@ -18,7 +18,7 @@ Activating "Eintauchen" for "Das Unsichtbare" on the home screen SHALL open the 
 - **THEN** the browser is never asked for the device location
 
 ### Requirement: One page with an entry and one part
-The module SHALL be a single page. From top to bottom it SHALL hold an entry explanation, then the part „Ein Band, viele Lichter“ with its own heading, then „Wie genau weiss man das?“. In free exploration the page SHALL end without a closing sentence. There SHALL be no scenes, no steps and no buttons to move on. Nothing SHALL move or change unless the user acts.
+The module SHALL be a single page. From top to bottom it SHALL hold an entry explanation, then the part „Ein Band, viele Lichter“ with its own heading, then „Wie genau weiss man das?“. The page SHALL end without a closing sentence. There SHALL be no scenes, no steps and no buttons to move on. Nothing SHALL move or change unless the user acts.
 
 #### Scenario: Order of the page
 - **WHEN** the module opens
@@ -29,28 +29,28 @@ The module SHALL be a single page. From top to bottom it SHALL hold an entry exp
 - **THEN** nothing on the page has moved and nothing has been announced
 
 ### Requirement: Entry explanation for lay people
-Below the main heading, the page SHALL show, large, „Dein Auge sieht nur eine Farbe des Himmels. Hier sind die anderen.“ After it SHALL come the explanation, without technical terms. In free exploration it SHALL have three short paragraphs:
+Below the main heading, the page SHALL show, large, „Dein Auge sieht nur eine Farbe des Himmels. Hier sind die anderen.“ After it SHALL come the explanation, without technical terms. It SHALL have three short paragraphs:
 1. that light is a wave in every length, from radio waves kilometres long to gamma rays shorter than the nucleus of an atom, and that the eye sees only a narrow strip of it, from violet to red;
 2. that the sky looks different in every kind of light (cold dust gives off heat, fast particles broadcast radio waves, the most violent outbursts send gamma rays), and that the centre of the Milky Way hides from the eye behind dust;
 3. that what is seen at night is only one view of many, and that five of them can be switched further down.
 
-The main-journey variant SHALL show the explanation in two sentences instead. The entry SHALL be text only, without a drawing.
+The entry SHALL be text only, without a drawing.
 
 #### Scenario: Entry first
 - **WHEN** the module opens
 - **THEN** „Dein Auge sieht nur eine Farbe des Himmels. Hier sind die anderen.“ is the first text below the page heading, followed by the three paragraphs of the explanation and no drawing
 
 ### Requirement: Five views of the band
-„Ein Band, viele Lichter“ SHALL show a wide picture of the central Milky Way band and, below it, a slider through exactly five views in this order, with their names below its stops: „Sichtbar“, „Nahes Infrarot“, „Fernes Infrarot“, „Radio“, „Gamma“. Exactly one view SHALL be chosen. When the page opens, the chosen view SHALL be „Sichtbar“. While dragging, the pictures of the two neighbouring views SHALL blend into each other; letting go SHALL settle on the nearest view with a soft cross-fade. Choosing a view SHALL show the view's sentence and explanation (main journey) below the picture:
-- **Sichtbar:** „So sieht dein Auge die Milchstrasse. Die dunklen Flecken sind keine Lücken, das ist Staub.“ / Dunkle Wolken aus Staub verdecken das Zentrum.
-- **Nahes Infrarot:** „Hinter dem Staub: Milliarden Sterne, die dein Auge nie sehen wird.“ / Infrarot geht durch den Staub fast ungehindert hindurch.
-- **Fernes Infrarot:** „Jetzt leuchtet der Staub selbst. Aus ihm entstehen neue Sterne.“ / Der Staub ist kalt, aber nicht ganz kalt. Seine Wärme ist dieses Licht.
-- **Radio:** „Schnelle Teilchen in den Magnetfeldern der Galaxie. Und mittendrin etwas, das funkt.“ / Elektronen, fast so schnell wie das Licht, senden in den Magnetfeldern der Milchstrasse Radiowellen aus. Der grosse Bogen sind die Reste alter Sternexplosionen. Im hellen Zentrum liegt Sagittarius A*.
-- **Gamma:** „Spuren eines Ausbruchs aus dem Zentrum, grösser als die halbe Milchstrasse.“ / Die Blasen wurden erst 2010 entdeckt. Woher sie genau kommen, wird noch erforscht.
+„Ein Band, viele Lichter“ SHALL show a wide picture of the central Milky Way band and, below it, a slider through exactly five views in this order, with their names below its stops: „Sichtbar“, „Nahes Infrarot“, „Fernes Infrarot“, „Radio“, „Gamma“. Exactly one view SHALL be chosen. When the page opens, the chosen view SHALL be „Sichtbar“. While dragging, the pictures of the two neighbouring views SHALL blend into each other; letting go SHALL settle on the nearest view with a soft cross-fade. Choosing a view SHALL show the view's sentence below the picture:
+- **Sichtbar:** „So sieht dein Auge die Milchstrasse. Die dunklen Flecken sind keine Lücken, das ist Staub.“
+- **Nahes Infrarot:** „Hinter dem Staub: Milliarden Sterne, die dein Auge nie sehen wird.“
+- **Fernes Infrarot:** „Jetzt leuchtet der Staub selbst. Aus ihm entstehen neue Sterne.“
+- **Radio:** „Schnelle Teilchen in den Magnetfeldern der Galaxie. Und mittendrin etwas, das funkt.“
+- **Gamma:** „Spuren eines Ausbruchs aus dem Zentrum, grösser als die halbe Milchstrasse.“
 
 All five pictures SHALL show exactly the same part of the sky, so that switching changes what is seen but not where. The module SHALL NOT offer "Bild teilen" or any picture card.
 
-In free exploration, the explanation SHALL be replaced by two short parts of at most three sentences each: „Was du siehst“, what the picture shows compared with the eye, and „Was nur dieses Licht verrät“, what can be learned from this light that the eye cannot reveal (for „Sichtbar“ headed „Wo dein Auge an seine Grenze stösst“, saying that the view ends behind the dust). The two parts SHALL NOT be announced when the view changes. The main-journey variant SHALL show the explanation instead.
+Below the sentence SHALL stand two short parts of at most three sentences each: „Was du siehst“, what the picture shows compared with the eye, and „Was nur dieses Licht verrät“, what can be learned from this light that the eye cannot reveal (for „Sichtbar“ headed „Wo dein Auge an seine Grenze stösst“, saying that the view ends behind the dust). The two parts SHALL NOT be announced when the view changes.
 
 #### Scenario: What a view reveals
 - **WHEN** the user chooses „Radio“ while exploring freely
@@ -106,19 +106,6 @@ The module SHALL be reachable from the home screen and from Modul A's branch "Wa
 #### Scenario: No links out
 - **WHEN** the user goes through the page with the fact sheet open
 - **THEN** the only links leave to the home screen and to the settings
-
-### Requirement: Two variants
-The module SHALL support two variants:
-- **Freies Erkunden** (used at the module address): everything described above.
-- **Hauptreise** (for embedding in the later guided journey): the entry in short form; „Ein Band, viele Lichter“ with only the views „Sichtbar“, „Nahes Infrarot“ and „Radio“; the fact sheet as a small control. At the end it SHALL show „Und alles, was du hier siehst, ist alt. Licht braucht Zeit.“ and "Weiter", which only signals completion to the embedding journey.
-
-#### Scenario: Main-journey variant
-- **WHEN** the module runs in the main-journey variant
-- **THEN** only the views „Sichtbar“, „Nahes Infrarot“ and „Radio“ are shown
-
-#### Scenario: Completion signalled
-- **WHEN** the user activates "Weiter" in the main-journey variant
-- **THEN** the module signals completion to the embedding journey and navigates nowhere by itself
 
 ### Requirement: Completion marks the module explored
 Choosing a view other than „Sichtbar“ SHALL mark the module as explored, so the home screen shows its star in the explored style.

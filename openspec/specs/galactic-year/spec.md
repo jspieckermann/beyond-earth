@@ -195,19 +195,6 @@ The module SHALL NOT show a distance travelled since the user's birth or an age 
 - **WHEN** a birth year is stored on the device
 - **THEN** no line about the distance since birth or the age in galactic years is shown
 
-### Requirement: Two variants
-The module SHALL support two variants:
-- **Freies Erkunden** (used at the module address): all main and in-between stations, and the fact sheets.
-- **Hauptreise** (for embedding in the later guided journey): the same page with only the stations today, 1, 2 and 3 rounds back. At the end of the page it SHALL show „Und all das kannst du sehen. Heute Nacht, über dir.“ and "Weiter: Rausgehen", which signals completion to the embedding journey.
-
-#### Scenario: Main-journey variant
-- **WHEN** the module runs in the main-journey variant
-- **THEN** the time slider offers only today, 1, 2 and 3 rounds back
-
-#### Scenario: Completion signalled
-- **WHEN** the user activates "Weiter: Rausgehen" in the main-journey variant
-- **THEN** the module signals completion to the embedding journey
-
 ### Requirement: Completion marks the module explored
 Turning the Sun back at least one full round (the Sun settling at a station one or more rounds back) SHALL mark the module as explored, so the home screen shows its star in the explored style.
 

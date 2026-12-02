@@ -8,7 +8,7 @@ Nov 20, 2026 · @Joerg · aktualisiert am 23. Nov 2026 auf den Stand der Anwendu
 
 Modul A ist die erste Bewegung der Reise: ein einziger, durchgehender Blick, der bei der Erde beginnt und sich Stufe um Stufe bis zum ganzen Universum weitet. Die Nutzer sollen spüren, dass jeder Schritt nach draussen alles Bisherige winzig macht, dass zwischen den Sternen fast nur Leere liegt und dass Galaxien im Vergleich dazu fast dicht beieinander stehen.
 
-- **Platz in der Hauptreise:** Akt 2 „Aufbrechen“, direkt nach dem Ankommen unter dem Nachthimmel und vor den Reisen mit Lichtgeschwindigkeit (B).
+- **Platz in der Reise:** Karte 1 von 6 im Tutorial durch die Module, mit kurzer Beschreibung, Bildern aus dem Modul und „Eintauchen“ (siehe Konzept „Die Reise“). Mit ihr beginnt die Reise.
 - **Lernziel:** Nach dem Modul können Nutzer einen Satz wiedergeben wie: „Wäre die Milchstrasse so gross wie Europa, wäre unser ganzes Sonnensystem ein Kronkorken.“
 - **Gefühl am Ende:** Ehrfurcht vor der Grösse, und die kleine leuchtende Erde ist trotzdem nie verloren gegangen.
 - **Didaktischer Kern:** Massstabskette, nie mehr als ein Sprung auf einmal. Jede Stufe enthält die vorherige, nur kleiner.
@@ -24,7 +24,7 @@ Es gibt keine einzelnen Bildschirme und keine Seitenwechsel. Das Modul ist ein e
 - **Die Erde bleibt auffindbar:** Bis zum Sonnensystem ist die Erde eine Kugel mit ihrem Namen. Danach bleibt sie bis zum Rand des Universums als kleiner, ruhig leuchtender Punkt markiert, auch wenn sie längst kleiner als ein Pixel wäre. Sie ist der rote Faden zurück. Ab der Stufe „Erde und Mond“ lässt sie sich auf jeder Stufe antippen.
 - **Massstabsleiste am Rand:** Sie zeigt die Entfernung in der jeweils vertrauten Einheit (km, Mio. km, Lichtjahre, Millionen und Milliarden Lichtjahre) und darunter die Lichtzeit. Die Lichtzeit bereitet Modul B vor. Die Leiste nennt alle Stufen, ein Tipp auf einen Namen fliegt dorthin.
 - **Die Leere dehnen:** Zwischen dem Sonnensystem und den benachbarten Sternen läuft der Zoom bewusst länger durch fast nichts. Hier soll Leere spürbar werden, nicht übersprungen.
-- **Alles Benannte lässt sich antippen:** Im freien Erkunden öffnen die Himmelskörper und Orte jeder Stufe eine Nahansicht, über ihr Symbol und auch über ihren Namen.
+- **Alles Benannte lässt sich antippen:** Die Himmelskörper und Orte jeder Stufe öffnen eine Nahansicht, über ihr Symbol und auch über ihren Namen.
 
 ## Rhythmus an jeder Stufe
 
@@ -68,7 +68,7 @@ Kursiv stehen die Texte für die Nutzer.
 - **Aha:** Alle anderen Planeten passen nebeneinander fast in die Lücke zwischen Erde und Mond.
 - **Interaktion:** Auf Wunsch („Planeten in die Lücke“) gleiten die Planeten einer nach dem anderen in die Lücke. Dabei schrumpfen Erde und Mond auf ihre echte Grösse, damit der Vergleich stimmt.
 - **Faktenebene:** mittlerer Abstand 384.400 km, Lichtlaufzeit 1,3 s. Die Planeten passen nur bei grösstem Mondabstand ganz hinein (siehe Fachprüfung). Hinweis, dass die Kugeln vergrössert gezeichnet sind.
-- **Mond und Erde antippen:** Im freien Erkunden lassen sich der Mond und die Erde antippen, auch über ihren Namen. Der Mond öffnet dieselbe Nahansicht wie die Planeten, mit Abstand zur Erde, Satz (*„Der einzige andere Ort, auf dem Menschen je gestanden haben.“*), Aha und Faktenebene, aber ohne Altersrechnung. Zurück geht es zu „Erde und Mond“.
+- **Mond und Erde antippen:** Der Mond und die Erde lassen sich antippen, auch über ihren Namen. Der Mond öffnet dieselbe Nahansicht wie die Planeten, mit Abstand zur Erde, Satz (*„Der einzige andere Ort, auf dem Menschen je gestanden haben.“*), Aha und Faktenebene, aber ohne Altersrechnung. Zurück geht es zu „Erde und Mond“.
 
 ### 3 · Das Sonnensystem
 
@@ -77,8 +77,8 @@ Kursiv stehen die Texte für die Nutzer.
 - **Aha:** Mit dem Auto bei 100 km/h ohne Pause wäre man 171 Jahre bis zur Sonne unterwegs.
 - **Faktenebene:** 1 Astronomische Einheit = 149,6 Mio. km, Lichtlaufzeit 8 min 20 s. Die Sonne hat den 109-fachen Erddurchmesser und enthält rund 99,86 % der Masse des Sonnensystems. Voyager 1 ist seit 1977 unterwegs und hat im November 2026 als erstes menschengemachtes Objekt einen Lichttag Entfernung erreicht. Sonne und Planeten sind viel grösser gezeichnet als im Massstab der Bahnen, sonst wären sie unsichtbar klein.
 - **Abzweig in der Faktenebene:** „Mit Lichtgeschwindigkeit weiterreisen“ führt zu Modul B.
-- **Sonne antippen:** Im freien Erkunden lässt sich auch die Sonne antippen. Sie öffnet dieselbe Nahansicht wie die Planeten, leuchtet aber selbst, ohne Altersrechnung.
-- **Voyager 1 antippen:** Im freien Erkunden lässt sich auch Voyager 1 antippen. Statt einer drehbaren Kugel zeigt die Nahansicht ein Bild der Sonde, dazu den Abstand zur Erde (ca. 25,9 Mrd. km, rund ein Lichttag), den Satz *„Das am weitesten entfernte Ding, das Menschen je gebaut haben.“* und als Aha: seit 1977 unterwegs mit rund 61.000 km/h, ein Funkspruch braucht einen ganzen Tag hin und einen zurück. Faktenebene: Start 1977, interstellarer Raum seit 2012, „Pale Blue Dot“ 1990, goldene Schallplatte.
+- **Sonne antippen:** Auch die Sonne lässt sich antippen. Sie öffnet dieselbe Nahansicht wie die Planeten, leuchtet aber selbst, ohne Altersrechnung.
+- **Voyager 1 antippen:** Auch Voyager 1 lässt sich antippen. Statt einer drehbaren Kugel zeigt die Nahansicht ein Bild der Sonde, dazu den Abstand zur Erde (ca. 25,9 Mrd. km, rund ein Lichttag), den Satz *„Das am weitesten entfernte Ding, das Menschen je gebaut haben.“* und als Aha: seit 1977 unterwegs mit rund 61.000 km/h, ein Funkspruch braucht einen ganzen Tag hin und einen zurück. Faktenebene: Start 1977, interstellarer Raum seit 2012, „Pale Blue Dot“ 1990, goldene Schallplatte.
 
 **Planeten antippen (Vertiefung):** Wer einen Planeten oder seinen Namen antippt, zoomt in dasselbe Bild hinein, bis der Planet gross vor einem steht. Dort lässt er sich drehen. Zurück geht es mit „Zurück zum Sonnensystem“. Solange die Nahansicht offen ist, tritt das Symbol für die Einstellungen zurück, weil oben rechts die Entfernung steht.
 
@@ -173,7 +173,7 @@ Weitere Vertiefungen an den Planeten:
 
 ## Die Erde antippen
 
-Im freien Erkunden lässt sich die Erde auf jeder Stufe ausser der ersten antippen: bei „Erde und Mond“ und im Sonnensystem über ihre Kugel und ihren Namen, weiter draussen über die leuchtende Markierung. Die Nahansicht zeigt die Erde als drehbare Kugel. Zurück geht es zu der Stufe, von der aus sie geöffnet wurde.
+Die Erde lässt sich auf jeder Stufe ausser der ersten antippen: bei „Erde und Mond“ und im Sonnensystem über ihre Kugel und ihren Namen, weiter draussen über die leuchtende Markierung. Die Nahansicht zeigt die Erde als drehbare Kugel. Zurück geht es zu der Stufe, von der aus sie geöffnet wurde.
 
 ## Rückweg und Ende
 
@@ -182,19 +182,16 @@ Das Modul endet nicht in der Ferne, sondern wieder bei der Erde.
 1. Beim ganzen Universum erscheint zusammen mit den Texten der Satz *„Und jetzt zurück. Nach Hause.“* als Schaltfläche.
 2. Wer will, zoomt selbst zurück. Alternativ führt ein Tipp in einem ca. 10 Sekunden langen Rückflug durch alle Stufen, der in der Leere kurz verweilt.
 3. Die Reise landet bei der Erde. Text: *„All das. Und mittendrin: wir.“*
-4. **In der Hauptreise:** Übergang zu Modul B mit *„Jetzt fliegst du selbst. So schnell, wie es überhaupt geht.“*
-5. **Im freien Erkunden:** Am Ende stehen drei Wege offen: nochmal reisen, zu einer Stufe springen oder das passende Bild teilen.
+4. Am Ende stehen drei Wege offen: nochmal reisen, zu einer Stufe springen oder das passende Bild teilen.
 
-## Zwei Fassungen: Hauptreise und freies Erkunden
+## Umfang
 
-In der Hauptreise ist Modul A kurz und straff, beim freien Erkunden darf es tief werden.
+- **Stufen:** alle 7 Stufen; Planeten, Monde, Sonne, Erde, Voyager 1, Nachbarsterne, Teile der Milchstrasse, Galaxien und Orte des Universums antippbar
+- **Dauer:** offen
+- **Faktenebene:** sichtbar angeboten
+- **Abzweige und Vertiefungen:** zu B (Lichtzeit im Sonnensystem und „Wie lange bräuchte ich dorthin?“ in jeder Nahansicht), C und F (Milchstrasse)
 
-| Fassung | Stufen | Dauer | Faktenebene | Abzweige und Vertiefungen |
-| --- | --- | --- | --- | --- |
-| Hauptreise | alle 7 Stufen, ohne Nahansichten | ca. 4–5 min | zugeklappt, aber erreichbar | keine, der Bogen bleibt geschlossen |
-| Freies Erkunden | alle 7 Stufen; Planeten, Monde, Sonne, Erde, Voyager 1, Nachbarsterne, Teile der Milchstrasse, Galaxien und Orte des Universums antippbar | offen | sichtbar angeboten | zu B (Lichtzeit im Sonnensystem und „Wie lange bräuchte ich dorthin?“ in jeder Nahansicht), C und F (Milchstrasse) |
-
-Beim freien Erkunden kann man über die Massstabsleiste von Anfang an direkt zu einer Stufe springen. Das Erlebnis der Leere entsteht aber nur beim durchgehenden Zoomen.
+Man kann über die Massstabsleiste von Anfang an direkt zu einer Stufe springen. Das Erlebnis der Leere entsteht aber nur beim durchgehenden Zoomen.
 
 ## Bild, Stille und Haptik
 
@@ -220,7 +217,6 @@ Modul A braucht keinen Standort und keine persönlichen Daten. Der persönliche 
 
 **Offene Fragen**
 
-- [ ] Gehören die Stufen 6 und 7 (Lokale Gruppe, Universum) zur Hauptreise, oder endet sie bei der Milchstrasse und der Rest ist eine Vertiefung? Die Anwendung heisst „Die Milchstrasse erleben“.
 - [ ] Europa-Vergleich: Verwenden alle Sprachfassungen Europa, oder wird der eigene Kontinent eingesetzt? Bei Nordamerika (ca. 5.000 km) wäre das Sonnensystem etwa 5 cm gross.
 - [ ] Wie lange darf die Leere vor den benachbarten Sternen dauern, ohne zu langweilen? Das sollte mit Testpersonen geklärt werden.
 - [ ] Rückweg: Zoomen die Nutzer selbst zurück, oder gibt es den automatischen Rückflug? Ein automatischer Rückflug widerspricht der Regel „nie von allein“. (Umgesetzt: beides, der Rückflug startet nur auf Tipp.)
@@ -285,7 +281,7 @@ Modul A braucht keinen Standort und keine persönlichen Daten. Der persönliche 
 
 Module A is the first movement of the journey: one single, continuous view that begins at the Earth and widens stage by stage to the whole universe. Users should feel that every step outwards makes everything before it tiny, that there is almost only emptiness between the stars, and that galaxies, by comparison, stand almost close together.
 
-- **Place in the main journey:** Act 2 "Setting out", right after arriving under the night sky and before travelling at the speed of light (B).
+- **Place in the journey:** card 1 of 6 in the tutorial through the modules, with a short description, pictures from the module and "Eintauchen" (see the concept "The journey"). The journey starts with it.
 - **Learning goal:** after the module, users can repeat a sentence like: "If the Milky Way were as large as Europe, our whole solar system would be a bottle cap."
 - **Feeling at the end:** awe at the size, and yet the small glowing Earth was never lost.
 - **Teaching core:** a chain of scale, never more than one jump at a time. Every stage contains the previous one, only smaller.
@@ -301,7 +297,7 @@ There are no separate screens and no page changes. The module is one single view
 - **The Earth can always be found:** up to the solar system the Earth is a sphere with its name. After that it stays marked up to the edge of the universe as a small, quietly glowing point, even when it would long since be smaller than a pixel. It is the thread back. From the stage "Earth and Moon" on, it can be tapped at every stage.
 - **Scale bar at the edge:** it shows the distance in the most familiar unit (km, millions of km, light-years, millions and billions of light-years) and below it the light time. The light time prepares Module B. The bar names all stages; tapping a name flies there.
 - **Stretching the emptiness:** between the solar system and the neighbouring stars the zoom deliberately runs longer through almost nothing. Here emptiness should be felt, not skipped.
-- **Everything named can be tapped:** in free exploration, the celestial bodies and places of every stage open a close-up, by their symbol and also by their name.
+- **Everything named can be tapped:** the celestial bodies and places of every stage open a close-up, by their symbol and also by their name.
 
 ## Rhythm at every stage
 
@@ -345,7 +341,7 @@ The texts for users are in italics.
 - **Aha:** All the other planets side by side almost fit into the gap between Earth and Moon.
 - **Interaction:** on request ("Planets in the gap"), the planets glide into the gap one after the other. Earth and Moon shrink to their real size so that the comparison is right.
 - **Layer of facts:** average distance 384,400 km, light time 1.3 s. The planets only fit completely when the Moon is at its farthest (see subject review). A note that the spheres are drawn enlarged.
-- **Tapping the Moon and the Earth:** in free exploration, the Moon and the Earth can be tapped, also by their names. The Moon opens the same close-up as the planets, with the distance to the Earth, a sentence (*"The only other place where people have ever stood."*), aha and layer of facts, but without the age calculation. Back leads to "Earth and Moon".
+- **Tapping the Moon and the Earth:** the Moon and the Earth can be tapped, also by their names. The Moon opens the same close-up as the planets, with the distance to the Earth, a sentence (*"The only other place where people have ever stood."*), aha and layer of facts, but without the age calculation. Back leads to "Earth and Moon".
 
 ### 3 · The solar system
 
@@ -354,8 +350,8 @@ The texts for users are in italics.
 - **Aha:** By car at 100 km/h without a break, you would be on your way to the Sun for 171 years.
 - **Layer of facts:** 1 astronomical unit = 149.6 million km, light time 8 min 20 s. The Sun has 109 times the diameter of the Earth and holds about 99.86 % of the mass of the solar system. Voyager 1 has been travelling since 1977 and in November 2026 became the first human-made object to reach a distance of one light-day. The Sun and the planets are drawn much larger than the scale of the orbits, otherwise they would be invisibly small.
 - **Branch in the layer of facts:** "Travel on at the speed of light" leads to Module B.
-- **Tapping the Sun:** in free exploration, the Sun can be tapped too. It opens the same close-up as the planets, but glows by itself, without the age calculation.
-- **Tapping Voyager 1:** in free exploration, Voyager 1 can be tapped too. Instead of a rotatable sphere, the close-up shows a picture of the probe, with the distance to the Earth (about 25.9 billion km, about one light-day), the sentence *"The most distant thing people have ever built."* and as aha: on its way since 1977 at about 61,000 km/h, a radio message takes a whole day there and one back. Layer of facts: launch 1977, interstellar space since 2012, "Pale Blue Dot" 1990, golden record.
+- **Tapping the Sun:** the Sun can be tapped too. It opens the same close-up as the planets, but glows by itself, without the age calculation.
+- **Tapping Voyager 1:** Voyager 1 can be tapped too. Instead of a rotatable sphere, the close-up shows a picture of the probe, with the distance to the Earth (about 25.9 billion km, about one light-day), the sentence *"The most distant thing people have ever built."* and as aha: on its way since 1977 at about 61,000 km/h, a radio message takes a whole day there and one back. Layer of facts: launch 1977, interstellar space since 2012, "Pale Blue Dot" 1990, golden record.
 
 **Tapping planets (in depth):** whoever taps a planet or its name zooms into the same picture until the planet stands large in front of them. There it can be turned. Back leads with "Back to the solar system". While the close-up is open, the settings icon steps aside, because the distance stands at the top right.
 
@@ -450,7 +446,7 @@ More to explore at the planets:
 
 ## Tapping the Earth
 
-In free exploration the Earth can be tapped at every stage except the first: at "Earth and Moon" and in the solar system by its sphere and its name, further out by its glowing marker. The close-up shows the Earth as a rotatable sphere. Back leads to the stage from which it was opened.
+The Earth can be tapped at every stage except the first: at "Earth and Moon" and in the solar system by its sphere and its name, further out by its glowing marker. The close-up shows the Earth as a rotatable sphere. Back leads to the stage from which it was opened.
 
 ## The way back and the end
 
@@ -459,19 +455,16 @@ The module does not end in the distance, but back at the Earth.
 1. At the whole universe, the sentence *"And now back. Home."* appears as a button together with the texts.
 2. Whoever wants to zooms back themselves. Alternatively, a tap leads through all stages in a return flight of about 10 seconds, which lingers briefly in the emptiness.
 3. The journey lands at the Earth. Text: *"All of this. And in the middle of it: us."*
-4. **In the main journey:** transition to Module B with *"Now you fly yourself. As fast as anything can."*
-5. **In free exploration:** at the end, three ways are open: travel again, jump to a stage or share the matching picture.
+4. At the end, three ways are open: travel again, jump to a stage or share the matching picture.
 
-## Two versions: main journey and free exploration
+## Scope
 
-In the main journey Module A is short and tight; in free exploration it may go deep.
+- **Stages:** all 7 stages; planets, moons, Sun, Earth, Voyager 1, neighbouring stars, parts of the Milky Way, galaxies and places in the universe can be tapped
+- **Duration:** open
+- **Layer of facts:** offered visibly
+- **Branches and depth:** to B (light time in the solar system and "How long would it take me to get there?" in every close-up), C and F (Milky Way)
 
-| Version | Stages | Duration | Layer of facts | Branches and depth |
-| --- | --- | --- | --- | --- |
-| Main journey | all 7 stages, without close-ups | about 4–5 min | folded, but within reach | none, the arc stays closed |
-| Free exploration | all 7 stages; planets, moons, Sun, Earth, Voyager 1, neighbouring stars, parts of the Milky Way, galaxies and places in the universe can be tapped | open | offered visibly | to B (light time in the solar system and "How long would it take me to get there?" in every close-up), C and F (Milky Way) |
-
-In free exploration you can jump directly to a stage via the scale bar from the start. The experience of emptiness, however, only arises when zooming continuously.
+You can jump directly to a stage via the scale bar from the start. The experience of emptiness, however, only arises when zooming continuously.
 
 ## Picture, silence and haptics
 
@@ -497,7 +490,6 @@ Module A needs no location and no personal data. The personal connection comes f
 
 **Open questions**
 
-- [ ] Do stages 6 and 7 (Local Group, universe) belong to the main journey, or does it end at the Milky Way and the rest is a deepening? The application is called "Experience the Milky Way".
 - [ ] Europe comparison: do all language versions use Europe, or is the user's own continent used? For North America (about 5,000 km) the solar system would be about 5 cm.
 - [ ] How long may the emptiness before the neighbouring stars last without becoming boring? This should be tested with users.
 - [ ] Way back: do users zoom back themselves, or is there the automatic return flight? An automatic return flight goes against the rule "never by itself". (Implemented: both; the return flight starts only on a tap.)

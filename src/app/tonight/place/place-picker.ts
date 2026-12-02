@@ -117,9 +117,6 @@ const samePlace = (a: StoredPlace | null, b: StoredPlace) => !!a && a.lat === b.
     @if (refused()) {
       <p class="refused" role="status">{{ t().picker.refused }}</p>
     }
-    @if (skippable()) {
-      <button type="button" class="link" (click)="skipped.emit()">{{ t().picker.skip }}</button>
-    }
   `,
   styles: `
     :host { display: flex; flex-direction: column; gap: 8px; }
@@ -178,10 +175,7 @@ const samePlace = (a: StoredPlace | null, b: StoredPlace) => !!a && a.lat === b.
 export class PlacePicker {
   /** The stored place, shown in the field. */
   readonly selected = input<StoredPlace | null>(null);
-  /** Offer „Überspringen“ (guided journey). */
-  readonly skippable = input(false);
   readonly picked = output<PickedPlace>();
-  readonly skipped = output<void>();
 
   private readonly geolocate = inject(GEOLOCATE);
   private readonly places = inject(PlaceListLoader);

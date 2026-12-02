@@ -8,7 +8,7 @@ Dec 1, 2026 · @Joerg · Verfeinerung von Modul E aus „Concept Experience the 
 
 Modul A zeigt, wie gross die Milchstrasse ist, Modul B, wie weit der Weg dorthin wäre. Modul E zeigt, wie wenig davon wir sehen. Staub verdeckt das Zentrum, und unser Auge kennt nur einen schmalen Ausschnitt des Lichts. Mit anderen Augen verwandelt sich das vertraute Band in etwas völlig anderes.
 
-- **Platz in der Hauptreise:** Akt 3 „Staunen“, nach den Reisen mit Lichtgeschwindigkeit (B) und vor Licht als Zeitmaschine (D).
+- **Platz in der Reise:** Karte 5 von 6 im Tutorial durch die Module, mit kurzer Beschreibung, Bildern aus dem Modul und „Eintauchen“ (siehe Konzept „Die Reise“).
 - **Platz auf dem Startbildschirm:** der fünfte und letzte Stern am Band, nach „Zeitmaschine“. Seine Zeile in der Vorschau lautet: *„Was hinter dem Staub liegt.“*
 - **Einstiege aus anderen Modulen:** aus Modul A, Stufe „Die ganze Milchstrasse“, über „Was verbirgt der Staub?“ (öffnet den Abschnitt „Ein Band, viele Lichter“). Von hier führen keine Links in andere Module.
 - **Lernziel:** Nach dem Modul können Nutzer einen Satz wiedergeben wie: „Mein Auge sieht nur einen kleinen Teil des Lichts. Im Infrarot sieht man durch den Staub bis ins Zentrum.“
@@ -34,7 +34,7 @@ Wie die Module C und D ist das Modul eine einzige Seite mit einem Einstieg und e
 
 - **Titel:** Das Unsichtbare
 - **Satz, gross:** *„Dein Auge sieht nur eine Farbe des Himmels. Hier sind die anderen.“*
-- **Erklärung** (beim freien Erkunden in drei kurzen Absätzen, in der Hauptreise in zwei Sätzen):
+- **Erklärung** in drei kurzen Absätzen:
   1. **Licht hat viele Längen, das Auge sieht wenig davon:** Licht ist eine Welle, von kilometerlangen Radiowellen bis zu Gammastrahlen, die kürzer sind als ein Atomkern. Das Auge sieht davon nur einen schmalen Streifen, vom Violett bis zum Rot.
   2. **Das Problem:** Der Himmel sieht in jedem Licht anders aus: Kalter Staub, aus dem Sterne entstehen, strahlt Wärme ab, schnelle Teilchen funken Radiowellen, die heftigsten Ausbrüche der Galaxie senden Gammastrahlen. Das Zentrum der Milchstrasse verbirgt sich für das Auge sogar ganz hinter Staub.
   3. **Überleitung:** Was du nachts siehst, ist nur eine Ansicht von vielen. Weiter unten kannst du zwischen fünf davon umschalten.
@@ -52,7 +52,7 @@ Ein breites Panorama des ganzen Bandes, wie man es aus einer dunklen Nacht kennt
 | Radio | ein glattes Band, ein riesiger Bogen nach oben, das Zentrum am hellsten | *„Schnelle Teilchen in den Magnetfeldern der Galaxie. Und mittendrin etwas, das funkt.“* | Elektronen, fast so schnell wie das Licht, senden in den Magnetfeldern der Milchstrasse Radiowellen aus. Der grosse Bogen sind die Reste alter Sternexplosionen. Im hellen Zentrum liegt Sagittarius A*. |
 | Gamma | zwei riesige Blasen über und unter der Scheibe | *„Spuren eines Ausbruchs aus dem Zentrum, grösser als die halbe Milchstrasse.“* | Die Blasen wurden erst 2010 entdeckt. Woher sie genau kommen, wird noch erforscht. |
 
-**Sehen und Lernen.** Beim freien Erkunden stehen unter dem Satz jeder Ansicht zwei kurze Teile statt der Erklärung: *„Was du siehst“* (im Vergleich zum Auge) und *„Was nur dieses Licht verrät“* (bei „Sichtbar“: *„Wo dein Auge an seine Grenze stösst“*). In der Hauptreise bleibt es bei der kurzen Erklärung aus der Tabelle. Vorgelesen wird beim Umschalten nur der Satz.
+**Sehen und Lernen.** Unter dem Satz jeder Ansicht stehen zwei kurze Teile statt der Erklärung aus der Tabelle: *„Was du siehst“* (im Vergleich zum Auge) und *„Was nur dieses Licht verrät“* (bei „Sichtbar“: *„Wo dein Auge an seine Grenze stösst“*). Vorgelesen wird beim Umschalten nur der Satz.
 
 | Ansicht | Was du siehst | Was nur dieses Licht verrät |
 | --- | --- | --- |
@@ -73,14 +73,12 @@ Ein einziges „Wie genau weiss man das?“ am Seitenende erklärt die Ansichten
 - **Die Ansichten:** Die Farben der unsichtbaren Ansichten sind übersetzt. Sie zeigen Unsichtbares in Farben, die wir sehen können, hell heisst „viel von diesem Licht“. Aus Richtung Zentrum kommt im sichtbaren Licht nur etwa ein Billionstel des Lichts durch den Staub. Die ersten Radiowellen aus der Milchstrasse fing Karl Jansky Anfang der 1930er-Jahre auf, eigentlich auf der Suche nach Störungen im Telefonfunk.
 - **Quellen:** die Himmelsdurchmusterungen unter jedem Bild.
 
-## Zwei Fassungen: Hauptreise und freies Erkunden
+## Umfang
 
-| Fassung | Ansichten | Ende |
-| --- | --- | --- |
-| Freies Erkunden | alle fünf | „Wie genau weiss man das?“, zurück über „Zurück zum Himmel“ |
-| Hauptreise | drei: Sichtbar, Nahes Infrarot, Radio | *„Und alles, was du hier siehst, ist alt. Licht braucht Zeit.“* und „Weiter“ |
+- **Ansichten:** alle fünf
+- **Ende:** „Wie genau weiss man das?“, zurück über „Zurück zum Himmel“
 
-Die Hauptreise dauert ca. 1–2 Minuten. Ihr letzter Satz leitet zu Licht als Zeitmaschine (D) über. „Weiter“ meldet der Hauptreise nur, dass dieser Teil fertig ist. Das Modul gilt als erkundet, sobald eine zweite Ansicht gewählt wurde.
+Das Modul gilt als erkundet, sobald eine zweite Ansicht gewählt wurde.
 
 ## Bild und Stille
 
@@ -114,7 +112,6 @@ Modul E bietet nichts zum Teilen an. Die frühere Bildkarte *„Was mein Auge ni
 **Offene Fragen**
 
 - [x] **Bildrechte:** Gaia (sichtbar, NOIRLab, CC BY-SA 3.0 IGO), 2MASS (nahes Infrarot, NOIRLab, CC BY 4.0), IRIS 100 µm (fernes Infrarot, gemeinfrei), Haslam 408 MHz (Radio, frei für nicht-kommerzielle Bildung), Fermi-Blasen nach Finkbeiner et al. (Gamma, gemeinfrei) (1. Dez 2026).
-- [ ] **Hauptreise:** Reichen drei Ansichten, oder gehört Gamma wegen der Blasen auch hinein?
 - [ ] **Nachtmodus:** Genügt das rot getönte Helligkeitsbild, oder braucht es einen Hinweis, dass die Farben fehlen?
 
 **Zahlen für die Fachprüfung**
@@ -138,7 +135,7 @@ Modul E bietet nichts zum Teilen an. Die frühere Bildkarte *„Was mein Auge ni
 
 Module A shows how large the Milky Way is, Module B how long the way there would be. Module E shows how little of it we see. Dust hides the centre, and our eye knows only a narrow slice of the light. With other eyes the familiar band turns into something completely different.
 
-- **Place in the main journey:** Act 3 "Wondering", after travelling at the speed of light (B) and before light as a time machine (D).
+- **Place in the journey:** card 5 of 6 in the tutorial through the modules, with a short description, pictures from the module and "Eintauchen" (see the concept "The journey").
 - **Place on the home screen:** the fifth and last star along the band, after "Time machine". Its line in the preview reads: *"What lies behind the dust."*
 - **Entries from other modules:** from Module A, stage "The whole Milky Way", via "What does the dust hide?" (opens the section "One band, many lights"). No links lead from here to other modules.
 - **Learning goal:** after the module, users can repeat a sentence like: "My eye sees only a small part of the light. In infrared you can see through the dust to the centre."
@@ -164,7 +161,7 @@ Like Modules C and D, the module is a single page with an opening and one sectio
 
 - **Title:** The unseen
 - **Sentence, large:** *"Your eye sees only one colour of the sky. Here are the others."*
-- **Explanation** (three short paragraphs in free exploration, two sentences in the main journey):
+- **Explanation** in three short paragraphs:
   1. **Light comes in many lengths, the eye sees little of it:** light is a wave, from radio waves kilometres long to gamma rays shorter than the nucleus of an atom. The eye sees only a narrow strip of it, from violet to red.
   2. **The problem:** the sky looks different in every kind of light: cold dust where stars are born gives off heat, fast particles broadcast radio waves, the galaxy's most violent outbursts send out gamma rays. The centre of the Milky Way even hides from the eye entirely behind dust.
   3. **Lead-in:** what you see at night is only one view of many. Further down you can switch between five of them.
@@ -182,7 +179,7 @@ A wide panorama of the whole band, as known from a dark night. Below it a slider
 | Radio | a smooth band, a huge arc reaching upwards, the centre brightest | *"Fast particles in the galaxy's magnetic fields. And in the middle of it, something that broadcasts."* | Electrons, almost as fast as light, send out radio waves in the magnetic fields of the Milky Way. The huge arc is what is left of old star explosions. In the bright centre lies Sagittarius A*. |
 | Gamma | two huge bubbles above and below the disc | *"Traces of an outburst from the centre, larger than half the Milky Way."* | The bubbles were only discovered in 2010. Where exactly they come from is still being researched. |
 
-**Seeing and learning.** In free exploration, two short parts stand below each view's sentence instead of the explanation: *"What you see"* (compared with the eye) and *"What only this light reveals"* (for "Visible": *"Where your eye reaches its limit"*). The main journey keeps the short explanation from the table. On switching, only the sentence is read out.
+**Seeing and learning.** Two short parts stand below each view's sentence instead of the explanation from the table: *"What you see"* (compared with the eye) and *"What only this light reveals"* (for "Visible": *"Where your eye reaches its limit"*). On switching, only the sentence is read out.
 
 | View | What you see | What only this light reveals |
 | --- | --- | --- |
@@ -203,14 +200,12 @@ A single "How do we know this?" at the end of the page explains the views:
 - **The views:** the colours of the unseen views are translated. They show the unseen in colours we can see; bright means "a lot of this light". From the direction of the centre, only about a trillionth of the visible light gets through the dust. Karl Jansky caught the first radio waves from the Milky Way in the early 1930s, while actually looking for interference in radio telephony.
 - **Sources:** the sky surveys below each picture.
 
-## Two versions: main journey and free exploration
+## Scope
 
-| Version | Views | End |
-| --- | --- | --- |
-| Free exploration | all five | "How do we know this?", back via "Back to the sky" |
-| Main journey | three: visible, near infrared, radio | *"And everything you see here is old. Light takes time."* and "Continue" |
+- **Views:** all five
+- **End:** "How do we know this?", back via "Back to the sky"
 
-The main journey takes about 1–2 minutes. Its last sentence leads over to light as a time machine (D). "Continue" only tells the main journey that this part is finished. The module counts as explored as soon as a second view has been chosen.
+The module counts as explored as soon as a second view has been chosen.
 
 ## Picture and silence
 
@@ -244,7 +239,6 @@ Module E offers nothing to share. The former picture card *"What my eye does not
 **Open questions**
 
 - [x] **Picture rights:** Gaia (visible, NOIRLab, CC BY-SA 3.0 IGO), 2MASS (near infrared, NOIRLab, CC BY 4.0), IRIS 100 µm (far infrared, public domain), Haslam 408 MHz (radio, free for non-commercial education), Fermi bubbles after Finkbeiner et al. (gamma, public domain) (1 Dec 2026).
-- [ ] **Main journey:** are three views enough, or does gamma belong in it too because of the bubbles?
 - [ ] **Night mode:** is the red-tinted brightness picture enough, or is a note needed that the colours are missing?
 
 **Numbers for the subject review**

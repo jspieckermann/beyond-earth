@@ -184,8 +184,6 @@ export const STAGE_OFFSETS = STAGES.map((s) => s.earthOffset);
 
 /** The way-home line shown when arriving back at the Earth. */
 export const HOME_LINE = '„All das. Und mittendrin: wir.“';
-/** Hand-over line to Modul B at the end of the main-journey variant. */
-export const HANDOVER_LINE = '„Jetzt fliegst du selbst. So schnell, wie es überhaupt geht.“';
 
 /** The stages with their texts in a language. */
 export const stages = perLanguage((lang): readonly Stage[] =>
@@ -199,4 +197,4 @@ export const stages = perLanguage((lang): readonly Stage[] =>
 );
 
 /** The way-home line and the hand-over line in a language. */
-export const journeyLines = (lang: Lang) => (lang === 'de' ? { home: HOME_LINE, handover: HANDOVER_LINE } : LINES_EN);
+export const journeyLines = (lang: Lang) => (lang === 'de' ? { home: HOME_LINE } : LINES_EN);

@@ -95,17 +95,6 @@ describe('TheUnseen', { timeout: 30_000 }, () => {
     expect(hrefs.every((h) => h === '/')).toBe(true);
   });
 
-  it('runs a short main-journey variant, ending with "Weiter"', async () => {
-    await render({ variant: 'hauptreise' });
-    expect(ticks()).toEqual(['Sichtbar', 'Nahes Infrarot', 'Radio']);
-    expect(el.querySelector('.stages')).toBeNull();
-    expect(button('Bild teilen')).toBeUndefined();
-    expect(text()).toContain('„Und alles, was du hier siehst, ist alt. Licht braucht Zeit.“');
-    const done = vi.fn();
-    fixture.componentInstance.completed.subscribe(done);
-    button('Weiter').click();
-    expect(done).toHaveBeenCalledTimes(1);
-  });
 
   it('offers no "Bild teilen"', async () => {
     await render();

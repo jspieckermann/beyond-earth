@@ -18,18 +18,11 @@
       <section class="step" aria-labelledby="step-goal">
         <h2 id="step-goal">{{ t().page.goal }}</h2>
         @let d = destination();
-        @if (explore()) {
-          <button type="button" class="goal" aria-haspopup="dialog" (click)="pickerOpen.set(true)">
-            <span class="goal-name">{{ d.name }}</span>
-            <span class="goal-distance">{{ d.distanceLabel }}</span>
-            <span class="goal-change">{{ t().page.changeGoal }}</span>
-          </button>
-        } @else {
-          <p class="goal">
-            <span class="goal-name">{{ d.name }}</span>
-            <span class="goal-distance">{{ d.distanceLabel }}</span>
-          </p>
-        }
+        <button type="button" class="goal" aria-haspopup="dialog" (click)="pickerOpen.set(true)">
+          <span class="goal-name">{{ d.name }}</span>
+          <span class="goal-distance">{{ d.distanceLabel }}</span>
+          <span class="goal-change">{{ t().page.changeGoal }}</span>
+        </button>
         @if (d.closestApproach) {
           <p class="note">{{ t().page.closest(d.name) }}</p>
         }
@@ -37,23 +30,15 @@
 
       <section class="step" aria-labelledby="step-speed">
         <h2 id="step-speed">{{ t().page.speed }}</h2>
-        @if (explore()) {
-          <app-speed-control [(beta)]="beta" (committed)="settle()" />
-        } @else {
-          <p class="fixed-speed"><span class="number">{{ percent() }}</span> % {{ t().page.ofLight }}</p>
-        }
+        <app-speed-control [(beta)]="beta" (committed)="settle()" />
       </section>
     </div>
 
     <section class="step arrival" aria-labelledby="step-arrival">
       <h2 id="step-arrival">{{ t().page.arrival }}</h2>
-      <app-arrival [result]="result()" [shareable]="explore()" (share)="openShare()" />
+      <app-arrival [result]="result()" [shareable]="true" (share)="openShare()" />
       <div class="actions">
-        @if (explore()) {
-          <button #factsButton type="button" class="link" (click)="factsOpen.set(true)">{{ common().facts.title }}</button>
-        } @else {
-          <button type="button" class="primary" (click)="next()">{{ t().page.next }}</button>
-        }
+        <button #factsButton type="button" class="link" (click)="factsOpen.set(true)">{{ common().facts.title }}</button>
       </div>
     </section>
   </div>

@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { BodyId } from '../../data/planets';
 import { JourneyUi } from '../../journey-ui';
 
@@ -86,17 +86,10 @@ export const STAR_TARGETS: readonly Target[] = [
         [style.box-shadow]="'0 0 ' + d.glow"></span>
     }
     @for (t of targets; track t.id) {
-      @if (explore()) {
-        <button type="button" class="hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName(t.id))" (click)="select(t.id)"
-          [style.left.px]="t.box.left" [style.top.px]="t.box.top" [style.width.px]="t.box.width" [style.height.px]="t.box.height">
-          <span class="lbl" [class.big]="t.big" aria-hidden="true" [style]="t.labelStyle">{{ label(t) }}</span>
-        </button>
-      } @else {
-        <span class="hit static" aria-hidden="true"
-          [style.left.px]="t.box.left" [style.top.px]="t.box.top" [style.width.px]="t.box.width" [style.height.px]="t.box.height">
-          <span class="lbl" [class.big]="t.big" [style]="t.labelStyle">{{ label(t) }}</span>
-        </span>
-      }
+      <button type="button" class="hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName(t.id))" (click)="select(t.id)"
+        [style.left.px]="t.box.left" [style.top.px]="t.box.top" [style.width.px]="t.box.width" [style.height.px]="t.box.height">
+        <span class="lbl" [class.big]="t.big" aria-hidden="true" [style]="t.labelStyle">{{ label(t) }}</span>
+      </button>
     }
   `,
   styles: `
@@ -122,7 +115,6 @@ export class StarSystemLayer {
   }
 
   protected readonly ui = inject(JourneyUi);
-  protected readonly explore = computed(() => this.ui.variant() === 'freies-erkunden');
   protected readonly sun = STAR_SUN;
   protected readonly ring = 5 * UNITS_PER_LIGHT_YEAR;
   protected readonly dots = DOTS;

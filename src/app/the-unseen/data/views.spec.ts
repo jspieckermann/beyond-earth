@@ -1,5 +1,5 @@
 import { catalogProblems } from '../../core/catalog-check';
-import { MAIN_JOURNEY_VIEWS, VIEWS, VIEW_IDS, findView } from './views';
+import { VIEWS, VIEW_IDS, findView } from './views';
 import { UNSEEN_TEXT } from '../i18n';
 
 describe('Modul E views and texts', () => {
@@ -7,13 +7,12 @@ describe('Modul E views and texts', () => {
     expect(VIEWS.de.map((v) => v.id)).toEqual([...VIEW_IDS]);
     expect(VIEWS.en.map((v) => v.id)).toEqual([...VIEW_IDS]);
     expect(VIEWS.de.map((v) => v.name)).toEqual(['Sichtbar', 'Nahes Infrarot', 'Fernes Infrarot', 'Radio', 'Gamma']);
-    expect(MAIN_JOURNEY_VIEWS).toEqual(['sichtbar', 'nah-ir', 'radio']);
   });
 
   it('gives every view all its texts, and each picture its own alternative text', () => {
     for (const lang of ['de', 'en'] as const) {
       for (const v of VIEWS[lang]) {
-        for (const text of [v.name, v.line, v.explanation, v.seen, v.learned, v.alt]) {
+        for (const text of [v.name, v.line, v.seen, v.learned, v.alt]) {
           expect(text.trim(), `${lang} ${v.id}`).not.toBe('');
         }
         // Short enough to read at a glance: at most three sentences each.

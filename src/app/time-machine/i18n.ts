@@ -10,13 +10,9 @@ const de = {
     'Licht ist schnell, aber es braucht Zeit für seinen Weg. Vom Mond bis zu dir ist es gut eine Sekunde unterwegs, von den Sternen Jahre, Jahrhunderte oder noch viel länger. Das Licht, das jetzt in deinem Auge ankommt, ist also schon vor langer Zeit losgeflogen.',
   aha2:
     'Es ist wie bei einem Brief, der lange unterwegs war: Er erzählt, wie es beim Absender war, als er ihn abgeschickt hat. Jeder Blick zu den Sternen ist ein Blick in die Vergangenheit.',
-  ahaCompact:
-    'Licht braucht Zeit für seinen Weg: vom Mond gut eine Sekunde, von den Sternen Jahre bis Jahrtausende. Wie ein Brief, der lange unterwegs war, erzählt es, wie es dort war, als es losflog. Jeder Blick zu den Sternen ist ein Blick in die Vergangenheit.',
   parts: { geburtsstern: 'Dein Geburtsstern', leiste: 'Die Lichtleiste' },
   ladderIntro: 'Je weiter du scrollst, desto älter ist das Licht.',
   closingExplore: '„Weiter zurück kann niemand sehen.“',
-  closingMain: '„Und manches Licht kommt nie bei uns an. Der Staub schluckt es.“',
-  next: 'Weiter',
   birth: {
     kicker: 'Dein Geburtsstern',
     distance: (ly: string, constellation: string) => `${ly} Lichtjahre entfernt · im Sternbild ${constellation}`,
@@ -28,7 +24,6 @@ const de = {
     label: 'Dein Geburtsjahr',
     forget: 'Vergessen',
     find: 'Stern finden',
-    skip: 'Überspringen',
     error: (max: number) => `Bitte ein Jahr zwischen 1900 und ${max}.`,
     note: 'Dein Geburtsjahr bleibt auf diesem Gerät.',
     share: 'Bild teilen',
@@ -93,13 +88,9 @@ const en: TimeMachineTexts = {
     'Light is fast, but its journey takes time. From the Moon to you it travels for just over a second, from the stars for years, centuries or much longer still. So the light arriving in your eye right now set off a long time ago.',
   aha2:
     'It is like a letter that was a long time on its way: it tells you how things were with the sender when it was sent. Every look at the stars is a look into the past.',
-  ahaCompact:
-    'Light’s journey takes time: just over a second from the Moon, years to millennia from the stars. Like a letter that was a long time on its way, it tells you how things were there when it set off. Every look at the stars is a look into the past.',
   parts: { geburtsstern: 'Your birth star', leiste: 'The ladder of light' },
   ladderIntro: 'The further you scroll, the older the light.',
   closingExplore: '“No one can see further back.”',
-  closingMain: '“And some light never reaches us. The dust swallows it.”',
-  next: 'Continue',
   birth: {
     kicker: 'Your birth star',
     distance: (ly: string, constellation: string) => `${ly} light-years away · in the constellation ${constellation}`,
@@ -111,7 +102,6 @@ const en: TimeMachineTexts = {
     label: 'Your year of birth',
     forget: 'Forget',
     find: 'Find my star',
-    skip: 'Skip',
     error: (max: number) => `Please enter a year between 1900 and ${max}.`,
     note: 'Your year of birth stays on this device.',
     share: 'Share a picture',

@@ -13,14 +13,13 @@ describe('PlacePicker', () => {
   let geolocate: ReturnType<typeof vi.fn>;
   let picked: PickedPlace[];
 
-  async function render(options: { result?: () => Promise<{ lat: number; lon: number }>; selected?: StoredPlace; skippable?: boolean } = {}) {
+  async function render(options: { result?: () => Promise<{ lat: number; lon: number }>; selected?: StoredPlace } = {}) {
     geolocate = vi.fn(options.result ?? (() => Promise.resolve({ lat: 53.5512, lon: 9.9937 })));
     picked = [];
     TestBed.configureTestingModule({ providers: [{ provide: GEOLOCATE, useValue: geolocate }] });
     await TestBed.inject(PlaceListLoader).load();
     fixture = TestBed.createComponent(PlacePicker);
     fixture.componentRef.setInput('selected', options.selected ?? null);
-    fixture.componentRef.setInput('skippable', options.skippable ?? false);
     fixture.componentInstance.picked.subscribe((p) => picked.push(p));
     el = fixture.nativeElement as HTMLElement;
     document.body.append(el);
@@ -172,17 +171,6 @@ describe('PlacePicker', () => {
     expect(picked).toHaveLength(0);
   });
 
-  it('offers „Überspringen“ only when asked to', async () => {
-    await render();
-    expect(button('Überspringen')).toBeUndefined();
-    el.remove();
-    TestBed.resetTestingModule();
-    await render({ skippable: true });
-    let skipped = false;
-    fixture.componentInstance.skipped.subscribe(() => (skipped = true));
-    button('Überspringen').click();
-    expect(skipped).toBe(true);
-  });
 });
 
 describe('DarknessChoice', () => {

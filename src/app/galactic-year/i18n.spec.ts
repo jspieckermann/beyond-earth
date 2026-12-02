@@ -37,10 +37,9 @@ describe('Modul C in English', () => {
   });
 
   it('gives the facts in English, without a branch', () => {
-    expect(factsFor('runde', true, 'en').branches ?? []).toEqual([]);
-    expect(factsFor('runde', false, 'en').branches).toEqual([]);
-    expect(factsFor('zurueck', true, 'en').sources[0].kind).toBe('Picture (reconstruction)');
-    expect(factsFor('zurueck', true, 'en').sources[0].source).toContain('Public domain');
+    expect(factsFor('runde', 'en').branches ?? []).toEqual([]);
+    expect(factsFor('zurueck', 'en').sources[0].kind).toBe('Picture (reconstruction)');
+    expect(factsFor('zurueck', 'en').sources[0].source).toContain('Public domain');
   });
 
   describe('the page', { timeout: 30_000 }, () => {

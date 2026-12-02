@@ -11,32 +11,21 @@
 
   <div class="entry">
     <p class="lead">{{ t().lead }}</p>
-    @if (explore()) {
-      <p class="aha">{{ t().aha1 }}</p>
-      <p class="aha">{{ t().aha2 }}</p>
-    } @else {
-      <p class="aha">{{ t().ahaCompact }}</p>
-    }
+    <p class="aha">{{ t().aha1 }}</p>
+    <p class="aha">{{ t().aha2 }}</p>
   </div>
 
   <div class="body">
     <section #birthPart class="birth" aria-labelledby="part-geburtsstern" data-part="geburtsstern">
       <h2 id="part-geburtsstern">{{ t().parts.geburtsstern }}</h2>
-      <app-birth-star [compact]="!explore()" (found)="found()" (share)="openShare()" (facts)="factsOpen.set(true)" />
+      <app-birth-star (found)="found()" (share)="openShare()" (facts)="factsOpen.set(true)" />
     </section>
 
     <section class="ladder" aria-labelledby="part-leiste" data-part="leiste">
       <h2 id="part-leiste">{{ t().parts.leiste }}</h2>
       <p class="aha intro">{{ t().ladderIntro }}</p>
       <app-light-ladder [rows]="rows()" (lifeLinePassed)="lifeLinePassed()" (andromedaSeen)="andromedaSeen()" />
-      @if (explore()) {
-        <p class="line closing">{{ t().closingExplore }}</p>
-      } @else {
-        <div class="end">
-          <p class="line closing">{{ t().closingMain }}</p>
-          <button type="button" class="primary" (click)="finish()">{{ t().next }}</button>
-        </div>
-      }
+      <p class="line closing">{{ t().closingExplore }}</p>
     </section>
   </div>
 </div>

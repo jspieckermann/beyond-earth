@@ -313,15 +313,6 @@ In free exploration the module SHALL offer these optional branches, each leading
 - **WHEN** the view rests at "Die ganze Milchstrasse" and the user activates "Was verbirgt der Staub?" in its fact sheet
 - **THEN** Modul E "Das Unsichtbare" opens at „Ein Band, viele Lichter“
 
-### Requirement: Two variants
-The module SHALL support two variants with the same seven stages:
-- **Freies Erkunden** (used at the module address): close-ups, moons, age, branches and the end paths are offered, and the fact control is visible at every stage.
-- **Hauptreise** (for embedding in the later guided journey): no close-ups, moons or branches. The fact control is collapsed to a small icon but still reachable. At the end it offers "Weiter", which signals completion to the embedding journey together with the line „Jetzt fliegst du selbst. So schnell, wie es überhaupt geht.“
-
-#### Scenario: Main-journey variant
-- **WHEN** the module runs in the main-journey variant and the view rests at "Das Sonnensystem"
-- **THEN** the planets cannot be selected and no branches are shown
-
 ### Requirement: No sound
 The module SHALL NOT play any sound and SHALL NOT read any text aloud. It SHALL offer no sound or narration controls.
 

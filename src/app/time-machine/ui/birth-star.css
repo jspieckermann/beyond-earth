@@ -42,15 +42,10 @@ p {
   color: var(--color-ink);
 }
 
-.aha,
-.plain {
+.aha {
   font-size: 15px;
   line-height: 1.55;
   color: var(--color-ink-soft);
-}
-
-.plain {
-  color: var(--color-ink);
 }
 
 .aside {
@@ -64,36 +59,6 @@ p {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-ink-muted);
-}
-
-.card .kicker {
-  color: var(--color-starlight);
-}
-
-.card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px;
-  border: 1px solid var(--color-accent-line);
-  border-radius: var(--radius-box);
-  background: var(--color-accent-wash);
-}
-
-.card > div {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.dot {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  margin: 0 8px;
-  border-radius: 50%;
-  background: var(--color-star-explored);
-  box-shadow: 0 0 16px 6px color-mix(in srgb, var(--color-starlight) 45%, transparent);
 }
 
 .example {
@@ -180,18 +145,5 @@ input[aria-invalid='true'] {
   font: 500 14px var(--font-sans);
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.icon {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: var(--color-ink-soft);
-  display: grid;
-  place-items: center;
   cursor: pointer;
 }

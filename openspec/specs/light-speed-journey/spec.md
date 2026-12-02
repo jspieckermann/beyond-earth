@@ -135,15 +135,6 @@ A "Bild teilen" control SHALL open the travel card with the current destination,
 - **WHEN** the destination is Proxima Centauri at 1 % and the user activates "Bild teilen"
 - **THEN** the card reads "Nach Proxima Centauri mit 1 % der Lichtgeschwindigkeit: 424 Jahre." and, in a paragraph below, "An Bord vergehen dabei 17 Generationen."
 
-### Requirement: Two variants
-The module SHALL support two variants:
-- **Freies Erkunden** (used at the module address): all destinations, the free speed selection, the fact sheet, the birth-year line and sharing.
-- **Hauptreise** (for embedding in the later guided journey): the destination is fixed to Proxima Centauri, and the user steps with "Weiter" through three speeds, 0,0057 %, 20 % and 99 %, each with its arrival. After the third, "Weiter" signals completion to the embedding journey. There is no destination list, no free slider, no sharing and no birth-year line.
-
-#### Scenario: Main-journey variant
-- **WHEN** the module runs in the main-journey variant
-- **THEN** it shows Proxima Centauri at 0,0057 %, then at 20 %, then at 99 %, each after "Weiter", and then signals completion
-
 ### Requirement: Completion marks the module explored
 Showing a travel result (not "already there" and not "unreachable") SHALL mark the module as explored, so the home screen shows its star in the explored style.
 

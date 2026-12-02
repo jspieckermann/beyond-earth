@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { ActivatedRouteSnapshot, CanActivateFn, ResolveFn, Router, Routes } from '@angular/router';
+import { ActivatedRouteSnapshot, CanActivateFn, ResolveFn, Router, Routes, UrlMatchResult, UrlSegment } from '@angular/router';
 import { COMMON, CommonTexts } from './core/i18n';
 import { PageName } from './core/page-title';
 import { findModuleBySlug, moduleTitle } from './home/data/modules';
@@ -19,6 +19,17 @@ export const modulePageName: ResolveFn<PageName> = (route) => {
   const module = moduleFor(route);
   return module ? moduleTitle(module.id) : () => '';
 };
+
+/**
+ * Matches `/reise` and `/reise/<card>` with one route, so that the tutorial's page stays while its cards change. The card
+ * part is bound to the page's `card` input; unknown cards are sent to `/reise` there.
+ */
+export function journeyMatcher(segments: UrlSegment[]): UrlMatchResult | null {
+  if (segments[0]?.path !== 'reise' || segments.length > 2) {
+    return null;
+  }
+  return { consumed: segments, posParams: segments[1] ? { card: segments[1] } : {} };
+}
 
 function placeholderRoute(path: string, pageName: PageName) {
   return { path, data: { pageName }, loadComponent: loadPlaceholder };
@@ -57,7 +68,11 @@ export const routes: Routes = [
     resolve: { pageName: modulePageName },
     loadComponent: loadPlaceholder,
   },
-  placeholderRoute('reise', common('journey')),
+  {
+    matcher: journeyMatcher,
+    data: { pageName: common('journey') },
+    loadComponent: () => import('./the-journey/the-journey-page').then((m) => m.TheJourneyPage),
+  },
   {
     path: 'heute-nacht',
     data: { pageName: common('tonight') },

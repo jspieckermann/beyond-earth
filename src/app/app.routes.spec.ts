@@ -10,6 +10,7 @@ import { GalacticYearPage } from './galactic-year/galactic-year-page';
 import { HomePage } from './home/home-page';
 import { LightSpeedPage } from './light-speed-journey/light-speed-page';
 import { OutwardJourneyPage } from './outward-journey/outward-journey-page';
+import { TheJourneyPage } from './the-journey/the-journey-page';
 import { TheUnseenPage } from './the-unseen/the-unseen-page';
 import { PlaceholderPage } from './placeholder/placeholder-page';
 import { SettingsPage } from './settings/settings-page';
@@ -32,16 +33,21 @@ describe('routes', { timeout: 30_000 }, () => {
     expect(title()).toBe('Die Milchstrasse erleben');
   });
 
-  for (const [path, name] of [
-    ['/reise', 'Die Reise'],
-    ['/meine-sterne', 'Meine Sterne'],
-  ]) {
+  for (const [path, name] of [['/meine-sterne', 'Meine Sterne']]) {
     it(`shows a placeholder for ${path}`, async () => {
       expect(await harness.navigateByUrl(path)).toBeInstanceOf(PlaceholderPage);
       expect(heading()).toBe(name);
       expect(title()).toBe(`${name} · Die Milchstrasse erleben`);
     });
   }
+
+  it('opens the tutorial at card 1, and sends an unknown card there', async () => {
+    expect(await harness.navigateByUrl('/reise')).toBeInstanceOf(TheJourneyPage);
+    expect(title()).toBe('Die Reise · Die Milchstrasse erleben');
+    expect(heading()).toBe('Die Reise nach draussen');
+    expect(await harness.navigateByUrl('/reise/zeitmaschine')).toBeInstanceOf(TheJourneyPage);
+    expect(heading()).toBe('Licht als Zeitmaschine');
+  });
 
   it('opens the settings', async () => {
     expect(await harness.navigateByUrl('/einstellungen')).toBeInstanceOf(SettingsPage);

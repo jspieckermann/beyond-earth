@@ -234,13 +234,6 @@ For a place outside 45° to 56° North, at any longitude, the page SHALL still s
 - **WHEN** the chosen place is Montreal
 - **THEN** expanded cards show the steps „So findest du es“, with times in the local time of Montreal
 
-### Requirement: Two variants
-The page SHALL exist in the free variant at its address and as an embeddable short variant for the guided journey's act 6 „Rausgehen“. The short variant SHALL show the closing line „Und all das kannst du sehen. Heute Nacht, über dir.“, the place (with a „Überspringen“ control while no place is chosen), then only the conditions, the summary sentence and the first three visible objects as collapsed cards, without the moment choice, and end with „Die Reise endet hier. Die Milchstrasse nicht.“ and a control that reports completion. Without a place it SHALL show „Such dir heute Nacht einen dunklen Platz, weg von Strassenlaternen, und schau nach oben.“
-
-#### Scenario: Skip the place in the journey
-- **WHEN** the short variant is shown and the user activates „Überspringen“
-- **THEN** the sentence about finding a dark place is shown, followed by the closing line and the completion control
-
 ### Requirement: Privacy
 The feature SHALL NOT send the place, the darkness level or any identifier anywhere; all calculations, the place list and the pictures SHALL work on the device without network requests beyond loading the app's own files. The device location SHALL only be requested after an explicit activation of „Meinen Standort verwenden“ and SHALL be stored only rounded. The page SHALL work offline once the app and its pictures are loaded.
 

@@ -75,7 +75,7 @@ const ARROW = directionArrow();
 export class GalaxyView {
   /** Rounds turned back (0 = today). */
   readonly rounds = input(0);
-  /** The furthest the Sun can be turned back in this variant. */
+  /** The furthest the Sun can be turned back. */
   readonly limit = input(20);
   readonly alt = input.required<string>();
   readonly sunLabel = input('Erde');

@@ -24,7 +24,7 @@ test.describe('home screen quality', () => {
   });
 
   test('placeholder pages have no axe violations', async ({ page }) => {
-    await page.goto('/reise');
+    await page.goto('/meine-sterne');
     await page.getByRole('heading', { level: 1 }).waitFor();
     expect(await axe(page)).toEqual([]);
   });

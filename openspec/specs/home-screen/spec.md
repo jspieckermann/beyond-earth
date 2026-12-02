@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The home screen is the calm, night-sky start page for returning users of "Die Milchstrasse erleben". From here they freely explore the five experience modules, repeat the guided journey, see what the real sky offers tonight, and reach their saved personal moments.
+The home screen is the calm, night-sky start page for returning users of "Die Milchstrasse erleben". From here they freely explore the five experience modules, take the short tutorial "Die Reise" through them, see what the real sky offers tonight, and reach their saved personal moments.
 
 ## Requirements
 
@@ -146,11 +146,15 @@ The home screen SHALL show a "Heute Nacht" card above the bottom actions. When a
 - **WHEN** the user activates the card
 - **THEN** the Heute-Nacht page is shown
 ### Requirement: Journey entry
-The home screen SHALL offer a "Die Reise" action that leads to the guided journey destination.
+The home screen SHALL offer a "Die Reise" action that leads to the first card of the tutorial "Die Reise" (see the the-journey capability). The action SHALL always carry this name and look like the other actions. The home screen SHALL stay the start page: the tutorial SHALL NOT open by itself, also not on the first visit.
 
 #### Scenario: Repeat the journey
 - **WHEN** the user activates "Die Reise"
-- **THEN** the guided journey destination is shown
+- **THEN** card 1 of the tutorial, the card of Modul A, is shown
+
+#### Scenario: First visit
+- **WHEN** the application is opened for the first time
+- **THEN** the home screen is shown, not the tutorial
 
 ### Requirement: Meine Sterne entry
 The home screen SHALL show a "Meine Sterne" action with the number of saved moments only when at least one moment is saved. Activating it SHALL lead to the "Meine Sterne" destination. When it is hidden, "Die Reise" SHALL use the full width of the action row.
@@ -165,11 +169,11 @@ The home screen SHALL show a "Meine Sterne" action with the number of saved mome
 - **THEN** "Meine Sterne" is not shown and "Die Reise" spans the action row
 
 ### Requirement: Placeholder destinations
-Until the linked features exist, every destination reachable from the home screen (the journey, Meine Sterne) SHALL show a calm placeholder page naming the destination and offering a way back to the home screen. A destination whose feature exists SHALL open that feature instead. All five modules (Modul A "Die Reise nach draussen", Modul B "Reisen mit Lichtgeschwindigkeit", Modul C "Das galaktische Jahr", Modul D "Licht als Zeitmaschine", Modul E "Das Unsichtbare") and "Heute Nacht" SHALL open their experiences, and the settings control SHALL open the settings page with the switches for night mode and vibration. The addresses of the removed modules "Die Sandkorn-Welt" and "Sterne zählen" SHALL lead back to the home screen like any unknown module address.
+Until the linked features exist, every destination reachable from the home screen (Meine Sterne) SHALL show a calm placeholder page naming the destination and offering a way back to the home screen. A destination whose feature exists SHALL open that feature instead. All five modules (Modul A "Die Reise nach draussen", Modul B "Reisen mit Lichtgeschwindigkeit", Modul C "Das galaktische Jahr", Modul D "Licht als Zeitmaschine", Modul E "Das Unsichtbare") , "Heute Nacht" and the tutorial "Die Reise" SHALL open their experiences, and the settings control SHALL open the settings page with the switches for night mode and vibration. The addresses of the removed modules "Die Sandkorn-Welt" and "Sterne zählen" SHALL lead back to the home screen like any unknown module address.
 
 #### Scenario: Visit a placeholder and return
-- **WHEN** the user activates "Die Reise"
-- **THEN** a page titled "Die Reise" with a note that it is coming soon is shown
+- **WHEN** the user opens the "Meine Sterne" destination
+- **THEN** a page titled "Meine Sterne" with a note that it is coming soon is shown
 - **AND** activating its back link returns to the home screen
 
 #### Scenario: Modul A is no longer a placeholder
@@ -195,6 +199,10 @@ Until the linked features exist, every destination reachable from the home scree
 #### Scenario: Heute Nacht is no longer a placeholder
 - **WHEN** the user activates the Heute-Nacht card
 - **THEN** the Heute-Nacht page opens instead of a placeholder page
+
+#### Scenario: The journey is no longer a placeholder
+- **WHEN** the user activates "Die Reise"
+- **THEN** card 1 of the tutorial opens instead of a placeholder page
 
 #### Scenario: Settings are no longer a placeholder
 - **WHEN** the user activates the settings control

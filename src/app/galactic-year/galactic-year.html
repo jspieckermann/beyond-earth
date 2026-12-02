@@ -84,12 +84,6 @@
       </div>
     </section>
 
-    @if (!explore()) {
-      <div class="end">
-        <p class="line closing">{{ t().closing }}</p>
-        <button type="button" class="primary" (click)="finish()">{{ t().next }}</button>
-      </div>
-    }
   </div>
 
   <p class="sr-only" aria-live="polite">{{ announcement() }}</p>

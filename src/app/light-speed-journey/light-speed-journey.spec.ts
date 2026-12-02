@@ -224,23 +224,4 @@ describe('LightSpeedJourney', { timeout: 30_000 }, () => {
     expect(el.querySelector('app-journey-line')).toBeNull();
   });
 
-  it('steps through three speeds in the main-journey variant and then completes', async () => {
-    await render({ variant: 'hauptreise', destinationId: 'andromeda' });
-    const completed = vi.fn();
-    fixture.componentInstance.completed.subscribe(completed);
-    expect(el.querySelector('.goal-name')?.textContent).toBe('Proxima Centauri');
-    expect(slider()).toBeNull();
-    expect(button('Ziel ändern')).toBeUndefined();
-    expect(button('Bild teilen')).toBeUndefined();
-    expect(text()).toContain('0,0057 % der Lichtgeschwindigkeit');
-    button('Weiter').click();
-    await fixture.whenStable();
-    expect(text()).toContain('20 % der Lichtgeschwindigkeit');
-    button('Weiter').click();
-    await fixture.whenStable();
-    expect(text()).toContain('99 % der Lichtgeschwindigkeit');
-    expect(completed).not.toHaveBeenCalled();
-    button('Weiter').click();
-    expect(completed).toHaveBeenCalledTimes(1);
-  });
 });

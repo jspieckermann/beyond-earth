@@ -2,7 +2,7 @@
 
 ## About the project
 
-Beyond Earth is a web app that lets laypeople feel the scale of our galaxy instead of just looking at it, from a zoom out to the edge of the universe and journeys at light speed and the history of the Earth told in rounds around the galaxy to their own birth star, whose light set off the year they were born, and then sends them outside: Heute Nacht shows what they can see tonight from their own place with the naked eye. Above all, the project evaluates the AI-assisted interplay of vision, rough concept, detailed concept and spec-driven design.
+Beyond Earth is a web app that lets laypeople feel the scale of our galaxy instead of just looking at it, from a zoom out to the edge of the universe and journeys at light speed and the history of the Earth told in rounds around the galaxy to their own birth star, whose light set off the year they were born, and then sends t  hem outside: Heute Nacht shows what they can see tonight from their own place with the naked eye. Above all, the project evaluates the AI-assisted interplay of vision, rough concept, detailed concept and spec-driven design.
 
 ### Languages
 
@@ -20,6 +20,7 @@ Each concept is written in German and English in the same file: the German text 
 - [Module D: Light as a time machine](concepts/Module%20D%20Light%20as%20a%20Time%20Machine.md): detailed concept of the birth star and the light ladder from the Moon to the oldest light
 - [Module E: The unseen](concepts/Module%20E%20The%20Unseen.md): detailed concept of the Milky Way in five kinds of light
 - [Tonight](concepts/Tonight.md): detailed concept of what can be seen tonight with the naked eye, and how to find it
+- [The journey](concepts/The%20Journey.md): detailed concept of the tutorial through the modules
 
 The specifications derived from them live in [openspec/specs](openspec/specs), the archived changes in [openspec/changes/archive](openspec/changes/archive).
 
@@ -32,6 +33,16 @@ The modules are stars along the band of the Milky Way. Selecting a star opens a 
 | Desktop | Phone, with a module preview |
 | --- | --- |
 | ![Home screen on a desktop](docs/screenshots/home-desktop.jpg) | ![Home screen on a phone with the preview of "Reisen mit Lichtgeschwindigkeit"](docs/screenshots/home-preview-phone.jpg) |
+
+### Die Reise
+
+"Die Reise" on the home screen is a short tutorial through the modules, at `/reise`. Six cards, each at its own address, starting directly with Modul A: one card per module with its line, two or three sentences on what you do in it, screenshots of the module and „Eintauchen“, and a last card that points to Heute Nacht. „Weiter“ and „Zurück“, the dots at the top, swiping and the arrow keys turn the cards; the browser's back button returns from a module to its card. Nothing moves on by itself and nothing is stored.
+
+The screenshots are real pictures of the app in German and English, for phones and wide screens, and the cards show the set of the current language. They are made with fixed example data by `scripts/build-journey-shots.mjs` against a running dev server (`node scripts/build-journey-shots.mjs --url http://localhost:4200`, or `--only <ids>` for single pictures) and committed under `public/the-journey/img`. Run it again after a visible change of a module.
+
+| Card 2 on a phone | Card 1 on a desktop |
+| --- | --- |
+| ![The card of "Reisen mit Lichtgeschwindigkeit": label „Modul B · 2 von 6“, the line, the description, „Eintauchen“ and a screenshot of the travel planner](docs/screenshots/reise-karte-phone.jpg) | ![The card of "Die Reise nach draussen" on a desktop: the text on the left, three screenshots of the zoom on the right](docs/screenshots/reise-karte-desktop.jpg) |
 
 ### Modul A: Die Reise nach draussen
 

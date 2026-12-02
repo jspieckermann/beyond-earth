@@ -1,6 +1,6 @@
 import { formatTimeBack } from '../engine/galactic';
 import { SECTIONS, SECTION_FACTS, SECTION_TITLES, factsFor } from './scenes';
-import { STATIONS, isFullRound, stationsFor } from './stations';
+import { STATIONS, isFullRound, stations } from './stations';
 
 describe('stations', () => {
   it('match the station table of the spec', () => {
@@ -54,9 +54,8 @@ describe('stations', () => {
     }
   });
 
-  it('give the main journey today and 1, 2, 3 rounds back', () => {
-    expect(stationsFor(true).map((s) => s.rounds)).toEqual([0, 1, 2, 3]);
-    expect(stationsFor(false)).toBe(STATIONS);
+  it('are all shown in German', () => {
+    expect(stations('de')).toBe(STATIONS);
   });
 
   it('pulse only at whole rounds', () => {
@@ -82,7 +81,6 @@ describe('sections', () => {
   });
 
   it('offer no branch to another module', () => {
-    expect(factsFor('runde', true).branches ?? []).toEqual([]);
-    expect(factsFor('runde', false).branches).toEqual([]);
+    expect(factsFor('runde').branches ?? []).toEqual([]);
   });
 });

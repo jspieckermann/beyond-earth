@@ -11,34 +11,18 @@
 
   <div class="entry">
     <p class="lead">{{ t().lead }}</p>
-    @if (explore()) {
-      @for (paragraph of t().explanation; track $index) {
-        <p class="aha">{{ paragraph }}</p>
-      }
-    } @else {
-      <p class="aha">{{ t().explanationCompact }}</p>
+    @for (paragraph of t().explanation; track $index) {
+      <p class="aha">{{ paragraph }}</p>
     }
   </div>
 
   <section aria-labelledby="part-lichter" data-part="lichter">
     <h2 id="part-lichter" tabindex="-1">{{ t().parts.lichter }}</h2>
-    <app-view-switcher [views]="views()" [(chosen)]="chosen" [detailed]="explore()" />
+    <app-view-switcher [views]="views()" [(chosen)]="chosen" />
   </section>
 
   <div class="end">
-    @if (explore()) {
-      <button type="button" class="facts-opener" (click)="factsOpen.set(true)">{{ common().facts.title }}</button>
-    } @else {
-      <button type="button" class="facts-opener icon-button" [attr.aria-label]="common().facts.title" (click)="factsOpen.set(true)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 11v6" />
-          <path d="M12 7.5v.5" />
-        </svg>
-      </button>
-      <p class="line closing">{{ t().closingMain }}</p>
-      <button type="button" class="primary" (click)="finish()">{{ t().next }}</button>
-    }
+    <button type="button" class="facts-opener" (click)="factsOpen.set(true)">{{ common().facts.title }}</button>
   </div>
 </div>
 

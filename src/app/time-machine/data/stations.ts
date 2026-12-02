@@ -241,8 +241,6 @@ export const STATIONS: readonly Station[] = [
   },
 ];
 
-/** The stations of the main journey, around the birth star (or Arktur). */
-export const MAIN_JOURNEY_STATIONS = ['sonne', 'zentrum', 'andromeda'] as const;
 
 /** The light time of Arktur, used for the reversal. */
 export const ARKTUR_YEARS = 37;

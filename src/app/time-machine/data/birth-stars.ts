@@ -48,7 +48,7 @@ export const BIRTH_STARS: readonly BirthStar[] = [
   { id: 'dubhe', name: 'Dubhe', lightYears: 123, constellation: 'Grosser Wagen', figure: 'grosser-wagen', mag: 1.79, inTonight: true },
 ];
 
-/** The star shown as the example without a birth year, and in the main journey without one. */
+/** The star shown as the example without a birth year. */
 export const EXAMPLE_STAR_ID = 'arktur';
 
 /** The name and constellation of a birth star in one language. */

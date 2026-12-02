@@ -1,5 +1,4 @@
 import { perLanguage } from '../../core/i18n';
-import { Lang } from '../../core/language';
 import { GEO, LandDetail } from './earth-drawings';
 import { STATION_EN } from './stations.en';
 
@@ -25,8 +24,6 @@ export interface Station {
   readonly kind: StationKind;
   /** Rounds back. */
   readonly rounds: number;
-  /** One of the stations of the main journey (today, 1, 2, 3 rounds). */
-  readonly main: boolean;
   /** The event in a few words, shown while the Sun passes by. */
   readonly title: string;
   readonly time: string;
@@ -52,7 +49,6 @@ export const STATIONS: readonly Station[] = [
     id: 'heute',
     kind: 'haupt',
     rounds: 0,
-    main: true,
     title: 'Heute',
     time: 'heute',
     timeLong: 'heute',
@@ -65,7 +61,6 @@ export const STATIONS: readonly Station[] = [
     id: 'vormenschen',
     kind: 'zwischen',
     rounds: 6e6 / R,
-    main: false,
     title: 'Die ersten Vormenschen',
     time: 'vor 6 Mio. Jahren',
     timeLong: 'vor 6 Millionen Jahren',
@@ -78,7 +73,6 @@ export const STATIONS: readonly Station[] = [
     id: 'antarktis-vereist',
     kind: 'zwischen',
     rounds: 34e6 / R,
-    main: false,
     title: 'Die Antarktis vereist',
     time: 'vor 34 Mio. Jahren',
     timeLong: 'vor 34 Millionen Jahren',
@@ -91,7 +85,6 @@ export const STATIONS: readonly Station[] = [
     id: 'dinosaurier-ende',
     kind: 'haupt',
     rounds: 66e6 / R,
-    main: false,
     title: 'Das Ende der Dinosaurier',
     time: 'vor 66 Mio. Jahren',
     timeLong: 'vor 66 Millionen Jahren',
@@ -104,7 +97,6 @@ export const STATIONS: readonly Station[] = [
     id: 'halbe-runde',
     kind: 'haupt',
     rounds: 0.5,
-    main: false,
     title: 'Die ersten Blumen',
     time: 'vor 115 Mio. Jahren',
     timeLong: 'vor 115 Millionen Jahren',
@@ -117,7 +109,6 @@ export const STATIONS: readonly Station[] = [
     id: 'archaeopteryx',
     kind: 'zwischen',
     rounds: 150e6 / R,
-    main: false,
     title: 'Archaeopteryx',
     time: 'vor 150 Mio. Jahren',
     timeLong: 'vor 150 Millionen Jahren',
@@ -130,7 +121,6 @@ export const STATIONS: readonly Station[] = [
     id: 'pangaea-zerbricht',
     kind: 'zwischen',
     rounds: 180e6 / R,
-    main: false,
     title: 'Pangäa zerbricht',
     time: 'vor 180 Mio. Jahren',
     timeLong: 'vor 180 Millionen Jahren',
@@ -143,7 +133,6 @@ export const STATIONS: readonly Station[] = [
     id: 'eine-runde',
     kind: 'haupt',
     rounds: 1,
-    main: true,
     title: 'Pangäa und die ersten Dinosaurier',
     time: 'vor 230 Mio. Jahren',
     timeLong: 'vor 230 Millionen Jahren',
@@ -156,7 +145,6 @@ export const STATIONS: readonly Station[] = [
     id: 'grosses-sterben',
     kind: 'zwischen',
     rounds: 252e6 / R,
-    main: false,
     title: 'Das grosse Sterben',
     time: 'vor 252 Mio. Jahren',
     timeLong: 'vor 252 Millionen Jahren',
@@ -169,7 +157,6 @@ export const STATIONS: readonly Station[] = [
     id: 'kohlewaelder',
     kind: 'zwischen',
     rounds: 300e6 / R,
-    main: false,
     title: 'Die Kohlewälder',
     time: 'vor 300 Mio. Jahren',
     timeLong: 'vor 300 Millionen Jahren',
@@ -182,7 +169,6 @@ export const STATIONS: readonly Station[] = [
     id: 'fische-an-land',
     kind: 'zwischen',
     rounds: 375e6 / R,
-    main: false,
     title: 'Fische gehen an Land',
     time: 'vor 375 Mio. Jahren',
     timeLong: 'vor 375 Millionen Jahren',
@@ -195,7 +181,6 @@ export const STATIONS: readonly Station[] = [
     id: 'ordovizium',
     kind: 'zwischen',
     rounds: 445e6 / R,
-    main: false,
     title: 'Massensterben im Ordovizium',
     time: 'vor 445 Mio. Jahren',
     timeLong: 'vor 445 Millionen Jahren',
@@ -208,7 +193,6 @@ export const STATIONS: readonly Station[] = [
     id: 'zwei-runden',
     kind: 'haupt',
     rounds: 2,
-    main: true,
     title: 'Die ersten Landpflanzen',
     time: 'vor 460 Mio. Jahren',
     timeLong: 'vor 460 Millionen Jahren',
@@ -221,7 +205,6 @@ export const STATIONS: readonly Station[] = [
     id: 'kambrium',
     kind: 'zwischen',
     rounds: 540e6 / R,
-    main: false,
     title: 'Die Kambrische Explosion',
     time: 'vor 540 Mio. Jahren',
     timeLong: 'vor 540 Millionen Jahren',
@@ -234,7 +217,6 @@ export const STATIONS: readonly Station[] = [
     id: 'ediacara',
     kind: 'zwischen',
     rounds: 575e6 / R,
-    main: false,
     title: 'Ediacara',
     time: 'vor 575 Mio. Jahren',
     timeLong: 'vor 575 Millionen Jahren',
@@ -247,7 +229,6 @@ export const STATIONS: readonly Station[] = [
     id: 'drei-runden',
     kind: 'haupt',
     rounds: 3,
-    main: true,
     title: 'Schneeball Erde',
     time: 'vor 690 Mio. Jahren',
     timeLong: 'vor 690 Millionen Jahren',
@@ -260,7 +241,6 @@ export const STATIONS: readonly Station[] = [
     id: 'vier-runden',
     kind: 'haupt',
     rounds: 4,
-    main: false,
     title: 'Der Urkontinent Rodinia',
     time: 'vor 920 Mio. Jahren',
     timeLong: 'vor 920 Millionen Jahren',
@@ -273,7 +253,6 @@ export const STATIONS: readonly Station[] = [
     id: 'mehrzeller',
     kind: 'zwischen',
     rounds: 1.1e9 / R,
-    main: false,
     title: 'Die ersten Mehrzeller',
     time: 'vor 1,1 Mrd. Jahren',
     timeLong: 'vor 1,1 Milliarden Jahren',
@@ -286,7 +265,6 @@ export const STATIONS: readonly Station[] = [
     id: 'zellkern',
     kind: 'zwischen',
     rounds: 2e9 / R,
-    main: false,
     title: 'Zellen mit Zellkern',
     time: 'vor 2 Mrd. Jahren',
     timeLong: 'vor 2 Milliarden Jahren',
@@ -299,7 +277,6 @@ export const STATIONS: readonly Station[] = [
     id: 'sauerstoff',
     kind: 'zwischen',
     rounds: 2.4e9 / R,
-    main: false,
     title: 'Sauerstoff in der Luft',
     time: 'vor 2,4 Mrd. Jahren',
     timeLong: 'vor 2,4 Milliarden Jahren',
@@ -312,7 +289,6 @@ export const STATIONS: readonly Station[] = [
     id: 'sechzehn-runden',
     kind: 'haupt',
     rounds: 16,
-    main: false,
     title: 'Das erste Leben',
     time: 'vor 3,7 Mrd. Jahren',
     timeLong: 'vor 3,7 Milliarden Jahren',
@@ -325,7 +301,6 @@ export const STATIONS: readonly Station[] = [
     id: 'erste-ozeane',
     kind: 'zwischen',
     rounds: 4.4e9 / R,
-    main: false,
     title: 'Die ersten Ozeane',
     time: 'vor 4,4 Mrd. Jahren',
     timeLong: 'vor 4,4 Milliarden Jahren',
@@ -338,7 +313,6 @@ export const STATIONS: readonly Station[] = [
     id: 'mond-entsteht',
     kind: 'zwischen',
     rounds: 4.5e9 / R,
-    main: false,
     title: 'Der Mond entsteht',
     time: 'vor 4,5 Mrd. Jahren',
     timeLong: 'vor 4,5 Milliarden Jahren',
@@ -351,7 +325,6 @@ export const STATIONS: readonly Station[] = [
     id: 'zwanzig-runden',
     kind: 'haupt',
     rounds: 20,
-    main: false,
     title: 'Sonne und Erde entstehen',
     time: 'vor 4,6 Mrd. Jahren',
     timeLong: 'vor 4,6 Milliarden Jahren',
@@ -362,16 +335,10 @@ export const STATIONS: readonly Station[] = [
   },
 ];
 
-/** The stations of a variant: all for free exploration, today and 1, 2, 3 rounds for the main journey. */
 /** The stations with their texts in a language. */
 export const stations = perLanguage((lang): readonly Station[] =>
   lang === 'de' ? STATIONS : STATIONS.map((s) => ({ ...s, ...STATION_EN[s.id] })),
 );
-
-export function stationsFor(mainJourney: boolean, lang: Lang = 'de'): readonly Station[] {
-  const all = stations(lang);
-  return mainJourney ? all.filter((s) => s.main) : all;
-}
 
 /** A station that lies a whole number of rounds back (1, 2, 3, 4, 16, 20): settling there gives a pulse. */
 export function isFullRound(station: Station): boolean {

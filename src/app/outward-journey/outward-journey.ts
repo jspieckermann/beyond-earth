@@ -7,7 +7,6 @@ import {
   effect,
   inject,
   input,
-  output,
   untracked,
   viewChild,
 } from '@angular/core';
@@ -22,7 +21,7 @@ import { findBody, isBodyId } from './data/planets';
 import { STAGES, stages } from './data/stages';
 import { ZoomState } from './engine/zoom-state';
 import { keyIntent } from './input/zoom-input';
-import { JourneyUi, JourneyVariant } from './journey-ui';
+import { JourneyUi } from './journey-ui';
 import { JourneyScene } from './scene/journey-scene';
 import { SceneGeometry } from './scene/scene-geometry';
 import { CreditsDialog } from './ui/credits-dialog';
@@ -44,8 +43,6 @@ function sourcesOf(ids: readonly CreditId[], lang: Lang): FactSheetContent['sour
 
 /**
  * Modul A "Die Reise nach draussen": one continuous zoom from the Earth to the universe.
- * Embeddable: the module page uses the free-exploration variant; the guided journey can
- * embed the main-journey variant and listen to `completed`.
  */
 @Component({
   selector: 'app-outward-journey',
@@ -71,13 +68,10 @@ function sourcesOf(ids: readonly CreditId[], lang: Lang): FactSheetContent['sour
   styleUrl: './outward-journey.css',
 })
 export class OutwardJourney {
-  readonly variant = input<JourneyVariant>('freies-erkunden');
   /** Free exploration: the stage to start at (a stage id), e.g. when coming back from Modul B. */
   readonly startStage = input<string | null>(null);
   /** Free exploration: the body whose close-up opens at the start stage. */
   readonly startBody = input<string | null>(null);
-  /** Main-journey variant: the user chose "Weiter" at the end. */
-  readonly completed = output<void>();
 
   protected readonly zoom = inject(ZoomState);
   protected readonly ui = inject(JourneyUi);
@@ -111,19 +105,17 @@ export class OutwardJourney {
       kicker: stage.title,
       facts: stage.facts,
       sources: sourcesOf(stage.credits, this.lang()),
-      branches: this.ui.isExplore() ? stage.factBranches : undefined,
+      branches: stage.factBranches,
     };
   });
 
   constructor() {
-    effect(() => this.ui.variant.set(this.variant()));
-
     // Coming back from another module: rest at that stage and open the close-up again. Unknown values start at the Earth.
     let started = false;
     effect(() => {
       const stage = STAGES.findIndex((s) => s.id === this.startStage());
       const body = this.startBody();
-      if (started || this.variant() !== 'freies-erkunden' || stage < 0) {
+      if (started || stage < 0) {
         return;
       }
       started = true;

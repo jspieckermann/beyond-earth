@@ -85,12 +85,12 @@ test.describe('home screen', () => {
     await expect(star(page, 'Licht als Zeitmaschine')).toBeFocused();
   });
 
-  test('enters a placeholder and comes back', async ({ page }) => {
+  test('enters the tutorial and comes back', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('link', { name: 'Die Reise', exact: true }).click();
     await expect(page).toHaveURL(/\/reise$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Die Reise');
-    await expect(page.getByText('Bald verfügbar')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Die Reise nach draussen');
+    await expect(page.getByText('Bald verfügbar')).toHaveCount(0);
     await page.getByRole('link', { name: 'Zurück zum Himmel' }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator('button.star')).toHaveCount(5);
@@ -158,7 +158,7 @@ test.describe('home screen', () => {
 
   for (const [name, url, heading] of [
     ['Einstellungen', /\/einstellungen$/, 'Einstellungen'],
-    ['Die Reise', /\/reise$/, 'Die Reise'],
+    ['Die Reise', /\/reise$/, 'Die Reise nach draussen'],
   ] as const) {
     test(`"${name}" leads to its destination`, async ({ page }) => {
       await page.goto('/');

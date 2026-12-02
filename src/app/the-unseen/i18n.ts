@@ -8,8 +8,6 @@ const de = {
     'Der Himmel sieht aber in jedem Licht anders aus. Kalter Staub, aus dem neue Sterne entstehen, strahlt Wärme ab, schnelle Teilchen funken Radiowellen, und die heftigsten Ausbrüche der Galaxie senden Gammastrahlen. Das Zentrum der Milchstrasse verbirgt sich für das Auge sogar ganz hinter Staub.',
     'Was du nachts siehst, ist also nur eine Ansicht von vielen. Weiter unten kannst du zwischen fünf davon umschalten.',
   ] as readonly string[],
-  explanationCompact:
-    'Radiowellen, Wärme, Röntgen- und Gammastrahlen sind auch Licht. Dein Auge sieht nur einen schmalen Streifen davon. Vieles im All leuchtet aber fast nur im Unsichtbaren, und das Zentrum der Milchstrasse verbirgt sich hinter Staub.',
   parts: { lichter: 'Ein Band, viele Lichter' },
   views: {
     choose: 'Ansicht wählen',
@@ -18,8 +16,6 @@ const de = {
     limit: 'Wo dein Auge an seine Grenze stösst',
     credit: 'Bild',
   },
-  closingMain: '„Und alles, was du hier siehst, ist alt. Licht braucht Zeit.“',
-  next: 'Weiter',
   facts: {
     kicker: 'Das Unsichtbare',
     facts: [
@@ -42,8 +38,6 @@ const en: UnseenTexts = {
     'Yet the sky looks different in every kind of light. Cold dust, from which new stars are born, gives off heat, fast particles broadcast radio waves, and the most violent outbursts of the galaxy send out gamma rays. The centre of the Milky Way even hides from the eye entirely behind dust.',
     'So what you see at night is only one view of many. Further down you can switch between five of them.',
   ],
-  explanationCompact:
-    'Radio waves, heat, X-rays and gamma rays are light too. Your eye sees only a narrow strip of it. Yet much in space shines almost only in the invisible, and the centre of the Milky Way hides behind dust.',
   parts: { lichter: 'One band, many lights' },
   views: {
     choose: 'Choose a view',
@@ -52,8 +46,6 @@ const en: UnseenTexts = {
     limit: 'Where your eye reaches its limit',
     credit: 'Image',
   },
-  closingMain: '“And everything you see here is old. Light takes time.”',
-  next: 'Continue',
   facts: {
     kicker: 'The unseen',
     facts: [

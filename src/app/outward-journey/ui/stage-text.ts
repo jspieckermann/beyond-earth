@@ -29,16 +29,10 @@ const MOON_STAGE = 1;
         }
         @if (!home()) {
           <div class="actions">
-            @if (explore()) {
-              <button #factsButton type="button" class="link" (click)="openFacts()" [attr.aria-expanded]="ui.factsOpen()">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" /></svg>
-                {{ t().factsQuestion }}
-              </button>
-            } @else {
-              <button #factsButton type="button" class="icon-link" [attr.aria-label]="t().factsQuestion" (click)="openFacts()" [attr.aria-expanded]="ui.factsOpen()">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" /></svg>
-              </button>
-            }
+            <button #factsButton type="button" class="link" (click)="openFacts()" [attr.aria-expanded]="ui.factsOpen()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" /></svg>
+              {{ t().factsQuestion }}
+            </button>
             @if (v.stage === moonStage) {
               <button type="button" class="link" (click)="togglePlanetsInGap()" [attr.aria-pressed]="ui.planetsInGap()">
                 {{ ui.planetsInGap() ? t().planetsBack : t().planetsIn }}
@@ -62,7 +56,6 @@ export class StageText {
   protected readonly ui = inject(JourneyUi);
   protected readonly moonStage = MOON_STAGE;
   protected readonly lastStage = MAX_Z;
-  protected readonly explore = computed(() => this.ui.variant() === 'freies-erkunden');
   protected readonly home = computed(() => this.zoom.home() && this.zoom.restingStage() === 0);
   protected readonly ahaShown = this.zoom.ahaVisible;
   private readonly lang = inject(Language).current;

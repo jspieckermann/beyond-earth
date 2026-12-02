@@ -24,8 +24,7 @@ export function sectionFacts(lang: Lang): Readonly<Record<Section, FactSheetCont
 /** The facts per part in German. */
 export const SECTION_FACTS: Readonly<Record<Section, FactSheetContent>> = sectionFacts('de');
 
-/** The facts of a part, without branches in the main journey. */
-export function factsFor(section: Section, withBranches: boolean, lang: Lang = 'de'): FactSheetContent {
-  const content = sectionFacts(lang)[section];
-  return withBranches ? content : { ...content, branches: [] };
+/** The facts of a part in a language. */
+export function factsFor(section: Section, lang: Lang = 'de'): FactSheetContent {
+  return sectionFacts(lang)[section];
 }

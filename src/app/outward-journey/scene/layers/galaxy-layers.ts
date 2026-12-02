@@ -1,5 +1,5 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CosmicId, GalaxyId, GalaxyPartId } from '../../data/planets';
 import { JourneyUi } from '../../journey-ui';
 
@@ -56,16 +56,10 @@ export const GALAXY_MARKS: readonly GalaxyMark[] = [
     </div>
     @for (m of marks; track m.id) {
       <span class="mark" [class.hole]="m.hole" aria-hidden="true" [style.left.px]="m.at.x" [style.top.px]="m.at.y"></span>
-      @if (explore()) {
-        <button type="button" class="hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName(m.id))" (click)="ui.planet.set(m.id)"
-          [style.left.px]="m.at.x" [style.top.px]="m.at.y">
-          <span class="lbl" aria-hidden="true" [style]="m.labelStyle">{{ ui.bodyName(m.id) }}</span>
-        </button>
-      } @else {
-        <span class="hit static" aria-hidden="true" [style.left.px]="m.at.x" [style.top.px]="m.at.y">
-          <span class="lbl" [style]="m.labelStyle">{{ ui.bodyName(m.id) }}</span>
-        </span>
-      }
+      <button type="button" class="hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName(m.id))" (click)="ui.planet.set(m.id)"
+        [style.left.px]="m.at.x" [style.top.px]="m.at.y">
+        <span class="lbl" aria-hidden="true" [style]="m.labelStyle">{{ ui.bodyName(m.id) }}</span>
+      </button>
     }
   `,
   styles: `
@@ -83,7 +77,6 @@ export const GALAXY_MARKS: readonly GalaxyMark[] = [
 })
 export class MilkyWayLayer {
   protected readonly ui = inject(JourneyUi);
-  protected readonly explore = computed(() => this.ui.variant() === 'freies-erkunden');
   protected readonly place = galaxyPlacement(MILKY_WAY_SIZE);
   protected readonly marks = GALAXY_MARKS;
 }
@@ -119,16 +112,10 @@ export const LOCAL_GROUP_MARKS: readonly LocalGalaxyMark[] = [
     <div class="dwarfs" aria-hidden="true"></div>
     @for (g of marks; track g.id) {
       <div class="galaxy" [class]="g.id" aria-hidden="true" [style.left.px]="g.at.x" [style.top.px]="g.at.y"></div>
-      @if (explore()) {
-        <button type="button" class="hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName(g.id))" (click)="ui.planet.set(g.id)"
-          [style.left.px]="g.at.x" [style.top.px]="g.at.y">
-          <span class="lbl" aria-hidden="true" [style]="g.labelStyle">{{ ui.bodyName(g.id) }}</span>
-        </button>
-      } @else {
-        <span class="hit static" aria-hidden="true" [style.left.px]="g.at.x" [style.top.px]="g.at.y">
-          <span class="lbl" [style]="g.labelStyle">{{ ui.bodyName(g.id) }}</span>
-        </span>
-      }
+      <button type="button" class="hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName(g.id))" (click)="ui.planet.set(g.id)"
+        [style.left.px]="g.at.x" [style.top.px]="g.at.y">
+        <span class="lbl" aria-hidden="true" [style]="g.labelStyle">{{ ui.bodyName(g.id) }}</span>
+      </button>
     }
     <span class="lbl title" aria-hidden="true">{{ ui.text().scene.localGroup }}</span>
   `,
@@ -154,7 +141,6 @@ export const LOCAL_GROUP_MARKS: readonly LocalGalaxyMark[] = [
 })
 export class LocalGroupLayer {
   protected readonly ui = inject(JourneyUi);
-  protected readonly explore = computed(() => this.ui.variant() === 'freies-erkunden');
   protected readonly marks = LOCAL_GROUP_MARKS;
 }
 
@@ -201,16 +187,10 @@ export const UNIVERSE_MARKS: readonly CosmicMark[] = [
     </div>
     @for (m of marks; track m.id) {
       <span class="mark" aria-hidden="true" [style.left.px]="m.at.x" [style.top.px]="m.at.y" [style.--glow]="m.glow"></span>
-      @if (explore()) {
-        <button type="button" class="hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName(m.id))" (click)="ui.planet.set(m.id)"
-          [style.left.px]="m.at.x" [style.top.px]="m.at.y">
-          <span class="lbl" aria-hidden="true" [style]="m.labelStyle">{{ ui.bodyName(m.id) }}</span>
-        </button>
-      } @else {
-        <span class="hit static" aria-hidden="true" [style.left.px]="m.at.x" [style.top.px]="m.at.y">
-          <span class="lbl" [style]="m.labelStyle">{{ ui.bodyName(m.id) }}</span>
-        </span>
-      }
+      <button type="button" class="hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName(m.id))" (click)="ui.planet.set(m.id)"
+        [style.left.px]="m.at.x" [style.top.px]="m.at.y">
+        <span class="lbl" aria-hidden="true" [style]="m.labelStyle">{{ ui.bodyName(m.id) }}</span>
+      </button>
     }
   `,
   styles: `
@@ -227,7 +207,6 @@ export const UNIVERSE_MARKS: readonly CosmicMark[] = [
 })
 export class UniverseLayer {
   protected readonly ui = inject(JourneyUi);
-  protected readonly explore = computed(() => this.ui.variant() === 'freies-erkunden');
   protected readonly size = UNIVERSE_SIZE;
   protected readonly marks = UNIVERSE_MARKS;
 }

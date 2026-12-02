@@ -62,26 +62,17 @@ const MOON_POS = {
           [style.background]="p.c" [style.transition-delay.ms]="ui.planetsInGap() ? $index * 350 : 0"></span>
       }
     </div>
-    @if (explore()) {
-      <!-- The names belong to the buttons, so they can be clicked too. -->
-      <button type="button" class="hit earth-hit" [attr.aria-label]="ui.text().earth.view" (click)="ui.planet.set('erde')"
-        [style.width.px]="earthR * 2" [style.height.px]="earthR * 2" [style.left.px]="-earthR" [style.top.px]="-earthR">
-        <app-earth-globe class="sphere" [class.true-size]="ui.planetsInGap()" [radius]="earthR" />
-        <span class="lbl earth-lbl" aria-hidden="true" [class.near]="ui.planetsInGap()">{{ ui.text().earth.name }}</span>
-      </button>
-      <button type="button" class="hit moon-hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName('mond'))" (click)="ui.planet.set('mond')"
-        [style.left.px]="moon.x - 14" [style.top.px]="moon.y - 14">
-        <app-body-globe class="sphere" [class.true-size]="ui.planetsInGap()" texture="mond" [radius]="moonR" [loadFrom]="moonLoadFrom" />
-        <span class="lbl moon-lbl" aria-hidden="true">{{ ui.bodyName('mond') }}</span>
-      </button>
-    } @else {
-      <app-earth-globe class="sphere alone" [class.true-size]="ui.planetsInGap()" [radius]="earthR"
-        [style.left.px]="-earthR" [style.top.px]="-earthR" />
-      <app-body-globe class="sphere alone" [class.true-size]="ui.planetsInGap()" texture="mond" [radius]="moonR" [loadFrom]="moonLoadFrom"
-        [style.left.px]="moon.x - moonR" [style.top.px]="moon.y - moonR" />
-      <span class="lbl" aria-hidden="true" [class.near]="ui.planetsInGap()" [style.left.px]="earthR + 6" [style.top.px]="-7">{{ ui.text().earth.name }}</span>
-      <span class="lbl" aria-hidden="true" [style.left.px]="moon.x + 6" [style.top.px]="moon.y - 18">{{ ui.bodyName('mond') }}</span>
-    }
+    <!-- The names belong to the buttons, so they can be clicked too. -->
+    <button type="button" class="hit earth-hit" [attr.aria-label]="ui.text().earth.view" (click)="ui.planet.set('erde')"
+      [style.width.px]="earthR * 2" [style.height.px]="earthR * 2" [style.left.px]="-earthR" [style.top.px]="-earthR">
+      <app-earth-globe class="sphere" [class.true-size]="ui.planetsInGap()" [radius]="earthR" />
+      <span class="lbl earth-lbl" aria-hidden="true" [class.near]="ui.planetsInGap()">{{ ui.text().earth.name }}</span>
+    </button>
+    <button type="button" class="hit moon-hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName('mond'))" (click)="ui.planet.set('mond')"
+      [style.left.px]="moon.x - 14" [style.top.px]="moon.y - 14">
+      <app-body-globe class="sphere" [class.true-size]="ui.planetsInGap()" texture="mond" [radius]="moonR" [loadFrom]="moonLoadFrom" />
+      <span class="lbl moon-lbl" aria-hidden="true">{{ ui.bodyName('mond') }}</span>
+    </button>
   `,
   styles: `
     :host, .axis { position: absolute; left: 0; top: 0; }
@@ -105,7 +96,6 @@ const MOON_POS = {
 })
 export class EarthMoonLayer {
   protected readonly ui = inject(JourneyUi);
-  protected readonly explore = computed(() => this.ui.variant() === 'freies-erkunden');
   protected readonly earthR = EARTH_VIEW_R;
   protected readonly moonR = MOON_VIEW_R;
   /** The Moon's texture loads once the view starts to leave the Earth. */
@@ -160,10 +150,8 @@ export function voyagerY(focusY: number, unit: number): number {
     <!-- The Sun as a glowing sphere with its real surface, like the planets around it. -->
     <app-body-globe class="sun" aria-hidden="true" texture="sonne" [radius]="9" color="#ffb347" [emissive]="true" [loadFrom]="loadFrom"
       [style.left.px]="sun.x - 9" [style.top.px]="sun.y - 9" />
-    @if (explore()) {
-      <button type="button" class="planet sun-hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName('sonne'))" (click)="ui.planet.set('sonne')"
-        [style.left.px]="sun.x" [style.top.px]="sun.y"></button>
-    }
+    <button type="button" class="planet sun-hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName('sonne'))" (click)="ui.planet.set('sonne')"
+      [style.left.px]="sun.x" [style.top.px]="sun.y"></button>
     @for (p of planets(); track p.id) {
       @if (p.selectable) {
         <button type="button" class="planet" [attr.aria-label]="ui.text().scene.view(p.name)" (click)="select(p)"
@@ -192,14 +180,10 @@ export function voyagerY(focusY: number, unit: number): number {
     <div class="voyager" aria-hidden="true" [style.left.px]="voyager().x - 9" [style.top.px]="voyager().y - 9">
       <img ngSrc="journey/img/voyager-120.webp" width="120" height="99" alt="" />
     </div>
-    @if (explore()) {
-      <button type="button" class="planet" [attr.aria-label]="ui.text().scene.view('Voyager 1')" (click)="ui.planet.set('voyager')"
-        [style.left.px]="voyager().x" [style.top.px]="voyager().y">
-        <span class="lbl" aria-hidden="true" style="left: 25px; top: 7px">Voyager 1</span>
-      </button>
-    } @else {
-      <span class="lbl" aria-hidden="true" [style.left.px]="voyager().x + 11" [style.top.px]="voyager().y - 7">Voyager 1</span>
-    }
+    <button type="button" class="planet" [attr.aria-label]="ui.text().scene.view('Voyager 1')" (click)="ui.planet.set('voyager')"
+      [style.left.px]="voyager().x" [style.top.px]="voyager().y">
+      <span class="lbl" aria-hidden="true" style="left: 25px; top: 7px">Voyager 1</span>
+    </button>
   `,
   styles: `
     :host { position: absolute; left: 0; top: 0; }
@@ -226,7 +210,6 @@ export function voyagerY(focusY: number, unit: number): number {
 })
 export class SolarSystemLayer {
   protected readonly ui = inject(JourneyUi);
-  protected readonly explore = computed(() => this.ui.variant() === 'freies-erkunden');
   private readonly geometry = inject(SceneGeometry);
   protected readonly voyager = computed(() => ({
     x: VOYAGER_POSITION.x,
@@ -242,7 +225,7 @@ export class SolarSystemLayer {
   protected readonly planets = computed<PlanetView[]>(() =>
     planets(this.ui.lang()).map((p) => ({
       ...p,
-      selectable: this.ui.variant() === 'freies-erkunden',
+      selectable: true,
       sunSide: sunFrom(SUN_OFFSET.x - p.orbit.x, SUN_OFFSET.y - p.orbit.y),
       halfWidth: p.id === 'saturn' ? p.orbit.size * SATURN_RINGS / 2 : p.orbit.size / 2,
       // Beside these two, the name would run under the scale bar or the distance readout of phones.

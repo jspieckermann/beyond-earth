@@ -8,9 +8,9 @@ Nov 27, 2026 · @Joerg · Verfeinerung von Modul D aus „Concept Experience the
 
 Modul A zeigt, wie weit alles entfernt ist, Modul B, wie lange wir dorthin bräuchten. Modul D dreht die Richtung um: Nicht wir reisen, das Licht reist zu uns. Und weil es unterwegs Zeit braucht, ist jeder Blick nach oben ein Blick in die Vergangenheit. Die Nutzer finden ihren eigenen Geburtsstern und sehen dann auf einer Leiste, wann das Licht der Dinge am Himmel losgeflogen ist und was zu dieser Zeit auf der Erde geschah.
 
-- **Platz in der Hauptreise:** Akt 4 „Verstehen“, nach dem Unsichtbaren (E) und vor dem galaktischen Jahr (C).
+- **Platz in der Reise:** Karte 4 von 6 im Tutorial durch die Module, mit kurzer Beschreibung, Bildern aus dem Modul und „Eintauchen“ (siehe Konzept „Die Reise“).
 - **Platz auf dem Startbildschirm:** der vierte Stern am Band, zwischen „Das galaktische Jahr“ und „Das Unsichtbare“. Seine Zeile in der Vorschau lautet: *„Dein Geburtsstern wartet auf dich.“*
-- **Eigenständig:** Das Modul wird nur über den Startbildschirm und die Hauptreise erreicht. Es gibt keine Links aus anderen Modulen hierher und keine Links von hier zu anderen Modulen.
+- **Eigenständig:** Das Modul wird nur über den Startbildschirm und die Reise (das Tutorial) erreicht. Es gibt keine Links aus anderen Modulen hierher und keine Links von hier zu anderen Modulen.
 - **Lernziel:** Nach dem Modul können Nutzer einen Satz wiedergeben wie: „Das Licht von Arktur ist 37 Jahre zu uns unterwegs. Wenn ich ihn heute sehe, sehe ich ihn so, wie er war, als die Mauer fiel.“
 - **Gefühl am Ende:** Eine persönliche Verbindung zu einem Stern. Und das leise Staunen, dass der Himmel keine Gegenwart hat, sondern lauter verschiedene Vergangenheiten.
 - **Didaktischer Kern:** Übersetzen in Zeit und persönlicher Bezug. Lichtjahre werden zu Lebensjahren und zu Momenten der Geschichte.
@@ -173,14 +173,14 @@ Das Modul hat ein einziges „Wie genau weiss man das?“, direkt unter „Bild 
 - **Satz:** Liegen Alter und Entfernung höchstens 1 Jahr auseinander, gilt „im Jahr deiner Geburt“. Sonst sagt der Satz den gerundeten Unterschied. Unter 8 Jahren gilt Sirius als „kommt noch“, mit dem Jahr Geburtsjahr plus 9.
 - **„Als dieses Licht losflog“:** aktuelles Jahr minus Lichtlaufzeit, passend gerundet (Jahre, Jahrzehnte, Jahrhunderte, Jahrtausende).
 
-## Zwei Fassungen: Hauptreise und freies Erkunden
+## Umfang
 
-| Fassung | Geburtsstern | Lichtleiste | Faktenebene | Ende |
-| --- | --- | --- | --- | --- |
-| Freies Erkunden | mit Ausblick und Teilen | alle Stationen, mit Zwischenüberschriften, Lebenslinie und Umkehrungen | als Link unter „Bild teilen“ | *„Weiter zurück kann niemand sehen.“*, zurück über „Zurück zum Himmel“ |
-| Hauptreise | Einstieg in kurzer Fassung. Geburtsjahr wird gefragt, überspringbar. Ohne Jahr steht Arktur als Beispiel. | vier Stationen: Sonne, Geburtsstern (ohne Jahr Arktur), Zentrum der Milchstrasse, Andromedagalaxie | nur als kleines Info-Symbol an der Geburtsstern-Karte | *„Und manches Licht kommt nie bei uns an. Der Staub schluckt es.“* und „Weiter“ |
+- **Geburtsstern:** mit Ausblick und Teilen
+- **Lichtleiste:** alle Stationen, mit Zwischenüberschriften, Lebenslinie und Umkehrungen
+- **Faktenebene:** als Link unter „Bild teilen“
+- **Ende:** *„Weiter zurück kann niemand sehen.“*, zurück über „Zurück zum Himmel“
 
-Die Hauptreise dauert ca. 2–3 Minuten. „Weiter“ meldet der Hauptreise nur, dass dieser Teil fertig ist. Was danach kommt, bestimmt die Hauptreise, nicht das Modul. Das Modul gilt als erkundet, sobald der Geburtsstern gezeigt wurde oder die Leiste bis zur Andromedagalaxie gescrollt wurde.
+Das Modul gilt als erkundet, sobald der Geburtsstern gezeigt wurde oder die Leiste bis zur Andromedagalaxie gescrollt wurde.
 
 ## Bild, Stille und Haptik
 
@@ -260,9 +260,9 @@ Die Hauptreise dauert ca. 2–3 Minuten. „Weiter“ meldet der Hauptreise nur,
 
 Module A shows how far away everything is, Module B how long we would need to get there. Module D turns the direction around: we do not travel, the light travels to us. And because it takes time on the way, every look up is a look into the past. Users find their own birth star and then see on a ladder when the light of the things in the sky set off and what happened on Earth at that time.
 
-- **Place in the main journey:** Act 4 "Understanding", after the unseen (E) and before the galactic year (C).
+- **Place in the journey:** card 4 of 6 in the tutorial through the modules, with a short description, pictures from the module and "Eintauchen" (see the concept "The journey").
 - **Place on the home screen:** the fourth star along the band, between "The galactic year" and "The unseen". Its line in the preview reads: *"Your birth star is waiting for you."*
-- **On its own:** the module is only reached via the home screen and the main journey. There are no links from other modules to here and no links from here to other modules.
+- **On its own:** the module is only reached via the home screen and the journey (the tutorial). There are no links from other modules to here and no links from here to other modules.
 - **Learning goal:** after the module, users can repeat a sentence like: "The light of Arcturus takes 37 years to reach us. When I see it today, I see it as it was when the Berlin Wall fell."
 - **Feeling at the end:** a personal connection to a star. And the quiet wonder that the sky has no present, but many different pasts.
 - **Teaching core:** translating into time, and personal connection. Light-years become years of life and moments in history.
@@ -425,14 +425,14 @@ The module has a single "How do we know this?", directly below "Share a picture"
 - **Sentence:** if age and distance are at most 1 year apart, "in the year you were born" applies. Otherwise the sentence states the rounded difference. Under 8 years, Sirius counts as "still coming", with the year of birth plus 9.
 - **"When this light set off":** current year minus light time, suitably rounded (years, decades, centuries, millennia).
 
-## Two versions: main journey and free exploration
+## Scope
 
-| Version | Birth star | Ladder of light | Layer of facts | End |
-| --- | --- | --- | --- | --- |
-| Free exploration | with outlook and sharing | all stations, with subheadings, life line and reversals | as a link below "Share a picture" | *"No one can see further back."*, back via "Back to the sky" |
-| Main journey | Introduction in a short version. The year of birth is asked for and can be skipped. Without a year, Arcturus is shown as an example. | four stations: Sun, birth star (without a year Arcturus), centre of the Milky Way, Andromeda Galaxy | only as a small info symbol on the birth-star card | *"And some light never reaches us. The dust swallows it."* and "Continue" |
+- **Birth star:** with outlook and sharing
+- **Ladder of light:** all stations, with subheadings, life line and reversals
+- **Layer of facts:** as a link below "Share a picture"
+- **End:** *"No one can see further back."*, back via "Back to the sky"
 
-The main journey takes about 2–3 minutes. "Continue" only tells the main journey that this part is finished. What comes next is decided by the main journey, not by the module. The module counts as explored as soon as the birth star has been shown or the ladder has been scrolled down to the Andromeda Galaxy.
+The module counts as explored as soon as the birth star has been shown or the ladder has been scrolled down to the Andromeda Galaxy.
 
 ## Picture, silence and haptics
 

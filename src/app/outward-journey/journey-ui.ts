@@ -3,13 +3,11 @@ import { Language, localized } from '../core/language';
 import { BodyId, PlanetId, findBody } from './data/planets';
 import { JOURNEY_TEXT } from './i18n';
 
-export type JourneyVariant = 'freies-erkunden' | 'hauptreise';
 export type ShareKind = 'kronkorken' | 'muenze' | 'alter';
 
 /** UI state of one journey that several parts share. Provided per journey component. */
 @Injectable()
 export class JourneyUi {
-  readonly variant = signal<JourneyVariant>('freies-erkunden');
   readonly factsOpen = signal(false);
   readonly creditsOpen = signal(false);
   /** The planet, Moon or Sun open in the close-up view. */
@@ -29,10 +27,6 @@ export class JourneyUi {
   /** A body's name in the current language. */
   bodyName(id: BodyId): string {
     return findBody(id, undefined, this.lang()).name;
-  }
-
-  isExplore(): boolean {
-    return this.variant() === 'freies-erkunden';
   }
 
   closeOverlays(): void {

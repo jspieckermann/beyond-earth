@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { Component, computed, inject, output, signal } from '@angular/core';
 import { FormField, form, validate } from '@angular/forms/signals';
 import { BirthYear } from '../../core/birth-year';
 import { CLOCK } from '../../core/clock';
@@ -14,7 +14,7 @@ import { StarFigure } from './star-figure';
 /**
  * "Dein Geburtsstern": asks for the birth year (optional, only on this device, shared with Modul A) and shows the
  * star whose light set off about the year the user was born, with an honest sentence. Without a year it invites and
- * shows Arktur as an example. The compact form is used in the main journey.
+ * shows Arktur as an example.
  */
 @Component({
   selector: 'app-birth-star',
@@ -23,8 +23,6 @@ import { StarFigure } from './star-figure';
   styleUrl: './birth-star.css',
 })
 export class BirthStarPart {
-  /** The main journey: a compact card, a way to skip, no outlook and no sharing. */
-  readonly compact = input(false);
   /** A birth star was found after the user entered a year. */
   readonly found = output<void>();
   readonly share = output<void>();
@@ -56,8 +54,6 @@ export class BirthStarPart {
     return year === null ? null : nextYearStar(this.currentYear(), year, this.lang());
   });
 
-  /** Main journey: the user chose to go on without a year. */
-  protected readonly skipped = signal(false);
   protected readonly announcement = signal('');
   private readonly submitted = signal(false);
   private readonly model = signal({ year: this.birthYear.year()?.toString() ?? '' });

@@ -8,10 +8,9 @@ describe('OutwardJourney', { timeout: 30_000 }, () => {
   let fixture: ComponentFixture<OutwardJourney>;
   let el: HTMLElement;
 
-  async function render(variant: 'freies-erkunden' | 'hauptreise' = 'freies-erkunden', options: JourneyTestOptions = {}) {
+  async function render(options: JourneyTestOptions = {}) {
     TestBed.configureTestingModule({ providers: journeyTestProviders(options) });
     fixture = TestBed.createComponent(OutwardJourney);
-    fixture.componentRef.setInput('variant', variant);
     el = fixture.nativeElement as HTMLElement;
     document.body.appendChild(el);
     await fixture.whenStable();
@@ -222,25 +221,6 @@ describe('OutwardJourney', { timeout: 30_000 }, () => {
     expect(text()).not.toContain('All das');
   });
 
-  it('keeps the main-journey variant compact and reports completion', async () => {
-    await render('hauptreise');
-    const done = vi.fn();
-    fixture.componentInstance.completed.subscribe(done);
-    button('Sonnensystem').click();
-    advance(5000);
-    expect(el.querySelector('button[aria-label="Mars ansehen"]')).toBeNull();
-    expect(el.querySelector('button[aria-label="Sonne ansehen"]')).toBeNull();
-    expect(el.querySelector('button[aria-label="Mond ansehen"]')).toBeNull();
-    expect(el.querySelector('button[aria-label="Voyager 1 ansehen"]')).toBeNull();
-    expect(el.querySelector('.icon-link[aria-label="Wie genau weiss man das?"]')).not.toBeNull();
-    button('Universum').click();
-    advance(30_000);
-    button('Und jetzt zurück. Nach Hause.').click();
-    advance(11_000);
-    expect(text()).toContain('So schnell, wie es überhaupt geht.');
-    button('Weiter').click();
-    expect(done).toHaveBeenCalled();
-  });
 
   it('keeps the journey waiting while a planet is open', async () => {
     await render();
@@ -286,7 +266,7 @@ describe('OutwardJourney', { timeout: 30_000 }, () => {
 });
 
 describe('OutwardJourneyPage', { timeout: 30_000 }, () => {
-  it('shows the free-exploration variant', async () => {
+  it('shows the journey', async () => {
     TestBed.configureTestingModule({ providers: journeyTestProviders() });
     const fixture = TestBed.createComponent(OutwardJourneyPage);
     await fixture.whenStable();

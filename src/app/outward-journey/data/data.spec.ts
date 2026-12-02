@@ -2,7 +2,7 @@ import { SKY_MODULES } from '../../home/data/modules';
 import { formatDistance, formatLightTime } from '../engine/format';
 import { CREDITS, CreditId } from './credits';
 import { MOONS, PLANETS, findBody, findPlanet, isBodyId, isStarId } from './planets';
-import { HANDOVER_LINE, HOME_LINE, STAGES, STAGE_DISTANCES, STAGE_OFFSETS } from './stages';
+import { HOME_LINE, STAGES, STAGE_DISTANCES, STAGE_OFFSETS } from './stages';
 
 describe('stage data', () => {
   it('has the seven stages in order', () => {
@@ -28,7 +28,6 @@ describe('stage data', () => {
     expect(STAGES[4].aha).toContain('Kronkorken');
     expect(STAGES[5].aha).toContain('einen halben Meter');
     expect(HOME_LINE).toBe('„All das. Und mittendrin: wir.“');
-    expect(HANDOVER_LINE).toContain('So schnell, wie es überhaupt geht.');
   });
 
   it('shows the distances and light times of the spec at rest', () => {

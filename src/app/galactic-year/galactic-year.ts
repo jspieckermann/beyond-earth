@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, afterNextRender, computed, inject, input, output, signal, viewChild, viewChildren } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, computed, inject, signal, viewChild, viewChildren } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ExplorationProgress } from '../core/exploration-progress';
 import { FactSheet } from '../core/fact-sheet';
@@ -9,7 +9,7 @@ import { COMMON } from '../core/i18n';
 import { Language, localized } from '../core/language';
 import { MODULE_TEXT } from '../home/data/modules';
 import { SECTIONS, Section, factsFor } from './data/scenes';
-import { isFullRound, stationsFor } from './data/stations';
+import { isFullRound, stations } from './data/stations';
 import { earthAt } from './engine/earth';
 import { formatCompleted, formatRoundsBack, formatTimeBack } from './engine/galactic';
 import { SLIDER_STEPS, nearestStation, roundsAtSlider, ruler, sliderFraction, sliderValue } from './engine/orbit';
@@ -17,7 +17,6 @@ import { GALACTIC_TEXT } from './i18n';
 import { EarthGlobe } from './ui/earth-globe';
 import { GalaxyView } from './ui/galaxy-view';
 
-export type GalacticYearVariant = 'freies-erkunden' | 'hauptreise';
 
 /** How long the Sun glides to a station. */
 export const GLIDE_MS = 450;
@@ -25,8 +24,6 @@ export const GLIDE_MS = 450;
 /**
  * Modul C "Das galaktische Jahr" on one page: one round of the Solar System around the galactic centre,
  * and turning the Sun back round by round with the Earth of the past.
- * Embeddable like Modul A and B: the module page uses the free-exploration variant; the guided journey can
- * embed `hauptreise` and listen to `completed`.
  */
 @Component({
   selector: 'app-galactic-year',
@@ -36,9 +33,6 @@ export const GLIDE_MS = 450;
   styleUrl: './galactic-year.css',
 })
 export class GalacticYear {
-  readonly variant = input<GalacticYearVariant>('freies-erkunden');
-  /** Main-journey variant: "Weiter: Rausgehen" at the end of the page. */
-  readonly completed = output<void>();
 
   private readonly frames = inject(FRAME_SCHEDULER);
   private readonly haptics = inject(Haptics);
@@ -52,11 +46,10 @@ export class GalacticYear {
   protected readonly t = localized(GALACTIC_TEXT);
   protected readonly common = localized(COMMON);
   protected readonly title = computed(() => MODULE_TEXT[this.lang()].C.title);
-  protected readonly explore = computed(() => this.variant() === 'freies-erkunden');
-  protected readonly stations = computed(() => stationsFor(!this.explore(), this.lang()));
+  protected readonly stations = computed(() => stations(this.lang()));
   private readonly stationRounds = computed(() => this.stations().map((s) => s.rounds));
   protected readonly sliderSteps = SLIDER_STEPS;
-  /** The slider ends at the oldest station: 20 rounds, or 3 in the main journey. Its first 5 rounds are stretched. */
+  /** The slider ends at the oldest station, 20 rounds back. Its first 5 rounds are stretched. */
   private readonly maxRounds = computed(() => this.stations()[this.stations().length - 1].rounds);
   /** The ruler under the slider: ticks per quarter round and per round, and labelled rounds. */
   protected readonly ruler = computed(() => ruler(this.maxRounds(), this.t().rulerToday));
@@ -117,7 +110,7 @@ export class GalacticYear {
   protected readonly factsOpen = signal<Section | null>(null);
   protected readonly facts = computed(() => {
     const section = this.factsOpen();
-    return section ? factsFor(section, this.explore(), this.lang()) : null;
+    return section ? factsFor(section, this.lang()) : null;
   });
 
   private glide: number | null = null;
@@ -200,9 +193,6 @@ export class GalacticYear {
     }
   }
 
-  protected finish(): void {
-    this.completed.emit();
-  }
 
   protected closeFacts(): void {
     const section = this.factsOpen();

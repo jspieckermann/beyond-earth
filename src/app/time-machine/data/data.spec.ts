@@ -138,7 +138,7 @@ describe('standing alone', () => {
   it('no other module links to "Licht als Zeitmaschine"', () => {
     const slugs = [
       ...STAGES.flatMap((s) => s.factBranches ?? []),
-      ...(['runde', 'zurueck'] as const).flatMap((part) => galacticFacts(part, true).branches ?? []),
+      ...(['runde', 'zurueck'] as const).flatMap((part) => galacticFacts(part).branches ?? []),
     ].map((b) => b.slug);
     expect(slugs.length).toBeGreaterThan(0);
     expect(slugs).not.toContain('zeitmaschine');

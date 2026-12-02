@@ -141,31 +141,18 @@ The pictures SHALL be calm and dark. Stars, the Moon, the Sun, Jupiter, the doub
 - **THEN** the picture shows the figure of Bootes with Arktur glowing, and its text alternative names Bootes and Arktur
 
 ### Requirement: Fact sheet
-The module SHALL offer one „Wie genau weiss man das?“ for both parts, directly below "Bild teilen" in "Dein Geburtsstern" (in the main journey as an icon there); the light ladder SHALL have no opener of its own. Its sheet SHALL first explain what a light-year is (about 9,46 trillion km, so a star 37 light-years away sends light that is 37 years old), how near stars are measured by parallax (with the picture of a thumb that jumps when one eye is closed) and that Gaia measured almost two billion stars, why the module says "ungefähr" and uses the birth year only, and that light is the fastest messenger there is, and then, for the light ladder, that some distances are uncertain (Deneb about 1.500 to 2.600, Polarstern about 320 to 450 light-years) and the ladder shows the usual value, that naked-eye stars have practically never gone out since their light set off, that the times on Earth are rounded textbook values, that the galactic centre lies behind dense dust so its visible light does not reach us, that for the farthest places the ladder shows the light's travel time and they are much farther away today, and that Voyager 1 is no star but shows how slow everything made by people is.
+The module SHALL offer one „Wie genau weiss man das?“ for both parts, directly below "Bild teilen" in "Dein Geburtsstern"; the light ladder SHALL have no opener of its own. Its sheet SHALL first explain what a light-year is (about 9,46 trillion km, so a star 37 light-years away sends light that is 37 years old), how near stars are measured by parallax (with the picture of a thumb that jumps when one eye is closed) and that Gaia measured almost two billion stars, why the module says "ungefähr" and uses the birth year only, and that light is the fastest messenger there is, and then, for the light ladder, that some distances are uncertain (Deneb about 1.500 to 2.600, Polarstern about 320 to 450 light-years) and the ladder shows the usual value, that naked-eye stars have practically never gone out since their light set off, that the times on Earth are rounded textbook values, that the galactic centre lies behind dense dust so its visible light does not reach us, that for the farthest places the ladder shows the light's travel time and they are much farther away today, and that Voyager 1 is no star but shows how slow everything made by people is.
 
 #### Scenario: Fact sheet of the light ladder
 - **WHEN** the user opens „Wie genau weiss man das?“ below "Bild teilen"
 - **THEN** it explains parallax and Gaia, and it names the uncertain distances of Deneb and Polarstern and explains that naked-eye stars have practically never gone out
 
 ### Requirement: Stands on its own
-The module SHALL contain no links to other modules, and no other module SHALL link to it; it SHALL be reached from the home screen and, later, the guided journey only. It SHALL show no reference to "Heute Nacht" and no field for a year other than the birth year.
+The module SHALL contain no links to other modules, and no other module SHALL link to it; it SHALL be reached from the home screen and from „Eintauchen“ on its card in the tutorial "Die Reise" only. It SHALL show no reference to "Heute Nacht" and no field for a year other than the birth year.
 
 #### Scenario: No links to other modules
 - **WHEN** the user goes through every part of the page, with every fact sheet and reversal open
 - **THEN** the only links leave to the home screen and to the settings
-
-### Requirement: Two variants
-The module SHALL support two variants:
-- **Freies Erkunden** (used at the module address): everything described above.
-- **Hauptreise** (for embedding in the later guided journey): a short entry („Wenn du einen Stern siehst, …“ and two sentences), the birth year asked and skippable (without a year Arktur stands as the example), the birth star in a compact form, and only the stations Sonne, the birth star (or Arktur), Zentrum der Milchstrasse and Andromedagalaxie; the fact sheet collapsed to a small control; no outlook, no sharing, no reversals. At the end it SHALL show „Und manches Licht kommt nie bei uns an. Der Staub schluckt es.“ and "Weiter", which only signals completion to the embedding journey.
-
-#### Scenario: Main-journey variant
-- **WHEN** the module runs in the main-journey variant without a birth year
-- **THEN** it shows four stations with Arktur as the example, and "Bild teilen" is not offered
-
-#### Scenario: Completion signalled
-- **WHEN** the user activates "Weiter" in the main-journey variant
-- **THEN** the module signals completion to the embedding journey and navigates nowhere by itself
 
 ### Requirement: Completion marks the module explored
 Showing a birth star for a stored birth year, or scrolling the light ladder until the Andromeda galaxy is in view, SHALL mark the module as explored, so the home screen shows its star in the explored style.

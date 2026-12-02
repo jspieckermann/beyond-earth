@@ -54,7 +54,7 @@ export function ringRadii(completed: number): number[] {
 /**
  * The time slider is one ray made of two linear parts: the first rounds, where most stations lie, are
  * stretched over a larger share of the width; the rest follows at an even, closer spacing. A slider that
- * ends within the stretched part (the main journey, 3 rounds) is simply linear.
+ * ends within the stretched part is simply linear.
  */
 export const SLIDER_STRETCH = { rounds: 5, share: 0.7 } as const;
 

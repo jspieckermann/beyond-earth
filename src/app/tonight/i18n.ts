@@ -288,8 +288,6 @@ export const TONIGHT_SENTENCES: Readonly<Record<Lang, TonightSentences>> = { de:
 /** The texts of the page and its parts. */
 const uiDe = {
   title: 'Heute Nacht',
-  closingTop: '„Und all das kannst du sehen. Heute Nacht, über dir.“',
-  skippedLine: '„Such dir heute Nacht einen dunklen Platz, weg von Strassenlaternen, und schau nach oben.“',
   question: 'Wo stehst du heute Nacht?',
   skyLabel: 'Was du heute Nacht siehst',
   when: 'Wann schaust du?',
@@ -307,7 +305,6 @@ const uiDe = {
   tipFistMore: 'am ausgestreckten Arm sind etwa 10°. Vom Horizont bis über deinen Kopf sind es neun Fäuste.',
   tipMoon: 'Stell dich so, dass der Mond hinter dir steht',
   tipMoonMore: 'oder hinter einem Haus. Dann siehst du mehr.',
-  closingEnd: '„Die Reise endet hier. Die Milchstrasse nicht.“',
   conditions: 'Bedingungen heute Nacht',
   darkness: { question: 'Wie dunkel ist es dort?', choose: 'Stufe wählen' },
   card: {
@@ -332,7 +329,6 @@ const uiDe = {
     locating: 'Standort wird gesucht …',
     locate: 'Meinen Standort verwenden',
     refused: 'Dein Standort ist gerade nicht verfügbar. Such deinen Ort einfach oben.',
-    skip: 'Überspringen',
   },
 };
 
@@ -340,8 +336,6 @@ export type TonightUi = typeof uiDe;
 
 const uiEn: TonightUi = {
   title: 'Tonight',
-  closingTop: '“And you can see all of this. Tonight, above you.”',
-  skippedLine: '“Find yourself a dark spot tonight, away from street lights, and look up.”',
   question: 'Where are you tonight?',
   skyLabel: 'What you can see tonight',
   when: 'When are you looking?',
@@ -359,7 +353,6 @@ const uiEn: TonightUi = {
   tipFistMore: 'at arm’s length is about 10°. From the horizon to above your head it is nine fists.',
   tipMoon: 'Stand so that the Moon is behind you',
   tipMoonMore: 'or behind a house. Then you see more.',
-  closingEnd: '“The journey ends here. The Milky Way does not.”',
   conditions: 'Conditions tonight',
   darkness: { question: 'How dark is it there?', choose: 'Choose a level' },
   card: {
@@ -384,7 +377,6 @@ const uiEn: TonightUi = {
     locating: 'Finding your location …',
     locate: 'Use my location',
     refused: 'Your location is not available right now. Just search for your place above.',
-    skip: 'Skip',
   },
 };
 

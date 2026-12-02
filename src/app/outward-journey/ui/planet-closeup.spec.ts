@@ -46,14 +46,11 @@ describe('PlanetCloseup', () => {
     localStorage.clear();
   });
 
-  it('links to the travel planner with this object and its stage, in free exploration only', async () => {
+  it('links to the travel planner with this object and its stage', async () => {
     TestBed.inject(ZoomState).settleAt(2);
     await fixture.whenStable();
     const link = [...el.querySelectorAll('a')].find((a) => a.textContent?.includes('Wie lange bräuchte ich dorthin?'));
     expect(link?.getAttribute('href')).toBe('/module/lichtgeschwindigkeit?ziel=jupiter&von=sonnensystem');
-    ui.variant.set('hauptreise');
-    await fixture.whenStable();
-    expect(el.textContent).not.toContain('Wie lange bräuchte ich dorthin?');
   });
 
   it('shows the planet with its distance, line and Aha, and focuses the way back', () => {

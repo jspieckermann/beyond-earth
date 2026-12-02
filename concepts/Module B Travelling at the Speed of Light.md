@@ -8,7 +8,7 @@ Nov 23, 2026 · @Joerg · Verfeinerung von Modul B aus „Concept Experience the
 
 Modul A zeigt, wie weit alles ist. Modul B macht daraus eine Reise, die man selbst plant und deren Dauer man an einem Menschenleben messen kann. Die Nutzer merken: Schon der nächste Stern ist mit allem, was Menschen je gebaut haben, unerreichbar. Und selbst mit fast Lichtgeschwindigkeit bleibt die Galaxie eine Sache von Generationen, auf der Erde jedenfalls.
 
-- **Platz in der Hauptreise:** Akt 2 „Aufbrechen“, direkt nach der Reise nach draussen (A).
+- **Platz in der Reise:** Karte 2 von 6 im Tutorial durch die Module, mit kurzer Beschreibung, Bildern aus dem Modul und „Eintauchen“ (siehe Konzept „Die Reise“).
 - **Einstieg aus Modul A:** In jeder Nahansicht von Modul A steht „Wie lange bräuchte ich dorthin?“. Es öffnet Modul B mit diesem Ziel.
 - **Lernziel:** Nach dem Modul können Nutzer einen Satz wiedergeben wie: „Mit der schnellsten Sonde, die wir haben, wären wir 75.000 Jahre zum nächsten Stern unterwegs, das sind rund 3.000 Generationen.“
 - **Gefühl am Ende:** Demut vor den Entfernungen. Und Staunen darüber, dass die Zeit selbst langsamer wird, je schneller man reist.
@@ -153,14 +153,12 @@ Gerechnet nach den Regeln oben (Lj = Lichtjahre, J = Jahre).
 ## Zusammenspiel mit anderen Modulen
 
 - **Aus Modul A:** „Wie lange bräuchte ich dorthin?“ in jeder Nahansicht öffnet Modul B mit dem Ziel. Ein „Zurück zu …“ führt wieder an dieselbe Stelle in Modul A.
-## Zwei Fassungen: Hauptreise und freies Erkunden
+## Umfang
 
-| Fassung | Ziele | Tempo | Dauer | Vertiefungen |
-| --- | --- | --- | --- | --- |
-| Hauptreise | fest geführt: Proxima Centauri | drei Stationen nacheinander: Voyager 1, 20 %, 99 % | ca. 2 min | keine |
-| Freies Erkunden | alle Orte aus Modul A | freier Regler und Vorgaben | offen | Geschichtsvergleich, Hinweise zur Ausdehnung, Teilen |
-
-In der Hauptreise erleben die Nutzer am selben Ziel drei Tempi: erst die ernüchternden 75.000 Jahre, dann eine Generation, dann die Zeitdilatation.
+- **Ziele:** alle Orte aus Modul A
+- **Tempo:** freier Regler und Vorgaben
+- **Dauer:** offen
+- **Vertiefungen:** Geschichtsvergleich, Hinweise zur Ausdehnung, Teilen
 
 ## Bild, Stille und Haptik
 
@@ -222,7 +220,7 @@ In der Hauptreise erleben die Nutzer am selben Ziel drei Tempi: erst die ernüch
 
 Module A shows how far away everything is. Module B turns that into a journey you plan yourself and whose length you can measure against a human life. Users notice: even the nearest star is out of reach with everything people have ever built. And even at almost the speed of light, the galaxy remains a matter of generations, on Earth at least.
 
-- **Place in the main journey:** Act 2 "Setting out", right after the journey outwards (A).
+- **Place in the journey:** card 2 of 6 in the tutorial through the modules, with a short description, pictures from the module and "Eintauchen" (see the concept "The journey").
 - **Entry from Module A:** every close-up in Module A offers "How long would it take me to get there?". It opens Module B with this destination.
 - **Learning goal:** after the module, users can repeat a sentence like: "With the fastest probe we have, we would be on our way to the nearest star for 75,000 years, about 3,000 generations."
 - **Feeling at the end:** humility before the distances. And wonder that time itself slows down the faster you travel.
@@ -367,14 +365,12 @@ Calculated by the rules above (ly = light-years, y = years).
 ## Interplay with other modules
 
 - **From Module A:** "How long would it take me to get there?" in every close-up opens Module B with the destination. A "Back to …" leads back to the same place in Module A.
-## Two versions: main journey and free exploration
+## Scope
 
-| Version | Destinations | Speed | Duration | Depth |
-| --- | --- | --- | --- | --- |
-| Main journey | fixed and guided: Proxima Centauri | three stations one after the other: Voyager 1, 20 %, 99 % | about 2 min | none |
-| Free exploration | all places from Module A | free slider and presets | open | comparison with history, notes on expansion, sharing |
-
-In the main journey users experience three speeds at the same destination: first the sobering 75,000 years, then one generation, then time dilation.
+- **Destinations:** all places from Module A
+- **Speed:** free slider and presets
+- **Duration:** open
+- **Depth:** comparison with history, notes on expansion, sharing
 
 ## Picture, silence and haptics
 

@@ -1,0 +1,75 @@
+<main class="journey">
+  <header class="top">
+    <a routerLink="/" class="icon" [attr.aria-label]="common().backToSky">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12" />
+        <path d="M18 6L6 18" />
+      </svg>
+    </a>
+    <nav class="dots" [attr.aria-label]="t().cards">
+      @for (dot of dots(); track dot.link) {
+        <a [routerLink]="dot.link" class="dot" [class.now]="dot.current" [attr.aria-label]="dot.label" [attr.aria-current]="dot.current ? 'step' : null"></a>
+      }
+    </nav>
+  </header>
+
+  <p class="sr-only" aria-live="polite">{{ announcement() }}</p>
+
+  @for (c of [current()]; track c.slug) {
+    <article class="card" [class.back]="direction() === 'back'" (pointerdown)="swipeFrom($event)" (pointerup)="swipeTo($event)">
+      <div class="words">
+        @switch (c.kind) {
+          @case ('module') {
+            @if (module(); as m) {
+              <p class="kicker">
+                {{ t().moduleLabel(m.id, number()) }}
+                @if (m.explored) {
+                  <span class="explored">{{ t().explored }}</span>
+                }
+              </p>
+              <h1 #heading tabindex="-1">{{ m.title }}</h1>
+              <p class="line">{{ m.line }}</p>
+              <p class="text">{{ m.description }}</p>
+              <a [routerLink]="c.target" class="primary">{{ t().dive }}</a>
+            }
+          }
+          @case ('closing') {
+            <p class="kicker">{{ t().closingLabel(number()) }}</p>
+            <h1 #heading tabindex="-1">{{ t().closing.title }}</h1>
+            <p class="line">{{ t().closing.line }}</p>
+            <p class="text">{{ t().closing.text }}</p>
+            <a [routerLink]="c.target" class="primary">{{ t().closing.open }}</a>
+          }
+        }
+      </div>
+
+      @if (pictures().length) {
+        <div class="pictures" [style.--count]="pictures().length" [style.--columns]="columns()">
+          @for (p of pictures(); track p.src) {
+            <img [ngSrc]="p.src" [width]="p.width" [height]="p.height" [alt]="p.alt" priority />
+          }
+        </div>
+      }
+    </article>
+  }
+
+  <nav class="turn" [attr.aria-label]="t().cards">
+    @if (previous(); as link) {
+      <a [routerLink]="link" class="back-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+        {{ t().back }}
+      </a>
+    } @else {
+      <span></span>
+    }
+    @if (next(); as link) {
+      <a [routerLink]="link" class="next-link">
+        {{ t().next }}
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+      </a>
+    } @else {
+      <a routerLink="/" class="next-link">{{ t().closing.toSky }}</a>
+    }
+  </nav>
+
+</main>

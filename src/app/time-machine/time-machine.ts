@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, input, output, signal, untracked, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BirthYear } from '../core/birth-year';
 import { CLOCK } from '../core/clock';
@@ -8,11 +8,10 @@ import { Haptics } from '../core/haptics';
 import { LayoutMode } from '../core/layout-mode';
 import { BirthStarCard, CardPicture } from '../core/share-card';
 import { ShareCardDialog } from '../core/share-card-dialog';
-import { EXAMPLE_STAR_ID } from './data/birth-stars';
 import { COMMON } from '../core/i18n';
 import { Lang, Language, localized } from '../core/language';
 import { MODULE_TEXT } from '../home/data/modules';
-import { MAIN_JOURNEY_STATIONS, Station, stations as stationsIn } from './data/stations';
+import { Station, stations as stationsIn } from './data/stations';
 import { figureDrawing, figureSvg } from './engine/figure-drawing';
 import { ladderRows } from './engine/ladder';
 import { ageIn, birthStarFor, cardSentence } from './engine/light';
@@ -20,7 +19,6 @@ import { TIME_MACHINE_TEXT } from './i18n';
 import { BirthStarPart } from './ui/birth-star';
 import { LightLadder } from './ui/light-ladder';
 
-export type TimeMachineVariant = 'freies-erkunden' | 'hauptreise';
 
 /** Width of the constellation picture on the card, in pixels. */
 const CARD_FIGURE_WIDTH = 960;
@@ -44,8 +42,6 @@ async function figurePicture(figure: Parameters<typeof figureDrawing>[0], starId
 /**
  * Modul D "Licht als Zeitmaschine" on one page: why every look at the sky is a look into the past, the user's birth
  * star, and the light ladder from the Moon to the oldest light. Stands on its own: no links to other modules.
- * Embeddable like Modul A–C: the module page uses the free-exploration variant; the guided journey can embed
- * `hauptreise` and listen to `completed`.
  */
 @Component({
   selector: 'app-time-machine',
@@ -55,9 +51,6 @@ async function figurePicture(figure: Parameters<typeof figureDrawing>[0], starId
   styleUrl: './time-machine.css',
 })
 export class TimeMachine {
-  readonly variant = input<TimeMachineVariant>('freies-erkunden');
-  /** Main-journey variant: "Weiter" at the end of the page. */
-  readonly completed = output<void>();
 
   private readonly birthYear = inject(BirthYear);
   private readonly clock = inject(CLOCK);
@@ -73,7 +66,6 @@ export class TimeMachine {
   protected readonly t = localized(TIME_MACHINE_TEXT);
   protected readonly common = localized(COMMON);
   protected readonly title = computed(() => MODULE_TEXT[this.lang()].D.title);
-  protected readonly explore = computed(() => this.variant() === 'freies-erkunden');
   private readonly year = computed(() => this.clock().getFullYear());
 
   /** The birth star for the stored birth year, or null. */
@@ -82,28 +74,17 @@ export class TimeMachine {
     return birthYear === null ? null : { birthYear, age: ageIn(this.year(), birthYear), ...birthStarFor(this.year(), birthYear, this.lang()) };
   });
 
-  /** The stations of the ladder: all of them, or in the main journey the Sun, the birth star (or Arktur), the centre and Andromeda. */
-  private readonly stations = computed<readonly Station[]>(() => {
-    const all = stationsIn(this.lang());
-    if (this.explore()) {
-      return all;
-    }
-    const birth = this.birth();
-    const isStation = (id: string) => all.some((s) => s.id === id);
-    const middle = birth ? (isStation(birth.star.id) ? [birth.star.id] : []) : [EXAMPLE_STAR_ID];
-    const ids = new Set<string>([MAIN_JOURNEY_STATIONS[0], ...middle, ...MAIN_JOURNEY_STATIONS.slice(1)]);
-    return all.filter((s) => ids.has(s.id));
-  });
+  /** The stations of the ladder. */
+  private readonly stations = computed<readonly Station[]>(() => stationsIn(this.lang()));
 
   protected readonly rows = computed(() => {
     const birth = this.birth();
-    const explore = this.explore();
     return ladderRows(this.stations(), {
       year: this.year(),
       birth: birth ? { star: birth.star, birthYear: birth.birthYear, age: birth.age } : null,
-      units: explore,
-      lifeLine: explore,
-      reversals: explore,
+      units: true,
+      lifeLine: true,
+      reversals: true,
       lang: this.lang(),
     });
   });
@@ -180,7 +161,4 @@ export class TimeMachine {
     this.destroyRef.onDestroy(() => observer.disconnect());
   }
 
-  protected finish(): void {
-    this.completed.emit();
-  }
 }
