@@ -70,7 +70,7 @@ import { LANGUAGE_NAMES, SETTINGS_TEXT } from './i18n';
     h1:focus { outline: none; }
     .setting {
       margin-top: 16px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center;
-      padding: 14px 16px; border-radius: var(--radius-box); border: 1px solid var(--color-box-line); background: var(--color-surface);
+      padding: 14px 16px; border-radius: var(--radius-box); border: 1px solid var(--color-line); background: var(--color-surface);
     }
     .top + .setting { margin-top: 28px; }
     .text { display: flex; flex-direction: column; gap: 4px; }
@@ -85,7 +85,7 @@ import { LANGUAGE_NAMES, SETTINGS_TEXT } from './i18n';
     .knob { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--color-ink-soft); }
     .switch[aria-checked='true'] { background: var(--color-accent-wash); border-color: var(--color-starlight); }
     .switch[aria-checked='true'] .knob { left: 23px; background: var(--color-starlight); }
-    .hint { margin: 12px 0 0; padding: 10px 14px; border-radius: var(--radius-box); border: 1px solid var(--color-line); background: var(--color-surface); font-size: 14px; color: var(--color-ink-soft); }
+    .hint { margin: 12px 0 0; padding: 10px 14px; border-radius: var(--radius-box); background: var(--color-surface); font-size: 14px; color: var(--color-ink-soft); }
     .language { grid-template-columns: 1fr; }
     .choices { display: flex; gap: 8px; }
     .choice {
