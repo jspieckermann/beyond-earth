@@ -1,7 +1,7 @@
 import { EnvironmentProviders, Service, effect, inject, makeEnvironmentProviders, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
-import { APP_NAME } from './i18n';
+import { TAB_TITLE } from './i18n';
 import { Lang, Language } from './language';
 
 /** A page's name in a language; routes put it in their data as `pageName`. */
@@ -9,9 +9,9 @@ export type PageName = (lang: Lang) => string;
 
 export const isPageName = (value: unknown): value is PageName => typeof value === 'function';
 
-/** "<page> · <app>" in a language, or the app name alone for the home screen. */
+/** "<page> · Beyond Earth" in a language, or the tab title alone for the home screen. */
 export function documentTitle(lang: Lang, name: PageName | null): string {
-  return name ? `${name(lang)} · ${APP_NAME[lang]}` : APP_NAME[lang];
+  return name ? `${name(lang)} · ${TAB_TITLE}` : TAB_TITLE;
 }
 
 /** Sets the document title from the route's `pageName` and sets it again when the language changes. */

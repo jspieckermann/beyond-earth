@@ -30,20 +30,20 @@ describe('routes', { timeout: 30_000 }, () => {
 
   it('shows the home screen at the root', async () => {
     expect(await harness.navigateByUrl('/')).toBeInstanceOf(HomePage);
-    expect(title()).toBe('Die Milchstrasse erleben');
+    expect(title()).toBe('Beyond Earth');
   });
 
   for (const [path, name] of [['/meine-sterne', 'Meine Sterne']]) {
     it(`shows a placeholder for ${path}`, async () => {
       expect(await harness.navigateByUrl(path)).toBeInstanceOf(PlaceholderPage);
       expect(heading()).toBe(name);
-      expect(title()).toBe(`${name} · Die Milchstrasse erleben`);
+      expect(title()).toBe(`${name} · Beyond Earth`);
     });
   }
 
   it('opens the tutorial at card 1, and sends an unknown card there', async () => {
     expect(await harness.navigateByUrl('/reise')).toBeInstanceOf(TheJourneyPage);
-    expect(title()).toBe('Die Reise · Die Milchstrasse erleben');
+    expect(title()).toBe('Die Reise · Beyond Earth');
     expect(heading()).toBe('Die Reise nach draussen');
     expect(await harness.navigateByUrl('/reise/zeitmaschine')).toBeInstanceOf(TheJourneyPage);
     expect(heading()).toBe('Licht als Zeitmaschine');
@@ -51,24 +51,24 @@ describe('routes', { timeout: 30_000 }, () => {
 
   it('opens the settings', async () => {
     expect(await harness.navigateByUrl('/einstellungen')).toBeInstanceOf(SettingsPage);
-    expect(title()).toBe('Einstellungen · Die Milchstrasse erleben');
+    expect(title()).toBe('Einstellungen · Beyond Earth');
     expect(heading()).toBe('Einstellungen');
   });
 
   it('opens Heute Nacht', async () => {
     expect(await harness.navigateByUrl('/heute-nacht')).toBeInstanceOf(TonightPage);
-    expect(title()).toBe('Heute Nacht · Die Milchstrasse erleben');
+    expect(title()).toBe('Heute Nacht · Beyond Earth');
     expect(heading()).toBe('Heute Nacht');
   });
 
   it('opens the outward journey for Modul A', async () => {
     expect(await harness.navigateByUrl('/module/reise-nach-draussen')).toBeInstanceOf(OutwardJourneyPage);
-    expect(title()).toBe('Die Reise nach draussen · Die Milchstrasse erleben');
+    expect(title()).toBe('Die Reise nach draussen · Beyond Earth');
   });
 
   it('opens the travel planner for Modul B, with its destination from the address', async () => {
     expect(await harness.navigateByUrl('/module/lichtgeschwindigkeit')).toBeInstanceOf(LightSpeedPage);
-    expect(title()).toBe('Reisen mit Lichtgeschwindigkeit · Die Milchstrasse erleben');
+    expect(title()).toBe('Reisen mit Lichtgeschwindigkeit · Beyond Earth');
     expect(heading()).toBe('Reisen mit Lichtgeschwindigkeit');
     await harness.navigateByUrl('/module/lichtgeschwindigkeit?ziel=sirius&von=alpha-centauri');
     expect((harness.routeNativeElement as HTMLElement).querySelector('.goal-name')?.textContent).toBe('Sirius');
@@ -76,13 +76,13 @@ describe('routes', { timeout: 30_000 }, () => {
 
   it('opens Modul C "Das galaktische Jahr"', async () => {
     expect(await harness.navigateByUrl('/module/galaktisches-jahr')).toBeInstanceOf(GalacticYearPage);
-    expect(title()).toBe('Das galaktische Jahr · Die Milchstrasse erleben');
+    expect(title()).toBe('Das galaktische Jahr · Beyond Earth');
     expect(heading()).toBe('Das galaktische Jahr');
   });
 
   it('opens Modul D "Licht als Zeitmaschine"', async () => {
     expect(await harness.navigateByUrl('/module/zeitmaschine')).toBeInstanceOf(TimeMachinePage);
-    expect(title()).toBe('Licht als Zeitmaschine · Die Milchstrasse erleben');
+    expect(title()).toBe('Licht als Zeitmaschine · Beyond Earth');
     expect(heading()).toBe('Licht als Zeitmaschine');
   });
 
@@ -93,24 +93,24 @@ describe('routes', { timeout: 30_000 }, () => {
   it('opens Modul E "Das Unsichtbare"', async () => {
     expect(await harness.navigateByUrl('/module/das-unsichtbare')).toBeInstanceOf(TheUnseenPage);
     expect(heading()).toBe('Das Unsichtbare');
-    expect(title()).toBe('Das Unsichtbare · Die Milchstrasse erleben');
+    expect(title()).toBe('Das Unsichtbare · Beyond Earth');
   });
 
   it('titles and names pages in English, and follows a switch at once', async () => {
     const language = TestBed.inject(Language);
     language.set('en');
     await harness.navigateByUrl('/');
-    expect(title()).toBe('Experience the Milky Way');
+    expect(title()).toBe('Beyond Earth');
     await harness.navigateByUrl('/einstellungen');
-    expect(title()).toBe('Settings · Experience the Milky Way');
+    expect(title()).toBe('Settings · Beyond Earth');
     await harness.navigateByUrl('/module/das-unsichtbare');
     expect(heading()).toBe('The unseen');
-    expect(title()).toBe('The unseen · Experience the Milky Way');
+    expect(title()).toBe('The unseen · Beyond Earth');
     await harness.navigateByUrl('/module/zeitmaschine');
-    expect(title()).toBe('Light as a time machine · Experience the Milky Way');
+    expect(title()).toBe('Light as a time machine · Beyond Earth');
     language.set('de');
     TestBed.tick();
-    expect(title()).toBe('Licht als Zeitmaschine · Die Milchstrasse erleben');
+    expect(title()).toBe('Licht als Zeitmaschine · Beyond Earth');
     localStorage.clear();
   });
 

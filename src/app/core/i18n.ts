@@ -16,6 +16,9 @@ export function perLanguage<T>(build: (lang: Lang) => T): (lang: Lang) => T {
 /** The name of the app in each language. */
 export const APP_NAME: Readonly<Record<Lang, string>> = { de: 'Die Milchstrasse erleben', en: 'Experience the Milky Way' };
 
+/** The name shown in the browser tab, the same in every language. */
+export const TAB_TITLE = 'Beyond Earth';
+
 const de = {
   appName: APP_NAME.de,
   backToSky: 'Zurück zum Himmel',

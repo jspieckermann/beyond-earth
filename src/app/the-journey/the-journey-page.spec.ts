@@ -58,7 +58,7 @@ describe('TheJourneyPage', { timeout: 30_000 }, () => {
 
   it('starts with the card of Modul A at /reise', async () => {
     await open('/reise');
-    expect(TestBed.inject(Title).getTitle()).toBe('Die Reise · Die Milchstrasse erleben');
+    expect(TestBed.inject(Title).getTitle()).toBe('Die Reise · Beyond Earth');
     expect(el().querySelector('.kicker')?.textContent?.trim()).toBe('Modul A · 1 von 6');
     expect(h1()?.textContent).toBe('Die Reise nach draussen');
     expect(link('Eintauchen')?.getAttribute('href')).toBe('/module/reise-nach-draussen');
