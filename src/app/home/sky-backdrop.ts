@@ -57,34 +57,35 @@ import { createStarField } from './data/star-field';
     }
     .drift { position: absolute; inset: 0; --u: calc(100cqw / 390); }
     .cloud { position: absolute; inset: 0; width: 100%; height: 100%; }
+    /*
+     * Soft edges come from the gradients alone, never from filter: blur(). Phone browsers drop blurred
+     * layers this large (the glow is thousands of device pixels wide), and the band then vanishes.
+     * Each band is as high as its blur used to spread it, and fades out over more stops instead.
+     */
     .band { position: absolute; border-radius: 50%; }
     .glow {
-      left: calc(var(--u) * -995); top: calc(var(--u) * 272);
-      width: calc(var(--u) * 2400); height: calc(var(--u) * 220);
+      left: calc(var(--u) * -995); top: calc(var(--u) * 244);
+      width: calc(var(--u) * 2400); height: calc(var(--u) * 276);
       transform: rotate(-47.7deg);
-      background: radial-gradient(ellipse at center, rgb(120 140 210 / 0.2) 0%, rgb(80 95 170 / 0.09) 45%, transparent 72%);
-      filter: blur(calc(var(--u) * 28));
+      background: radial-gradient(ellipse at center, rgb(120 140 210 / 0.18) 0%, rgb(100 118 192 / 0.12) 25%, rgb(80 95 170 / 0.065) 45%, rgb(80 95 170 / 0.025) 58%, transparent 70%);
     }
     .mid {
-      left: calc(var(--u) * -695); top: calc(var(--u) * 322);
-      width: calc(var(--u) * 1800); height: calc(var(--u) * 120);
+      left: calc(var(--u) * -695); top: calc(var(--u) * 308);
+      width: calc(var(--u) * 1800); height: calc(var(--u) * 148);
       transform: rotate(-47.7deg);
-      background: radial-gradient(ellipse at 52% 50%, rgb(215 214 235 / 0.28) 0%, rgb(160 170 220 / 0.13) 45%, transparent 75%);
-      filter: blur(calc(var(--u) * 14));
+      background: radial-gradient(ellipse at 52% 50%, rgb(215 214 235 / 0.25) 0%, rgb(185 190 228 / 0.17) 25%, rgb(160 170 220 / 0.09) 45%, rgb(160 170 220 / 0.035) 58%, transparent 70%);
     }
     .core {
-      left: calc(var(--u) * -95); top: calc(var(--u) * 360);
-      width: calc(var(--u) * 600); height: calc(var(--u) * 46);
+      left: calc(var(--u) * -95); top: calc(var(--u) * 351);
+      width: calc(var(--u) * 600); height: calc(var(--u) * 64);
       transform: rotate(-47.7deg);
-      background: radial-gradient(ellipse at 48% 50%, rgb(255 236 205 / 0.3) 0%, rgb(230 215 200 / 0.12) 50%, transparent 78%);
-      filter: blur(calc(var(--u) * 9));
+      background: radial-gradient(ellipse at 48% 50%, rgb(255 236 205 / 0.27) 0%, rgb(240 225 202 / 0.17) 25%, rgb(230 215 200 / 0.08) 45%, rgb(230 215 200 / 0.03) 58%, transparent 70%);
     }
     .dust {
-      left: calc(var(--u) * -60); top: calc(var(--u) * 378);
-      width: calc(var(--u) * 540); height: calc(var(--u) * 14);
+      left: calc(var(--u) * -60); top: calc(var(--u) * 373);
+      width: calc(var(--u) * 540); height: calc(var(--u) * 24);
       transform: rotate(-46deg);
-      background: radial-gradient(ellipse at 45% 50%, rgb(3 5 12 / 0.75) 0%, rgb(3 5 12 / 0.35) 55%, transparent 80%);
-      filter: blur(calc(var(--u) * 5));
+      background: radial-gradient(ellipse at 45% 50%, rgb(3 5 12 / 0.6) 0%, rgb(3 5 12 / 0.4) 25%, rgb(3 5 12 / 0.18) 45%, rgb(3 5 12 / 0.06) 58%, transparent 70%);
     }
     @media (prefers-reduced-motion: no-preference) {
       .drift { animation: drift 120s ease-in-out infinite alternate; }

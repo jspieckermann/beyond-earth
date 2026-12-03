@@ -17,7 +17,7 @@ test.describe('home screen', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
     await expect(page).toHaveTitle('Die Milchstrasse erleben');
     await expect(page.getByRole('heading', { level: 1, name: 'Die Milchstrasse erleben' })).toBeAttached();
-    await expect(page.getByText('„Heute Nacht zieht das Band über dich hinweg.“')).toBeVisible();
+    await expect(page.getByText('„Du stehst mitten in der Milchstrasse.“')).toBeVisible();
   });
 
   test('shows the five module stars in journey order, without the Sandkorn-Welt or Sterne zählen', async ({ page }) => {

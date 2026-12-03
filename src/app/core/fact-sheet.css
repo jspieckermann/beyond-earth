@@ -19,7 +19,7 @@
   border-radius: 26px;
   background: color-mix(in srgb, var(--color-night-800) 86%, transparent);
   backdrop-filter: blur(20px);
-  border: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
+  border: 1px solid var(--color-box-line);
   max-height: 70vh;
   overflow: auto;
 }

@@ -77,7 +77,7 @@ const SCALE = [1, 2, 3, 4, 5] as const;
       padding: 16px 18px;
       border-radius: var(--radius-box);
       background: var(--color-surface);
-      border: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
+      border: 1px solid var(--color-box-line);
       backdrop-filter: blur(12px);
       color: var(--color-ink);
       text-decoration: none;

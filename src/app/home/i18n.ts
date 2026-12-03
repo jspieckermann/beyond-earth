@@ -1,7 +1,7 @@
 import { Lang } from '../core/language';
 
 const de = {
-  greeting: '„Heute Nacht zieht das Band über dich hinweg.“',
+  greeting: '„Du stehst mitten in der Milchstrasse.“',
   hint: 'Wähle einen Stern am Band, um einzutauchen.',
   journey: 'Die Reise',
   myStars: 'Meine Sterne',
@@ -21,7 +21,7 @@ const de = {
 export type HomeTexts = typeof de;
 
 const en: HomeTexts = {
-  greeting: '“Tonight the band drifts across the sky above you.”',
+  greeting: '“You are standing inside the Milky Way.”',
   hint: 'Choose a star on the band to dive in.',
   journey: 'The journey',
   myStars: 'My stars',

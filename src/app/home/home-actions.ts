@@ -35,8 +35,8 @@ import { RouterLink } from '@angular/router';
     .action {
       min-height: 48px;
       border-radius: 24px;
-      border: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
-      background: color-mix(in srgb, var(--color-ink) 4%, transparent);
+      border: 1px solid var(--color-box-line);
+      background: var(--color-surface);
       color: var(--color-ink);
       font-size: 14px;
       font-weight: 500;

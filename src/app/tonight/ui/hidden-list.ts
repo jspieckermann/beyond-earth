@@ -24,7 +24,7 @@ import { ObjectThumb } from './object-thumb';
     ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
     li {
       display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: center;
-      padding: 8px 10px; border-radius: 12px; border: 1px solid var(--color-line);
+      padding: 8px 10px; border-radius: 12px; border: 1px solid var(--color-box-line);
     }
     app-object-thumb { --thumb-size: 48px; opacity: 0.7; }
     .text { display: flex; flex-direction: column; min-width: 0; }

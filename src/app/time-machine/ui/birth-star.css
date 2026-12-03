@@ -68,6 +68,7 @@ p {
   padding: 14px;
   border-radius: var(--radius-box);
   background: var(--color-surface);
+  border: 1px solid var(--color-box-line);
 }
 
 .ask {

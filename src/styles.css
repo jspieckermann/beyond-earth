@@ -21,12 +21,14 @@
   --color-starlight: #f3d9a4;
   --color-star-explored: #fff4dc;
   --color-star-faint: #c9cce0;
-  /* Boxes on the night sky: a quiet blue, slightly see-through, with modest corners (--radius-box). */
-  --color-surface: rgb(20 26 52 / 0.55);
+  /* Boxes on the night sky: a quiet blue, mostly opaque so AMOLED screens do not swallow it, with modest corners (--radius-box). */
+  --color-surface: rgb(28 36 70 / 0.85);
   --radius-box: 10px;
   --color-popover: rgb(14 19 40 / 0.9);
   --color-line: rgb(195 198 214 / 0.16);
   --color-line-strong: rgb(195 198 214 / 0.45);
+  /* The outline of a box, card or dialog: 3:1 on every background (WCAG 1.4.11, palette.spec.ts). Separators keep --color-line. */
+  --color-box-line: rgb(195 198 214 / 0.45);
   --color-accent-line: rgb(243 217 164 / 0.45);
   --color-accent-wash: rgb(243 217 164 / 0.12);
   --color-horizon: #010208;
@@ -82,6 +84,7 @@ html.night {
   --color-popover: rgb(20 1 0 / 0.92);
   --color-line: rgb(255 106 85 / 0.22);
   --color-line-strong: rgb(255 106 85 / 0.7);
+  --color-box-line: rgb(255 106 85 / 0.22);
   --color-accent-line: rgb(255 122 92 / 0.5);
   --color-accent-wash: rgb(255 122 92 / 0.12);
   --color-horizon: #000000;

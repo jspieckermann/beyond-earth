@@ -52,7 +52,7 @@ import { ObjectThumb } from './object-thumb';
     }
   `,
   styles: `
-    :host { display: block; border: 1px solid var(--color-line); border-radius: var(--radius-box); background: var(--color-surface); overflow: hidden; }
+    :host { display: block; border: 1px solid var(--color-box-line); border-radius: var(--radius-box); background: var(--color-surface); overflow: hidden; }
     .head {
       width: 100%; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center;
       padding: 10px 12px 10px 10px; border: 0; background: none; color: var(--color-ink); font: inherit; text-align: left; cursor: pointer;

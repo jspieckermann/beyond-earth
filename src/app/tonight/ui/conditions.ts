@@ -26,7 +26,7 @@ import { Conditions } from '../engine/summary';
     :host { display: block; }
     ul {
       list-style: none; margin: 0; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px;
-      border-radius: 12px; border: 1px solid var(--color-line); font-size: 14px; color: var(--color-ink-soft);
+      border-radius: 12px; border: 1px solid var(--color-box-line); font-size: 14px; color: var(--color-ink-soft);
     }
     li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
     svg { margin-top: 2px; color: var(--color-starlight); }
