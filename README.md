@@ -190,6 +190,18 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## Deployment (Cloudflare Workers)
+
+The app is a static single-page app and is hosted on Cloudflare Workers as static assets, at https://beyond-earth.jspieckermann.workers.dev. The Worker is connected to this GitHub repository, and every push to `main` is published.
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npx ng build` |
+| Deploy command | `npx wrangler deploy` |
+| Node version | from `.nvmrc` |
+
+[wrangler.jsonc](wrangler.jsonc) uploads `dist/beyond-earth/browser` and answers unknown paths such as `/einstellungen` with `index.html`, so the Angular router can take over. Response headers (long caching for the hashed build files, a few security headers) are set in [public/_headers](public/_headers).
+
 ## Running unit tests
 
 To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:

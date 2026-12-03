@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers: serves the built app as static assets, no Worker code.
+  "name": "beyond-earth",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist/beyond-earth/browser",
+    // Unknown paths such as /einstellungen get index.html, so the Angular router can take over.
+    "not_found_handling": "single-page-application"
+  }
+}
