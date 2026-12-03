@@ -6,7 +6,7 @@
     </button>
     <p class="distance">
       <span>{{ planet().distance }}</span>
-      <span class="light">{{ planet().reference }}@if (planet().light) { · {{ t().closeup.light }} {{ planet().light }}}</span>
+      <span class="light">{{ planet().reference }}@if (lightTime()) { · {{ t().closeup.light }} {{ lightTime() }}}</span>
     </p>
   </div>
 

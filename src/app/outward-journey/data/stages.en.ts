@@ -97,8 +97,3 @@ export const STAGE_EN: Readonly<Record<StageId, StageText>> = {
     alt: 'A web of glowing threads and knots of clusters of galaxies, with large voids in between. Marked are the Laniakea Supercluster, the Bullet Cluster, the Boötes Void, the Hercules–Corona Borealis Great Wall, Webb’s First Deep Field, the distant galaxy JADES-GS-z14-0, the quasar TON 618 and the cosmic microwave background.',
   },
 };
-
-/** The way-home line and the hand-over line, in English. */
-export const LINES_EN = {
-  home: '“All of this. And in the middle of it: us.”',
-};

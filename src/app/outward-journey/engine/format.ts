@@ -49,6 +49,12 @@ const UNITS = {
   },
 } as const;
 
+/** True when formatDistance gives this distance in light-years: its light time would only say the same again. */
+export const isInLightYears = (metres: number): boolean => metres / LIGHT_YEAR_M >= 0.1;
+
+/** True when a distance written as text is in light-years ("ca. 4,37 Lichtjahre", "2.5 million light-years"). */
+export const namesLightYears = (distance: string): boolean => /lichtjahr|light-year/i.test(distance);
+
 /** A distance in metres in its most familiar unit, in a language's format. */
 export function formatDistance(metres: number, lang: Lang = 'de'): string {
   const u = UNITS[lang];

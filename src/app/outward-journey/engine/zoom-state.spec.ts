@@ -105,17 +105,17 @@ describe('ZoomState', () => {
     expect(zoom.restingStage()).toBe(0);
   });
 
-  it('takes at least 6 seconds through the emptiness', () => {
+  it('crosses the emptiness as quickly as any other stage', () => {
     const zoom = setup();
     zoom.flyTo(2);
     vi.advanceTimersByTime(5000);
     expect(zoom.restingStage()).toBe(2);
     zoom.step(1);
-    vi.advanceTimersByTime(6000);
+    vi.advanceTimersByTime(500);
     expect(zoom.restingStage()).toBeNull();
     expect(zoom.z()).toBeGreaterThan(2);
     expect(zoom.z()).toBeLessThan(3);
-    vi.advanceTimersByTime(1100);
+    vi.advanceTimersByTime(500);
     expect(zoom.restingStage()).toBe(3);
   });
 
@@ -140,7 +140,7 @@ describe('ZoomState', () => {
     expect(zoom.homeVisible()).toBe(true);
   });
 
-  it('flies home in about 10 seconds and completes the module', () => {
+  it('flies home at the pace of the stages and completes the module at the usual Earth', () => {
     const zoom = setup();
     const completed = vi.fn();
     zoom.onCompleted(completed);
@@ -148,11 +148,11 @@ describe('ZoomState', () => {
     vi.advanceTimersByTime(30_000);
     zoom.goHome();
     expect(zoom.phase()).toBe('returning');
-    vi.advanceTimersByTime(9_000);
+    // Six stages at 600 ms each, the emptiness included.
+    vi.advanceTimersByTime(3_400);
     expect(zoom.restingStage()).toBeNull();
-    vi.advanceTimersByTime(1_100);
+    vi.advanceTimersByTime(300);
     expect(zoom.restingStage()).toBe(0);
-    expect(zoom.home()).toBe(true);
     expect(completed).toHaveBeenCalledTimes(1);
   });
 
@@ -165,18 +165,6 @@ describe('ZoomState', () => {
     zoom.flyTo(0);
     vi.advanceTimersByTime(30_000);
     expect(completed).not.toHaveBeenCalled();
-    expect(zoom.home()).toBe(false);
-  });
-
-  it('starts over at the Earth', () => {
-    const zoom = setup();
-    zoom.flyTo(6);
-    vi.advanceTimersByTime(30_000);
-    zoom.goHome();
-    vi.advanceTimersByTime(11_000);
-    zoom.restart();
-    expect(zoom.home()).toBe(false);
-    expect(zoom.restingStage()).toBe(0);
   });
 
   it('moves to an absolute position', () => {

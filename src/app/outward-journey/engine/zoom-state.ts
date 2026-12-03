@@ -13,8 +13,8 @@ import {
   snapTarget,
 } from './zoom-math';
 
-/** Duration of the still pause through the emptiness when motion is reduced. */
-export const REDUCED_VOID_MS = 7000;
+/** Duration of the still pause through the emptiness when motion is reduced: as long as a stage's flight. */
+export const REDUCED_VOID_MS = 900;
 
 export type ZoomPhase = 'atStage' | 'moving' | 'returning';
 
@@ -57,7 +57,6 @@ export class ZoomState {
   private readonly flight = signal<'none' | 'flight' | 'return'>('none');
   private readonly homeOffered = signal(false);
   private readonly reachedUniverse = signal(false);
-  private readonly arrivedHome = signal(false);
   private readonly hasMoved = signal(false);
   private readonly settleState = signal<Settle>({ stage: 0, seq: 0 });
   private readonly reducedState = signal(this.mediaQuery?.matches ?? false);
@@ -75,8 +74,6 @@ export class ZoomState {
   readonly ahaVisible = computed(() => this.resting() !== null);
   /** True once "Und jetzt zurück. Nach Hause." may be offered. */
   readonly homeVisible = this.homeOffered.asReadonly();
-  /** True after arriving back at the Earth from the universe. */
-  readonly home = this.arrivedHome.asReadonly();
   /** False until the user zooms for the first time (drives the start hint). */
   readonly moved = this.hasMoved.asReadonly();
   readonly settled = this.settleState.asReadonly();
@@ -143,15 +140,6 @@ export class ZoomState {
   /** "Und jetzt zurück. Nach Hause.": the ~10 s return flight from the universe. */
   goHome(): void {
     this.start(0, RETURN_PACE, 'return');
-  }
-
-  /** Starts over at the Earth (end path "Nochmal reisen"). */
-  restart(): void {
-    this.stop();
-    this.reachedUniverse.set(false);
-    this.arrivedHome.set(false);
-    this.zState.set(0);
-    this.settle(0);
   }
 
   /**
@@ -248,11 +236,9 @@ export class ZoomState {
       this.homeOffered.set(true);
     }
     if (stage === 0 && this.reachedUniverse()) {
+      // Back at the Earth from the universe: the journey is complete. The Earth looks as it always does.
       this.reachedUniverse.set(false);
-      this.arrivedHome.set(true);
       this.completedListeners.forEach((listener) => listener());
-    } else if (stage !== 0) {
-      this.arrivedHome.set(false);
     }
   }
 

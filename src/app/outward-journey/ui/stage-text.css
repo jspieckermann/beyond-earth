@@ -87,6 +87,31 @@
   color: var(--color-star-explored);
 }
 
+/* The invisible stack of all stage texts (stage-text.ts): as high as the tallest of them. */
+.measure {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  align-items: end;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.measure .block {
+  grid-area: 1 / 1;
+}
+
+.measure .actions {
+  pointer-events: none;
+}
+
+.measure .icon {
+  width: 16px;
+  height: 16px;
+}
+
 .hint {
   margin: 4px 0 0;
   font-size: 12px;

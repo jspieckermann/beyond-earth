@@ -63,6 +63,17 @@ describe('journey overlay', { timeout: 30_000 }, () => {
     expect(el.querySelector('.scene')?.getAttribute('aria-label')).toContain('Bahnen der acht Planeten');
   });
 
+  it('adds the light time in the corner only while the distance is not yet in light-years', async () => {
+    await render();
+    host.zoom.flyTo(2);
+    advance(5000);
+    expect(el.querySelector('.corner .light')?.textContent).toContain('Licht');
+    host.zoom.flyTo(3);
+    advance(5000);
+    expect(el.querySelector('.corner .distance')?.textContent).toContain('Lichtjahre');
+    expect(el.querySelector('.corner .light')).toBeNull();
+  });
+
   it('shows the large distance only while moving', async () => {
     await render();
     const transit = el.querySelector<HTMLElement>('.transit');
@@ -105,10 +116,10 @@ describe('journey overlay', { timeout: 30_000 }, () => {
     document.body.appendChild(el);
     const stop = (name: string) =>
       [...el.querySelectorAll<HTMLButtonElement>('app-scale-bar button')].find((b) => b.textContent?.trim() === name) as HTMLButtonElement;
-    // Full bar: focus a stage button, then the stage texts grow and the bar turns compact.
+    // Full bar: focus a stage button, then the tallest stage text turns out too tall and the bar turns compact.
     stop('Mond').focus();
     expect(document.activeElement?.textContent?.trim()).toBe('Mond');
-    host.geometry.reportTextTop(300);
+    host.geometry.reportTextHeight(518);
     advance(10);
     expect(el.querySelector('app-scale-bar')?.classList).toContain('compact');
     expect(document.activeElement?.textContent?.trim()).toBe('Stufen');
@@ -130,6 +141,17 @@ describe('journey overlay', { timeout: 30_000 }, () => {
     el.remove();
   });
 
+  it('measures every stage text at once, hidden from assistive technology', async () => {
+    await render();
+    const measure = el.querySelector('app-stage-text .measure') as HTMLElement;
+    expect(measure.getAttribute('aria-hidden')).toBe('true');
+    expect(measure.hasAttribute('inert')).toBe(true);
+    // Seven stages, each with the links it can get.
+    expect(measure.querySelectorAll('.block').length).toBe(7);
+    expect(measure.textContent).toContain('Wie genau weiss man das?');
+    expect(measure.textContent).toContain('Und jetzt zurück. Nach Hause.');
+  });
+
   it('lets focus leave the scale bar for good', async () => {
     await render();
     document.body.appendChild(el);
@@ -137,7 +159,7 @@ describe('journey overlay', { timeout: 30_000 }, () => {
     document.body.appendChild(outside);
     el.querySelector<HTMLButtonElement>('app-scale-bar button')?.focus();
     outside.focus();
-    host.geometry.reportTextTop(300);
+    host.geometry.reportTextHeight(518);
     advance(10);
     expect(document.activeElement).toBe(outside);
     outside.remove();

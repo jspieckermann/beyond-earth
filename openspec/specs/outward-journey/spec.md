@@ -107,17 +107,17 @@ Each stage SHALL have a title, a poetic line, an Aha comparison and a fact sheet
 - **THEN** the sheet closes and focus returns to "Wie genau weiss man das?"
 
 ### Requirement: Distance and light time
-The current distance SHALL always be visible in its most familiar unit (km, Mio. km, Mrd. km, Lichtjahre, Mio. Lichtjahre, Mrd. Lichtjahre), with the light time below it, both in German number format. During zooming they SHALL change continuously. At rest the values SHALL be:
+The current distance SHALL always be visible in its most familiar unit (km, Mio. km, Mrd. km, Lichtjahre, Mio. Lichtjahre, Mrd. Lichtjahre), both in German number format. As long as the distance is not in light-years, the light time SHALL be shown below it; once the distance is in light-years, it already says how long light travels, and the light time SHALL NOT be shown. During zooming they SHALL change continuously. At rest the values SHALL be:
 
 | Stage | Distance | Light time |
 | --- | --- | --- |
 | Die Erde | 12.742 km | 0,04 s |
 | Erde und Mond | 384.400 km | 1,3 s |
 | Das Sonnensystem | 4,5 Mrd. km | 4 h 10 min |
-| Benachbarte Sternensysteme | 4,24 Lichtjahre | 4,2 Jahre |
-| Die ganze Milchstrasse | 100.000 Lichtjahre | 100.000 Jahre |
-| Die Lokale Gruppe | 10 Mio. Lichtjahre | 10 Mio. Jahre |
-| Das ganze Universum | 93 Mrd. Lichtjahre | seit 13,8 Mrd. Jahren |
+| Benachbarte Sternensysteme | 4,24 Lichtjahre | (not shown) |
+| Die ganze Milchstrasse | 100.000 Lichtjahre | (not shown) |
+| Die Lokale Gruppe | 10 Mio. Lichtjahre | (not shown) |
+| Das ganze Universum | 93 Mrd. Lichtjahre | (not shown) |
 
 #### Scenario: Values at a stage
 - **WHEN** the view rests at "Erde und Mond"
@@ -157,12 +157,12 @@ Up to the solar system the Earth SHALL be drawn as a sphere with its name ("Erde
 - **WHEN** the view rests at "Die Erde"
 - **THEN** no Earth marker and no "Erde ansehen" control is offered
 
-### Requirement: Stretched emptiness
-The zoom from "Das Sonnensystem" to "Benachbarte Sternensysteme" SHALL feel deliberately long. When it is played as a flight (after release, a jump or the way home), it SHALL take at least 6 seconds. During that stretch, nothing SHALL appear except the Earth marker, the distance and the scale bar.
+### Requirement: The emptiness
+The zoom from "Das Sonnensystem" to "Benachbarte Sternensysteme" crosses the emptiness between the stars. When it is played as a flight (after release, a jump or the way home), it SHALL take as long as the flight between any two other neighbouring stages. During that stretch, nothing SHALL appear except the Earth marker, the distance and the scale bar.
 
-#### Scenario: Nothing for a while
+#### Scenario: Through the emptiness at the usual pace
 - **WHEN** the view snaps from "Das Sonnensystem" outwards to "Benachbarte Sternensysteme"
-- **THEN** the flight takes at least 6 seconds, in which only the Earth marker, the distance and the scale bar are visible
+- **THEN** the flight takes as long as one stage elsewhere, and only the Earth marker, the distance and the scale bar are visible during it
 
 ### Requirement: Stage pictures and details
 Each stage SHALL show the following:
@@ -232,7 +232,7 @@ At "Das Sonnensystem" in free exploration, every planet SHALL be selectable thro
 - **THEN** one sentence about Europa's ocean under the ice is shown
 
 ### Requirement: Close-ups beyond the solar system
-In free exploration, the marked objects of the outer stages SHALL be selectable through their mark and their name and open the same close-up, with name, distance, light time where meaningful, poetic line, Aha and fact sheet, and a back control to their stage ("Zurück zu den benachbarten Sternensystemen", "Zurück zur Milchstrasse", "Zurück zur Stufe Lokale Gruppe", "Zurück zur Stufe Universum"):
+In free exploration, the marked objects of the outer stages SHALL be selectable through their mark and their name and open the same close-up, with name, distance, light time where meaningful (not where the distance is already in light-years), poetic line, Aha and fact sheet, and a back control to their stage ("Zurück zu den benachbarten Sternensystemen", "Zurück zur Milchstrasse", "Zurück zur Stufe Lokale Gruppe", "Zurück zur Stufe Universum"):
 - **Benachbarte Sternensysteme:** the Sun and the nine neighbouring stars, shown as glowing spheres. The Sun returns to this stage when it was opened here.
 - **Die ganze Milchstrasse:** Sagittarius A* (with the Event Horizon Telescope image) and the four arms (with the reconstruction or its crop around the Sun for the Orion arm).
 - **Die Lokale Gruppe:** the Milky Way, Andromeda, the Triangulum galaxy and the Large and Small Magellanic Clouds, each with a picture.
@@ -268,12 +268,11 @@ In a planet close-up the user SHALL be able to enter a birth year (optional, a f
 - **THEN** the age is shown without entering the year again
 
 ### Requirement: Way home and end
-At "Das ganze Universum", "Und jetzt zurück. Nach Hause." SHALL appear as a control together with the stage texts. Activating it SHALL play a return flight of about 10 seconds through all stages, lingering in the emptiness. Zooming back by hand SHALL also be possible. When the view arrives at "Die Erde" after having been at "Das ganze Universum", it SHALL show "All das. Und mittendrin: wir." In free exploration it SHALL then offer three paths: "Nochmal reisen" (from the Earth again), "Zu einer Stufe springen" (focus moves to the scale bar) and "Bild teilen" (share cards).
+At "Das ganze Universum", "Und jetzt zurück. Nach Hause." SHALL appear as a control together with the stage texts. Activating it SHALL play a return flight through all stages, each a little faster than a flight outwards. Zooming back by hand SHALL also be possible. When the view arrives at "Die Erde" after having been at "Das ganze Universum", it SHALL show the stage "Die Erde" as at any other time, with no separate end screen.
 
 #### Scenario: Return flight
 - **WHEN** the view rests at "Das ganze Universum" and the user activates "Und jetzt zurück. Nach Hause."
-- **THEN** the view flies back through all stages in about 10 seconds and settles at "Die Erde" with "All das. Und mittendrin: wir."
-- **AND** "Nochmal reisen", "Zu einer Stufe springen" and "Bild teilen" are offered
+- **THEN** the view flies back through all stages and settles at "Die Erde" with the usual texts of that stage
 
 #### Scenario: Nothing moves on its own
 - **WHEN** the view rests at "Das ganze Universum" and the user does nothing
@@ -342,7 +341,7 @@ The module SHALL use real imagery or data where it exists: Solar System Scope te
 - **THEN** every picture used in the module is listed with its source and licence
 
 ### Requirement: Reduced motion
-When the system requests reduced motion, the module SHALL replace continuous zoom animations and flights with short cross-fades between stages. The Earth SHALL NOT turn, the Earth marker SHALL NOT pulse, and the return flight SHALL be a sequence of short fades. Stepless zooming by direct manipulation (drag, wheel, pinch, scale bar) SHALL remain possible. The stretched emptiness SHALL keep its duration, but nothing SHALL move during it.
+When the system requests reduced motion, the module SHALL replace continuous zoom animations and flights with short cross-fades between stages. The Earth SHALL NOT turn, the Earth marker SHALL NOT pulse, and the return flight SHALL be a sequence of short fades. Stepless zooming by direct manipulation (drag, wheel, pinch, scale bar) SHALL remain possible. The emptiness SHALL keep its duration (as long as one stage), but nothing SHALL move during it.
 
 #### Scenario: Cross-fade on jump
 - **WHEN** reduced motion is requested and the user activates "Milchstrasse" on the scale bar at "Die Erde"

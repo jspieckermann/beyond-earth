@@ -1,9 +1,8 @@
 import { perLanguage } from '../../core/i18n';
-import { Lang } from '../../core/language';
 import { LIGHT_YEAR_M } from '../engine/format';
 import { Point } from '../engine/zoom-math';
 import { CreditId } from './credits';
-import { LINES_EN, STAGE_EN } from './stages.en';
+import { STAGE_EN } from './stages.en';
 
 export type StageId =
   | 'erde'
@@ -182,9 +181,6 @@ export const STAGES: readonly Stage[] = [
 export const STAGE_DISTANCES = STAGES.map((s) => s.distanceM);
 export const STAGE_OFFSETS = STAGES.map((s) => s.earthOffset);
 
-/** The way-home line shown when arriving back at the Earth. */
-export const HOME_LINE = '„All das. Und mittendrin: wir.“';
-
 /** The stages with their texts in a language. */
 export const stages = perLanguage((lang): readonly Stage[] =>
   lang === 'de'
@@ -195,6 +191,3 @@ export const stages = perLanguage((lang): readonly Stage[] =>
         return stage.factBranches ? { ...localized, factBranches: stage.factBranches.map((b, i) => ({ ...b, label: labels?.[i] ?? b.label })) } : localized;
       }),
 );
-
-/** The way-home line and the hand-over line in a language. */
-export const journeyLines = (lang: Lang) => (lang === 'de' ? { home: HOME_LINE } : LINES_EN);

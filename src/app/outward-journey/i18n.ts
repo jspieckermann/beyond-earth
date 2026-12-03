@@ -6,13 +6,6 @@ const de = {
   planetsBack: 'Planeten zurücknehmen',
   goHome: 'Und jetzt zurück. Nach Hause.',
   zoomHint: 'Zum Hinauszoomen scrollen, nach oben ziehen oder ↑ drücken',
-  homeTitle: 'Zurück bei der Erde',
-  end: {
-    label: 'Wie geht es weiter?',
-    again: 'Nochmal reisen',
-    jump: 'Zu einer Stufe springen',
-    share: 'Bild teilen',
-  },
   credits: {
     title: 'Bildnachweise',
     close: 'Bildnachweise schliessen',
@@ -64,13 +57,6 @@ const en: JourneyTexts = {
   planetsBack: 'Take the planets back',
   goHome: 'And now back. Home.',
   zoomHint: 'Scroll, drag upwards or press ↑ to zoom out',
-  homeTitle: 'Back at the Earth',
-  end: {
-    label: 'What next?',
-    again: 'Travel again',
-    jump: 'Jump to a stage',
-    share: 'Share a picture',
-  },
   credits: {
     title: 'Picture credits',
     close: 'Close picture credits',

@@ -4,7 +4,7 @@ import { Language } from '../core/language';
 import { SettingsChrome } from '../core/settings-chrome';
 import { CREDIT_KIND_LABELS, credits } from './data/credits';
 import { BodyId, PLANETS, findBody, findPlanet, moons, planets } from './data/planets';
-import { STAGES, journeyLines, stages } from './data/stages';
+import { STAGES, stages } from './data/stages';
 import { formatAge } from './engine/age';
 import { formatDistance, formatLightTime } from './engine/format';
 import { JOURNEY_TEXT } from './i18n';
@@ -84,7 +84,6 @@ describe('Modul A in English', () => {
   it('has complete English texts for the journey, its stages, bodies, moons and credits', () => {
     expect(catalogProblems(JOURNEY_TEXT)).toEqual([]);
     expect(catalogProblems({ de: stages('de'), en: stages('en') }, KEEP)).toEqual([]);
-    expect(catalogProblems({ de: journeyLines('de'), en: journeyLines('en') })).toEqual([]);
     expect(catalogProblems({ de: planets('de'), en: planets('en') }, KEEP)).toEqual([]);
     expect(catalogProblems({ de: moons('de'), en: moons('en') })).toEqual([]);
     expect(catalogProblems({ de: CREDIT_KIND_LABELS.de, en: CREDIT_KIND_LABELS.en })).toEqual([]);

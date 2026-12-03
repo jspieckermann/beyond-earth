@@ -24,7 +24,12 @@ describe('OutwardJourney', { timeout: 30_000 }, () => {
 
   const button = (name: string) =>
     [...el.querySelectorAll('button')].find((b) => (b.getAttribute('aria-label') ?? b.textContent ?? '').trim() === name) as HTMLButtonElement;
-  const text = () => el.textContent?.replace(/\s+/g, ' ') ?? '';
+  /** The text on screen: without the invisible stack the stage texts measure their height with. */
+  const text = () => {
+    const copy = el.cloneNode(true) as HTMLElement;
+    copy.querySelectorAll('.measure').forEach((m) => m.remove());
+    return copy.textContent?.replace(/\s+/g, ' ') ?? '';
+  };
 
   afterEach(() => {
     vi.useRealTimers();
@@ -52,6 +57,9 @@ describe('OutwardJourney', { timeout: 30_000 }, () => {
     vi.useFakeTimers();
     advance(50);
     expect(el.querySelector('app-planet-closeup h2')?.textContent).toBe('Sirius');
+    // Already in light-years: no light time under the distance.
+    expect(el.querySelector('app-planet-closeup .distance')?.textContent).toContain('Lichtjahre');
+    expect(el.querySelector('app-planet-closeup .light')?.textContent).not.toContain('Licht ');
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Zurück zu den benachbarten Sternensystemen');
     button('Zurück zu den benachbarten Sternensystemen').click();
     advance(50);
@@ -148,6 +156,7 @@ describe('OutwardJourney', { timeout: 30_000 }, () => {
     const closeup = el.querySelector('app-planet-closeup');
     expect(closeup?.textContent).toContain('Eine rote Wüste');
     expect(closeup?.textContent).toContain('228 Mio. km');
+    expect(closeup?.querySelector('.light')?.textContent).toContain('13 min');
     button('Zurück zum Sonnensystem').click();
     advance(50);
     expect(el.querySelector('app-planet-closeup')).toBeNull();
@@ -198,27 +207,11 @@ describe('OutwardJourney', { timeout: 30_000 }, () => {
     button('Universum').click();
     advance(30_000);
     button('Und jetzt zurück. Nach Hause.').click();
-    advance(11_000);
-    expect(text()).toContain('All das. Und mittendrin: wir.');
+    advance(4_000);
     expect(TestBed.inject(ExplorationProgress).isExplored('A')).toBe(true);
-    expect(button('Nochmal reisen')).toBeTruthy();
-    button('Bild teilen').click();
-    advance(50);
-    expect(el.querySelector('app-share-card-dialog')).not.toBeNull();
-  });
-
-  it('jumps to the scale bar from the end', async () => {
-    await render();
-    button('Universum').click();
-    advance(30_000);
-    button('Und jetzt zurück. Nach Hause.').click();
-    advance(11_000);
-    button('Zu einer Stufe springen').click();
-    advance(10);
-    expect(document.activeElement?.textContent?.trim()).toBe('Erde');
-    button('Nochmal reisen').click();
-    advance(50);
-    expect(text()).not.toContain('All das');
+    // Back home, the Earth looks as it always does: its own texts, no separate end screen.
+    expect(el.querySelector('app-stage-text h2')?.textContent).toBe('Die Erde');
+    expect(text()).not.toContain('Nochmal reisen');
   });
 
 

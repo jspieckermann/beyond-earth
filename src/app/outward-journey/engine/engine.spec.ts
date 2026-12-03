@@ -1,5 +1,5 @@
 import { earthAge, formatAge, isValidBirthYear, planetAge } from './age';
-import { LIGHT_YEAR_M, de, formatDistance, formatLightTime } from './format';
+import { LIGHT_YEAR_M, de, formatDistance, formatLightTime, isInLightYears, namesLightYears } from './format';
 import { subsolarPoint, sunHeight } from './sun-position';
 import {
   FLIGHT_PACE,
@@ -53,6 +53,15 @@ describe('formatDistance and formatLightTime', () => {
     expect(formatLightTime(2.59e13)).toBe('23 h 60 min');
     expect(formatLightTime(1e14)).toBe('4 Tage');
     expect(formatLightTime(550 * LY)).toBe('550 Jahre');
+  });
+
+  it('knows when a distance is already given in light-years', () => {
+    expect(isInLightYears(4e14)).toBe(false);
+    expect(isInLightYears(0.1 * LY)).toBe(true);
+    expect(formatDistance(0.1 * LY)).toContain('Lichtjahre');
+    expect(namesLightYears('ca. 4,37 Lichtjahre')).toBe(true);
+    expect(namesLightYears('about 2.5 million light-years')).toBe(true);
+    expect(namesLightYears('228 Mio. km')).toBe(false);
   });
 
   it('formats German numbers', () => {
@@ -126,25 +135,25 @@ describe('zoom maths', () => {
     expect(snapTarget(6.5, 1)).toBe(6);
   });
 
-  it('takes at least 6 s through the emptiness', () => {
-    expect(flightDuration(2, 3)).toBe(7000);
-    expect(flightDuration(3, 2)).toBe(7000);
+  it('takes as long through the emptiness as through any other stage', () => {
+    expect(flightDuration(2, 3)).toBe(900);
+    expect(flightDuration(3, 2)).toBe(900);
     expect(flightDuration(0, 1)).toBe(900);
     expect(flightDuration(0, 0.1)).toBe(600);
-    expect(flightDuration(0, 9)).toBe(8 * 900 + 7000);
-    expect(flightDuration(6, 0, RETURN_PACE)).toBe(9_000);
+    expect(flightDuration(0, 6)).toBe(6 * 900);
+    expect(flightDuration(6, 0, RETURN_PACE)).toBe(6 * 600);
   });
 
-  it('moves slowly through the emptiness during a flight', () => {
+  it('moves through the emptiness at the pace of the other stages', () => {
     expect(flightPosition(0, 4, 0)).toBe(0);
     expect(flightPosition(0, 4, 1)).toBe(4);
     const total = flightDuration(1, 3, FLIGHT_PACE);
     // After the first stage (900 ms) the flight is at the edge of the emptiness.
     expect(flightPosition(1, 3, 900 / total)).toBeCloseTo(2);
-    // Halfway through the emptiness after another 3.5 s.
-    expect(flightPosition(1, 3, (900 + 3500) / total)).toBeCloseTo(2.5);
+    // Halfway through the emptiness after another 450 ms.
+    expect(flightPosition(1, 3, (900 + 450) / total)).toBeCloseTo(2.5);
     // Flying back, the emptiness comes first.
-    expect(flightPosition(3, 1, 3500 / total)).toBeCloseTo(2.5);
+    expect(flightPosition(3, 1, 450 / total)).toBeCloseTo(2.5);
     expect(flightPosition(4, 4, 0.5)).toBe(4);
     expect(flightPosition(0, 1, 0.5)).toBeCloseTo(0.5);
   });

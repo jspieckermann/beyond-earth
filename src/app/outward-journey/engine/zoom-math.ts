@@ -100,9 +100,10 @@ export interface FlightPace {
   readonly minMs: number;
 }
 
-export const FLIGHT_PACE: FlightPace = { stageMs: 900, voidMs: 7000, minMs: 600 };
-/** The way home: about 10 s for the whole return, still lingering in the emptiness. */
-export const RETURN_PACE: FlightPace = { stageMs: 600, voidMs: 6000, minMs: 600 };
+/** The emptiness between the solar system and the neighbouring stars takes as long as any other stage. */
+export const FLIGHT_PACE: FlightPace = { stageMs: 900, voidMs: 900, minMs: 600 };
+/** The way home: a little faster per stage than a flight out. */
+export const RETURN_PACE: FlightPace = { stageMs: 600, voidMs: 600, minMs: 600 };
 
 /** Milliseconds a flight needs to travel through [a, b] (a ≤ b) at the given pace. */
 function travelMs(a: number, b: number, pace: FlightPace): number {

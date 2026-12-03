@@ -29,7 +29,6 @@ import { DistanceReadout } from './ui/distance-readout';
 import { EarthMarker } from './ui/earth-marker';
 import { FactSheet, FactSheetContent } from '../core/fact-sheet';
 import { CREDIT_KIND_LABELS, CreditId, credits } from './data/credits';
-import { JourneyEnd } from './ui/journey-end';
 import { ScaleBar } from './ui/scale-bar';
 import { StageText } from './ui/stage-text';
 import { PlanetCloseup } from './ui/planet-closeup';
@@ -54,7 +53,6 @@ function sourcesOf(ids: readonly CreditId[], lang: Lang): FactSheetContent['sour
     ScaleBar,
     StageText,
     FactSheet,
-    JourneyEnd,
     CreditsDialog,
     PlanetCloseup,
     ShareCardDialog,
@@ -182,9 +180,5 @@ export class OutwardJourney {
   protected closeFacts(): void {
     this.ui.factsOpen.set(false);
     this.stageText()?.focusFactsButton();
-  }
-
-  protected jumpToStage(): void {
-    this.scaleBar()?.focusCurrent();
   }
 }

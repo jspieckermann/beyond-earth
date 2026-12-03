@@ -9,6 +9,8 @@ export const BASE_WIDTH = 390;
 /** Top of the scale bar on phones, and its full height (the stage buttons plus spacing). */
 export const SCALE_BAR_TOP = 72;
 export const SCALE_BAR_FULL = STAGE_COUNT * 44 + 24;
+/** Gap between the stage texts and the bottom edge on phones (stage-text.css). */
+export const STAGE_TEXT_BOTTOM = 26;
 
 /**
  * Screen geometry of one journey: viewport size, the base unit layers are drawn in,
@@ -49,18 +51,24 @@ export class SceneGeometry {
     if (this.wide()) {
       return { left: width * 0.42, top: 110, right: width - 190, bottom: height - 120 };
     }
-    const textTop = this.textTopState() ?? height - 300;
+    const textTop = this.textTop() ?? height - 300;
     return { left: 22, top: 120, right: width - 150, bottom: Math.max(140, Math.min(textTop - 28, 520)) };
   });
 
   readonly marker = computed(() => placeMarker(this.earth(), this.size(), this.markerArea()));
 
   /**
-   * Highest top edge of the stage texts seen at this viewport size. The scale bar ends above it,
-   * so it only ever shrinks (once) instead of jumping with every stage's text.
+   * Height of the tallest stage text at this width, whichever stage is showing. The scale bar ends
+   * above it, so it keeps one form (full or compact) through the whole journey instead of switching
+   * with the length of each stage's text.
    */
-  private readonly textTopState = signal<number | null>(null);
-  readonly textTop = this.textTopState.asReadonly();
+  private readonly textHeight = signal<number | null>(null);
+
+  /** Top edge of the tallest stage text, in pixels from the top of the journey. */
+  readonly textTop = computed(() => {
+    const height = this.textHeight();
+    return height === null ? null : this.size().height - STAGE_TEXT_BOTTOM - height;
+  });
 
   /** Height of the scale bar: on phones it ends above the stage texts. */
   readonly scaleBarHeight = computed(() => {
@@ -77,12 +85,9 @@ export class SceneGeometry {
     return height !== null && height < STAGE_COUNT * 44;
   });
 
-  /** The stage texts report where they start (pixels from the top of the journey). */
-  reportTextTop(top: number): void {
-    const current = this.textTopState();
-    if (current === null || top < current) {
-      this.textTopState.set(top);
-    }
+  /** The stage texts report the height of the tallest of them. */
+  reportTextHeight(height: number): void {
+    this.textHeight.set(height);
   }
 
   resize(width: number, height: number): void {
@@ -91,7 +96,6 @@ export class SceneGeometry {
     }
     const { width: w, height: h } = this.size();
     if (w !== width || h !== height) {
-      this.textTopState.set(null);
       this.size.set({ width, height });
     }
   }

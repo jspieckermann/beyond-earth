@@ -16,6 +16,7 @@ import { Language, localized } from '../../core/language';
 import { SettingsChrome } from '../../core/settings-chrome';
 import { Body, MoonId, moons } from '../data/planets';
 import { STAGES } from '../data/stages';
+import { namesLightYears } from '../engine/format';
 import { ZoomState } from '../engine/zoom-state';
 import { JourneyUi } from '../journey-ui';
 import { TextureData, proceduralTexture, renderSphere, sphereLookup, tintTexture } from '../scene/sphere-renderer';
@@ -55,6 +56,11 @@ export class PlanetCloseup {
   private readonly back = viewChild.required<ElementRef<HTMLButtonElement>>('back');
 
   protected readonly radius = PLANET_RADIUS;
+  /** The light time under the distance; left out where the distance is already in light-years. */
+  protected readonly lightTime = computed(() => {
+    const { light, distance } = this.planet();
+    return light && !namesLightYears(distance) ? light : '';
+  });
   /** The link to the travel planner of Modul B, with this object and the stage to return to. */
   protected readonly travel = computed(() => ({ ziel: this.planet().id, von: STAGES[this.zoom.nearest()].id }));
   protected readonly rotation = signal(0);
