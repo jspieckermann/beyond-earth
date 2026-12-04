@@ -2,7 +2,7 @@
 
 ## About the project
 
-Beyond Earth is a web app that lets laypeople feel the scale of our galaxy instead of just looking at it, from a zoom out to the edge of the universe and journeys at light speed and the history of the Earth told in rounds around the galaxy to their own birth star, whose light set off the year they were born, and then sends t  hem outside: Heute Nacht shows what they can see tonight from their own place with the naked eye. Above all, the project evaluates the AI-assisted interplay of vision, rough concept, detailed concept and spec-driven design.
+Beyond Earth is a web app that lets laypeople feel the scale of our galaxy instead of just looking at it, from a zoom out to the edge of the universe and journeys at light speed and the history of the Earth told in rounds around the galaxy to their own birth star, whose light set off the year they were born, and then sends them outside: Heute Nacht shows what they can see tonight from their own place with the naked eye. Above all, the project evaluates the AI-assisted interplay of vision, rough concept, detailed concept and spec-driven design.
 
 ### Languages
 
