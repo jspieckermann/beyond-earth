@@ -88,7 +88,7 @@ Orion-Arm, Zentrum und Andromeda sind keine eigenen Stufen mehr, sondern Ziele z
 
 - **Ein Bild, das wächst:** Die Nutzer zoomen stufenlos hinaus und jederzeit wieder hinein. Die Anwendung geht nie von allein weiter.
 - **Infos an den Stufen:** Wo eine Stufe erreicht ist, rastet das Bild sanft ein. Dann erscheinen ein poetischer Satz und ein Aha-Vergleich direkt im Bild. Unterwegs zählt nur die Entfernung mit.
-- **Die Erde bleibt markiert:** Die Erde bleibt bis zum Rand des Universums als kleiner, leuchtender Punkt markiert, auch wenn sie längst unsichtbar wäre. Sie ist der Weg zurück, und sie lässt sich auf jeder Stufe antippen.
+- **Die Erde bleibt markiert:** Die Erde bleibt bis zum Rand des Universums als kleine, leuchtende Erdkugel markiert, auch wenn sie längst unsichtbar wäre. Sie ist der Weg zurück, und sie lässt sich auf jeder Stufe antippen.
 - **Die Leere spüren:** Zwischen dem Sonnensystem und dem nächsten Stern zieht sich der Zoom bewusst lang durch fast nichts.
 - **Antippen und vertiefen:** Planeten, Monde, Sterne, Teile der Milchstrasse, Galaxien und Orte des Universums öffnen eine Nahansicht.
 - **Abzweige:** Die Milchstrasse führt zum Unsichtbaren (E) und zum galaktischen Jahr (C). Licht als Zeitmaschine (D) steht für sich und hat keine Abzweige. Jede Nahansicht bietet „Wie lange bräuchte ich dorthin?“ und öffnet damit Reisen mit Lichtgeschwindigkeit (B) mit diesem Ziel.
@@ -263,7 +263,7 @@ The Orion Arm, the centre and Andromeda are no longer stages of their own, but t
 
 - **A picture that grows:** users zoom out smoothly and back in at any time. The application never moves on by itself.
 - **Information at the stages:** where a stage is reached, the picture gently snaps into place. Then a poetic sentence and an aha comparison appear directly in the picture. On the way, only the distance counts along.
-- **The Earth stays marked:** the Earth stays marked as a small, glowing point up to the edge of the universe, even when it would long since be invisible. It is the way back, and it can be tapped at every stage.
+- **The Earth stays marked:** the Earth stays marked as a small, glowing Earth sphere up to the edge of the universe, even when it would long since be invisible. It is the way back, and it can be tapped at every stage.
 - **Feeling the emptiness:** between the solar system and the nearest star the zoom deliberately stretches long through almost nothing.
 - **Tap and explore in depth:** planets, moons, stars, parts of the Milky Way, galaxies and places in the universe open a close-up.
 - **Branches:** the Milky Way leads to the unseen (E) and to the galactic year (C). Light as a time machine (D) stands on its own and has no branches. Every close-up offers "How long would it take me to get there?" and so opens Travelling at the speed of light (B) with this destination.

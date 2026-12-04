@@ -33,7 +33,7 @@ const de = {
   alt: {
     'a-erde': 'Modul A zu Beginn: die ganze Erde mit Tag- und Nachtseite.',
     'a-sonnensystem': 'Modul A: das Sonnensystem mit allen Planeten und ihren Bahnen.',
-    'a-milchstrasse': 'Modul A: die ganze Milchstrasse, die Erde als leuchtender Punkt darin.',
+    'a-milchstrasse': 'Modul A: die ganze Milchstrasse, die Erde als kleine leuchtende Kugel darin.',
     'b-proxima': 'Modul B: die Reise nach Proxima Centauri mit 1 % der Lichtgeschwindigkeit, mit der Dauer auf der Erde und an Bord und den Generationen.',
     'c-runde': 'Modul C: die Milchstrasse von oben, die Sonne eine Runde zurückgedreht, vor 230 Millionen Jahren, mit der Erde jener Zeit.',
     'd-geburtsstern': 'Modul D: Arktur als Geburtsstern in seinem Sternbild.',
@@ -77,7 +77,7 @@ const en: JourneyTexts = {
   alt: {
     'a-erde': 'Module A at the start: the whole Earth with its day and night side.',
     'a-sonnensystem': 'Module A: the solar system with all planets and their orbits.',
-    'a-milchstrasse': 'Module A: the whole Milky Way, the Earth a glowing dot in it.',
+    'a-milchstrasse': 'Module A: the whole Milky Way, the Earth a small glowing sphere in it.',
     'b-proxima': 'Module B: the journey to Proxima Centauri at 1 % of the speed of light, with the time on Earth and on board and the generations.',
     'c-runde': 'Module C: the Milky Way from above, the Sun turned back one round, 230 million years ago, with the Earth of that time.',
     'd-geburtsstern': 'Module D: Arcturus as birth star in its constellation.',

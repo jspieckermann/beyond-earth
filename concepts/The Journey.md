@@ -33,7 +33,7 @@ Die Reihenfolge der Module folgt dem Band auf dem Startbildschirm, A bis E.
 - **Name des Moduls** als Überschrift, darüber klein *„1 von 6“*.
 - **Die Zeile des Moduls** aus dem Startbildschirm, etwa *„Was hinter dem Staub liegt.“*
 - **Beschreibung:** zwei bis drei kurze Sätze, was man im Modul tut, nicht was man lernt. Beispiel Modul B: *„Such dir ein Ziel und ein Tempo. Dann siehst du, wie lange die Reise dauert und wer ankommt: du, deine Urenkel oder niemand, den du je kennen wirst.“*
-- **Bilder:** ein bis drei Bilder aus dem Modul selbst (siehe Bilder). Auf dem Handy untereinander oder zum Wischen, auf breiten Bildschirmen nebeneinander.
+- **Bilder:** ein bis drei Bilder aus dem Modul selbst (siehe Bilder). Immer ein Bild zur Zeit, zentriert: auf dem Handy unter dem Text, etwa 40 % der Bildschirmhöhe hoch, auf breiten Bildschirmen rechts neben dem Text. Hat eine Karte mehrere Bilder, blättert man mit Pfeilen oder durch Wischen über dem Bild durch (Karussell); nach dem letzten Bild wechselt das Wischen die Karte.
 - **„Eintauchen“** öffnet das Modul. Der Zurück-Knopf des Browsers führt zurück auf diese Karte der Reise, weil jede Karte eine eigene Adresse hat. „Zurück zum Himmel“ im Modul führt wie immer zum Startbildschirm.
 - **„Weiter“** zeigt die nächste Karte, **„Zurück“** die vorige. Auf Mobilgeräten geht das auch mit Wischen.
 - **Schon erkundet:** Ein Modul, das der Nutzer schon vertieft hat, trägt wie auf dem Startbildschirm den Hinweis *„Schon vertieft“*.
@@ -87,7 +87,7 @@ Die Reise speichert nichts und lädt nichts von fremden Servern. Die Bilder werd
 ## Offene Fragen
 
 - [x] **Bildauswahl:** die Bilder aus der Tabelle; für „Heute Nacht“ zusätzlich ein Bild mit Hamburg und Saturn (2. Dez 2026). Erzeugt werden sie mit `scripts/build-journey-shots.mjs`.
-- [x] **Bilder auf dem Handy:** klein nebeneinander, ohne Wischgalerie (2. Dez 2026).
+- [x] **Bilder auf dem Handy:** ~~klein nebeneinander, ohne Wischgalerie (2. Dez 2026)~~ ein Bild zur Zeit in vernünftiger Grösse, bei mehreren ein Karussell (4. Dez 2026).
 - [x] **Karte „Und jetzt: raus“:** ein fester Satz und ein Bild von „Heute Nacht“, kein aktuelles Highlight (2. Dez 2026).
 - [x] **Hauptreise-Fassungen der Module:** entfallen (2. Dez 2026). Jedes Modul hat nur noch eine Fassung.
 
@@ -128,7 +128,7 @@ The order of the modules follows the band on the home screen, A to E.
 - **The module's name** as heading, above it in small type *"1 of 6"*.
 - **The module's line** from the home screen, for example *"What lies behind the dust."*
 - **Description:** two or three short sentences on what one does in the module, not what one learns. Example for Module B: *"Choose a destination and a speed. Then you see how long the journey takes and who arrives: you, your great-grandchildren or no one you will ever know."*
-- **Pictures:** one to three pictures from the module itself (see Pictures). On phones one below the other or to swipe through, on wide screens side by side.
+- **Pictures:** one to three pictures from the module itself (see Pictures). Always one picture at a time, centred: on phones below the text, about 40 % of the screen height, on wide screens right of the text. Where a card has several pictures, arrows or a swipe on the picture step through them (a carousel); after the last picture the swipe turns the card.
 - **"Eintauchen"** opens the module. The browser's back button leads back to this card of the journey, because every card has its own address. "Back to the sky" in the module leads to the home screen as always.
 - **"Continue"** shows the next card, **"Back"** the previous one. On mobile devices swiping works too.
 - **Already explored:** a module the user has already explored carries the note *"Explored"*, as on the home screen.
@@ -182,6 +182,6 @@ The journey stores nothing and loads nothing from other servers. The pictures sh
 ## Open questions
 
 - [x] **Choice of pictures:** the pictures in the table; for "Tonight" one more picture with Hamburg and Saturn (2 Dec 2026). They are made with `scripts/build-journey-shots.mjs`.
-- [x] **Pictures on phones:** small, side by side, without a swipeable gallery (2 Dec 2026).
+- [x] **Pictures on phones:** ~~small, side by side, without a swipeable gallery (2 Dec 2026)~~ one picture at a time at a reasonable size, a carousel where there are several (4 Dec 2026).
 - [x] **Card "And now: outside":** a fixed sentence and a picture of "Tonight", no live highlight (2 Dec 2026).
 - [x] **Main-journey versions of the modules:** dropped (2 Dec 2026). Each module now has only one version.

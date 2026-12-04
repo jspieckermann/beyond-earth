@@ -44,9 +44,9 @@ The modules are stars along the band of the Milky Way. Selecting a star opens a 
 
 The screenshots are real pictures of the app in German and English, for phones and wide screens, and the cards show the set of the current language. They are made with fixed example data by `scripts/build-journey-shots.mjs` against a running dev server (`node scripts/build-journey-shots.mjs --url http://localhost:4200`, or `--only <ids>` for single pictures) and committed under `public/the-journey/img`. Run it again after a visible change of a module.
 
-| Card 2 on a phone | Card 1 on a desktop |
+| Card 1 on a phone, second picture | Card 4 on a desktop |
 | --- | --- |
-| ![The card of "Reisen mit Lichtgeschwindigkeit": label „Modul B · 2 von 6“, the line, the description, „Eintauchen“ and a screenshot of the travel planner](docs/screenshots/reise-karte-phone.jpg) | ![The card of "Die Reise nach draussen" on a desktop: the text on the left, on the right one screenshot of the zoom with arrows and „Bild 1 von 3“](docs/screenshots/reise-karte-desktop.jpg) |
+| ![The card of "Die Reise nach draussen": label „Modul A · 1 von 6“, the line, the description, „Eintauchen“ and below one screenshot of the solar system, centred between two arrows, with three dots and „Bild 2 von 3“](docs/screenshots/reise-karte-phone.jpg) | ![The card of "Licht als Zeitmaschine" on a desktop: the text on the left, on the right one screenshot of the birth star and the light bar between two arrows, with „Bild 1 von 2“](docs/screenshots/reise-karte-desktop.jpg) |
 
 ### Modul A: Die Reise nach draussen
 
