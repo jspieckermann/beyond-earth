@@ -24,6 +24,10 @@ const de = {
   explored: 'Schon vertieft',
   back: 'Zurück',
   next: 'Weiter',
+  pictures: 'Bilder',
+  previousPicture: 'Vorheriges Bild',
+  nextPicture: 'Nächstes Bild',
+  pictureOf: (n: number, total: number) => `Bild ${n} von ${total}`,
   cards: 'Karten der Reise',
   card: (n: number, title: string) => `Karte ${n} von 6: ${title}`,
   alt: {
@@ -64,6 +68,10 @@ const en: JourneyTexts = {
   explored: 'Explored',
   back: 'Back',
   next: 'Continue',
+  pictures: 'Pictures',
+  previousPicture: 'Previous picture',
+  nextPicture: 'Next picture',
+  pictureOf: (n: number, total: number) => `Picture ${n} of ${total}`,
   cards: 'Cards of the journey',
   card: (n: number, title: string) => `Card ${n} of 6: ${title}`,
   alt: {

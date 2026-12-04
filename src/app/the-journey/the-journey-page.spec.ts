@@ -53,6 +53,20 @@ describe('TheJourneyPage', { timeout: 30_000 }, () => {
   const link = (name: string) => [...el().querySelectorAll('a')].find((a) => (a.getAttribute('aria-label') ?? a.textContent ?? '').trim().startsWith(name));
   const imgs = () => [...el().querySelectorAll<HTMLImageElement>('.pictures img')];
   const live = () => el().querySelector('[aria-live="polite"]')?.textContent?.trim();
+  const src = () => imgs().map((i) => i.getAttribute('src'));
+  const button = (name: string) => [...el().querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === name) as HTMLButtonElement | undefined;
+  const count = () => el().querySelector('.pictures .count')?.textContent?.trim();
+  const pips = () => [...el().querySelectorAll('.pictures .pip')];
+  async function press(name: string) {
+    button(name)?.click();
+    await settle();
+  }
+  /** A touch swipe from x0 to x1 that starts on the given element. */
+  async function swipeOn(target: Element, x0: number, x1: number) {
+    target.dispatchEvent(new PointerEvent('pointerdown', { clientX: x0, clientY: 300, pointerType: 'touch', bubbles: true }));
+    target.dispatchEvent(new PointerEvent('pointerup', { clientX: x1, clientY: 300, pointerType: 'touch', bubbles: true }));
+    await settle();
+  }
 
   afterEach(() => localStorage.clear());
 
@@ -65,7 +79,7 @@ describe('TheJourneyPage', { timeout: 30_000 }, () => {
     expect(link('Weiter')?.getAttribute('href')).toBe('/reise/lichtgeschwindigkeit');
     expect(link('Zurück zum Himmel')?.getAttribute('href')).toBe('/');
     expect(el().querySelector('.back-link')).toBeNull();
-    expect(imgs()).toHaveLength(3);
+    expect(src()).toEqual(['the-journey/img/de/a-erde-phone.webp']);
   });
 
   it('shows a module card with label, title, line, description, picture and „Eintauchen“', async () => {
@@ -89,11 +103,7 @@ describe('TheJourneyPage', { timeout: 30_000 }, () => {
 
   it('shows the desktop pictures on wide screens', async () => {
     await open('/reise', { desktop: true });
-    expect(imgs().map((i) => i.getAttribute('src'))).toEqual([
-      'the-journey/img/de/a-erde-desktop.webp',
-      'the-journey/img/de/a-sonnensystem-desktop.webp',
-      'the-journey/img/de/a-milchstrasse-desktop.webp',
-    ]);
+    expect(src()).toEqual(['the-journey/img/de/a-erde-desktop.webp']);
   });
 
   it('shows the closing card with Heute Nacht and the way to the sky', async () => {
@@ -168,7 +178,9 @@ describe('TheJourneyPage', { timeout: 30_000 }, () => {
     expect(h1()?.textContent).toBe('The unseen');
     expect(el().querySelector('.line')?.textContent).toBe('“What lies behind the dust.”');
     expect(link('Dive in')?.getAttribute('href')).toBe('/module/das-unsichtbare');
-    expect(imgs().map((i) => i.getAttribute('src'))).toEqual(['the-journey/img/en/e-sichtbar-phone.webp', 'the-journey/img/en/e-nah-ir-phone.webp']);
+    expect(src()).toEqual(['the-journey/img/en/e-sichtbar-phone.webp']);
+    expect(button('Next picture')).toBeTruthy();
+    expect(count()).toBe('Picture 1 of 2');
   });
 
   it('switches the pictures when the language changes, without leaving the card', async () => {
@@ -178,6 +190,77 @@ describe('TheJourneyPage', { timeout: 30_000 }, () => {
     expect(url()).toBe('/reise/das-unsichtbare');
     expect(imgs()[0].getAttribute('src')).toBe('the-journey/img/en/e-sichtbar-phone.webp');
     expect(imgs()[0].getAttribute('alt')).toContain('Module E');
+  });
+
+  it('shows one picture at a time and steps through a card with several, stopping at both ends', async () => {
+    await open('/reise');
+    expect(el().querySelector('.pictures')?.getAttribute('role')).toBe('group');
+    expect(el().querySelector('.pictures')?.getAttribute('aria-label')).toBe('Bilder');
+    expect(count()).toBe('Bild 1 von 3');
+    expect(pips().map((p) => p.classList.contains('now'))).toEqual([true, false, false]);
+    expect(button('Vorheriges Bild')?.getAttribute('aria-disabled')).toBe('true');
+    expect(button('Nächstes Bild')?.getAttribute('aria-disabled')).toBe('false');
+    // At the first picture „Vorheriges Bild“ changes nothing.
+    await press('Vorheriges Bild');
+    expect(src()).toEqual(['the-journey/img/de/a-erde-phone.webp']);
+    await press('Nächstes Bild');
+    expect(src()).toEqual(['the-journey/img/de/a-sonnensystem-phone.webp']);
+    expect(imgs()[0].classList).not.toContain('back');
+    await press('Nächstes Bild');
+    expect(src()).toEqual(['the-journey/img/de/a-milchstrasse-phone.webp']);
+    expect(count()).toBe('Bild 3 von 3');
+    expect(button('Nächstes Bild')?.getAttribute('aria-disabled')).toBe('true');
+    // At the last picture „Nächstes Bild“ changes nothing, and the card stays.
+    await press('Nächstes Bild');
+    expect(src()).toEqual(['the-journey/img/de/a-milchstrasse-phone.webp']);
+    expect(url()).toBe('/reise');
+    await press('Vorheriges Bild');
+    expect(src()).toEqual(['the-journey/img/de/a-sonnensystem-phone.webp']);
+    expect(imgs()[0].classList).toContain('back');
+  });
+
+  it('shows a card with one picture without carousel controls', async () => {
+    await open('/reise/lichtgeschwindigkeit');
+    expect(imgs()).toHaveLength(1);
+    expect(button('Vorheriges Bild')).toBeUndefined();
+    expect(button('Nächstes Bild')).toBeUndefined();
+    expect(pips()).toHaveLength(0);
+    expect(count()).toBeUndefined();
+    expect(el().querySelector('.pictures')?.getAttribute('role')).toBeNull();
+  });
+
+  it('opens every card at its first picture, and keeps the shown picture when the language changes', async () => {
+    await open('/reise/zeitmaschine');
+    await press('Nächstes Bild');
+    expect(src()).toEqual(['the-journey/img/de/d-lichtleiste-phone.webp']);
+    el().querySelector('h1')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await settle();
+    expect(src()).toEqual(['the-journey/img/de/e-sichtbar-phone.webp']);
+    await press('Nächstes Bild');
+    TestBed.inject(Language).set('en');
+    await settle();
+    expect(src()).toEqual(['the-journey/img/en/e-nah-ir-phone.webp']);
+    expect(count()).toBe('Picture 2 of 2');
+    el().querySelector('h1')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    await settle();
+    expect(src()).toEqual(['the-journey/img/en/d-geburtsstern-phone.webp']);
+  });
+
+  it('swipes through the pictures on the picture, then turns the card; beside the picture it turns the card', async () => {
+    await open('/reise');
+    const frame = () => el().querySelector('.frame') as HTMLElement;
+    await swipeOn(frame(), 300, 100);
+    expect(src()).toEqual(['the-journey/img/de/a-sonnensystem-phone.webp']);
+    await swipeOn(frame(), 300, 100);
+    expect(src()).toEqual(['the-journey/img/de/a-milchstrasse-phone.webp']);
+    expect(url()).toBe('/reise');
+    await swipeOn(frame(), 300, 100);
+    expect(url()).toBe('/reise/lichtgeschwindigkeit');
+    // Back on card 1 (at its first picture), a swipe on the text turns the card at once.
+    await swipeOn(el().querySelector('.card') as HTMLElement, 100, 300);
+    expect(url()).toBe('/reise');
+    await swipeOn(el().querySelector('.words') as HTMLElement, 300, 100);
+    expect(url()).toBe('/reise/lichtgeschwindigkeit');
   });
 
   it('stores nothing', async () => {

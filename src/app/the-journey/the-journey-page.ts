@@ -1,5 +1,5 @@
 import { IMAGE_LOADER, ImageLoaderConfig, NgOptimizedImage } from '@angular/common';
-import { Component, ElementRef, Injector, afterNextRender, computed, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
+import { Component, ElementRef, Injector, afterNextRender, computed, effect, inject, input, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ExplorationProgress } from '../core/exploration-progress';
 import { COMMON } from '../core/i18n';
@@ -76,14 +76,22 @@ export class TheJourneyPage {
 
   private readonly device = computed(() => (this.layout() === 'phone' ? 'phone' : 'desktop'));
   protected readonly pictures = computed<readonly Picture[]>(() => this.picturesOf(this.current()));
-  /** Phone columns: at least two, so that a single portrait screenshot does not fill the screen. */
-  protected readonly columns = computed(() => Math.max(this.pictures().length, 2));
-  /** The pictures of the neighbouring cards, fetched ahead so that turning a card shows them at once. */
+  /**
+   * Which of the card's pictures is shown: the first whenever the card changes. Only the card is its source, so a change
+   * of language or device keeps the shown picture.
+   */
+  protected readonly shown = linkedSignal({ source: this.index, computation: () => 0 });
+  protected readonly picture = computed(() => this.pictures()[Math.min(this.shown(), this.pictures().length - 1)]);
+  protected readonly hasPrevious = computed(() => this.shown() > 0);
+  protected readonly hasNext = computed(() => this.shown() < this.pictures().length - 1);
+  /** Which way the new picture slides in. */
+  protected readonly pictureDirection = signal<'forward' | 'back'>('forward');
+  /** The card's other pictures and those of the neighbouring cards, fetched ahead so that they show at once. */
   protected readonly prefetch = computed(() =>
-    [this.index() - 1, this.index() + 1]
-      .filter((i) => i >= 0 && i < CARDS.length)
-      .flatMap((i) => this.picturesOf(CARDS[i]))
-      .map((p) => pictureLoader({ src: p.src } as ImageLoaderConfig)),
+    [
+      ...this.pictures().filter((p) => p !== this.picture()),
+      ...[this.index() - 1, this.index() + 1].filter((i) => i >= 0 && i < CARDS.length).flatMap((i) => this.picturesOf(CARDS[i])),
+    ].map((p) => pictureLoader({ src: p.src } as ImageLoaderConfig)),
   );
 
   /** Which way the new card slides in. */
@@ -93,7 +101,8 @@ export class TheJourneyPage {
 
   private lastIndex = -1;
   private readonly fetched = new Set<string>();
-  private swipeStart: { x: number; y: number } | null = null;
+  /** Where a touch swipe started, and whether on the picture. */
+  private swipeStart: { x: number; y: number; onPicture: boolean } | null = null;
 
   constructor() {
     effect(() => {
@@ -142,6 +151,17 @@ export class TheJourneyPage {
     });
   }
 
+  /** Shows the previous (-1) or next (+1) picture of the card; returns false when there is none in that direction. */
+  protected step(by: -1 | 1): boolean {
+    const target = this.shown() + by;
+    if (target < 0 || target >= this.pictures().length) {
+      return false;
+    }
+    this.pictureDirection.set(by < 0 ? 'back' : 'forward');
+    this.shown.set(target);
+    return true;
+  }
+
   private go(link: string | null): void {
     if (link) {
       void this.router.navigateByUrl(link);
@@ -164,7 +184,8 @@ export class TheJourneyPage {
   }
 
   protected swipeFrom(event: PointerEvent): void {
-    this.swipeStart = event.pointerType === 'mouse' ? null : { x: event.clientX, y: event.clientY };
+    const onPicture = (event.target as Element | null)?.closest?.('.frame') != null;
+    this.swipeStart = event.pointerType === 'mouse' ? null : { x: event.clientX, y: event.clientY, onPicture };
   }
 
   protected swipeTo(event: PointerEvent): void {
@@ -176,6 +197,10 @@ export class TheJourneyPage {
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
     if (Math.abs(dx) >= SWIPE_PX && Math.abs(dx) > Math.abs(dy)) {
+      // On the picture a swipe steps through the card's pictures first; beyond the last (or first) it turns the card.
+      if (start.onPicture && this.step(dx < 0 ? 1 : -1)) {
+        return;
+      }
       this.go(dx < 0 ? this.next() : this.previous());
     }
   }

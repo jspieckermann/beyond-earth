@@ -184,19 +184,100 @@ h1 {
   text-decoration: none;
 }
 
-/* Phones: portrait screenshots side by side. */
+/* One picture at a time, centred; with several pictures, arrows beside it and dots below (a carousel). */
 .pictures {
-  display: grid;
-  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
-.pictures img {
-  display: block;
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   width: 100%;
-  height: auto;
+}
+
+.frame {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  /* the new picture slides in; that must not widen the card */
+  overflow: clip;
+  overflow-clip-margin: 2px;
+}
+
+/* Phones: the portrait screenshot about 40 % of the screen height, so text, picture and controls fit. */
+.frame img {
+  display: block;
+  height: min(40svh, 400px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
   border-radius: 12px;
   border: 1px solid var(--color-line);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frame img {
+    animation: card-in 0.25s ease-out both;
+  }
+
+  .frame img.back {
+    --from: -24px;
+  }
+}
+
+.arrow {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  background: rgb(11 17 36 / 0.7);
+  color: var(--color-ink-bright);
+  cursor: pointer;
+}
+
+.arrow[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.arrow:focus-visible {
+  outline: 2px solid var(--color-starlight);
+  outline-offset: 3px;
+}
+
+.pips {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 12px;
+}
+
+.pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-pip);
+}
+
+.pip.now {
+  width: 8px;
+  height: 8px;
+  background: var(--color-ink-bright);
+}
+
+.count {
+  margin: 0;
+  font: 500 12px var(--font-sans);
+  color: var(--color-ink-soft);
 }
 
 /* Wide screens: text left, desktop screenshots right. */
@@ -214,14 +295,18 @@ h1 {
   font-size: 40px;
 }
 
-:host([data-layout='tablet']) .pictures,
-:host([data-layout='desktop']) .pictures {
-  grid-template-columns: repeat(min(var(--count), 2), minmax(0, 1fr));
+/* Wide screens: the landscape screenshot fills the right column, at most about 60 % of the screen height. */
+:host([data-layout='tablet']) .frame,
+:host([data-layout='desktop']) .frame {
+  flex: 1;
 }
 
-:host([data-layout='tablet']) .pictures img:first-child:nth-last-child(odd),
-:host([data-layout='desktop']) .pictures img:first-child:nth-last-child(odd) {
-  grid-column: 1 / -1;
+:host([data-layout='tablet']) .frame img,
+:host([data-layout='desktop']) .frame img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 60vh;
 }
 
 .turn {

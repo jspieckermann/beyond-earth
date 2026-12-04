@@ -43,10 +43,33 @@
         }
       </div>
 
-      @if (pictures().length) {
-        <div class="pictures" [style.--count]="pictures().length" [style.--columns]="columns()">
-          @for (p of pictures(); track p.src) {
-            <img [ngSrc]="p.src" [width]="p.width" [height]="p.height" [alt]="p.alt" priority />
+      @if (picture(); as shownPicture) {
+        @let several = pictures().length > 1;
+        <div class="pictures" [attr.role]="several ? 'group' : null" [attr.aria-label]="several ? t().pictures : null">
+          <div class="stage">
+            @if (several) {
+              <button type="button" class="arrow" [attr.aria-label]="t().previousPicture" [attr.aria-disabled]="!hasPrevious()" (click)="step(-1)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+              </button>
+            }
+            <div class="frame">
+              @for (p of [shownPicture]; track p.src) {
+                <img [ngSrc]="p.src" [width]="p.width" [height]="p.height" [alt]="p.alt" [class.back]="pictureDirection() === 'back'" priority />
+              }
+            </div>
+            @if (several) {
+              <button type="button" class="arrow" [attr.aria-label]="t().nextPicture" [attr.aria-disabled]="!hasNext()" (click)="step(1)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+              </button>
+            }
+          </div>
+          @if (several) {
+            <div class="pips" aria-hidden="true">
+              @for (p of pictures(); track p.src; let i = $index) {
+                <span class="pip" [class.now]="i === shown()"></span>
+              }
+            </div>
+            <p class="count" aria-live="polite">{{ t().pictureOf(shown() + 1, pictures().length) }}</p>
           }
         </div>
       }

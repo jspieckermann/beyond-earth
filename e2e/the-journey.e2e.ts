@@ -29,7 +29,17 @@ test.describe('Die Reise', () => {
     await expect(page).toHaveURL(/\/reise$/);
     await expect(page).toHaveTitle('Die Reise · Beyond Earth');
     await expect(heading(page)).toHaveText(FIRST);
-    await expect(page.locator('.pictures img')).toHaveCount(3);
+    // One picture at a time; the carousel steps through the card's three pictures.
+    const picture = page.locator('.pictures img');
+    await expect(picture).toHaveCount(1);
+    await expect(picture).toHaveAttribute('src', /a-erde-/);
+    await expect(page.getByText('Bild 1 von 3')).toBeVisible();
+    const next = page.getByRole('button', { name: 'Nächstes Bild' });
+    await next.click();
+    await next.click();
+    await expect(picture).toHaveAttribute('src', /a-milchstrasse-/);
+    await expect(page.getByText('Bild 3 von 3')).toBeVisible();
+    await expect(next).toHaveAttribute('aria-disabled', 'true');
     await page.getByRole('link', { name: 'Weiter' }).click();
     await expect(page).toHaveURL(/\/reise\/lichtgeschwindigkeit$/);
     await expect(heading(page)).toHaveText('Reisen mit Lichtgeschwindigkeit');
@@ -56,9 +66,11 @@ test.describe('Die Reise', () => {
     await page.keyboard.press('ArrowRight');
     await expect(page).toHaveURL(/\/reise\/heute-nacht$/);
     await page.getByRole('link', { name: 'Heute Nacht öffnen' }).click();
-    await expect(page).toHaveURL(/\/heute-nacht$/);
+    // The page "Heute Nacht" itself, not the card at /reise/heute-nacht: else going back races the click.
+    await expect(page).toHaveURL(/:\d+\/heute-nacht$/);
     await page.goBack();
-    await page.getByRole('link', { name: 'Zum Himmel' }).click();
+    await expect(page).toHaveURL(/\/reise\/heute-nacht$/);
+    await page.getByRole('link', { name: 'Zum Himmel', exact: true }).click();
     await expect(page).toHaveURL(/\/$/);
   });
 
@@ -137,4 +149,44 @@ test.describe('Die Reise', () => {
       }
     });
   }
+
+  test('fits a card with several pictures on a small phone, with every control reachable', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto('/reise/zeitmaschine');
+    await heading(page).waitFor();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    for (const control of [
+      page.getByRole('link', { name: 'Eintauchen', exact: true }),
+      page.getByRole('button', { name: 'Nächstes Bild' }),
+      page.getByRole('link', { name: 'Zurück', exact: true }),
+      page.getByRole('link', { name: 'Weiter', exact: true }),
+    ]) {
+      await control.scrollIntoViewIfNeeded();
+      await expect(control).toBeInViewport();
+    }
+  });
+
+  test('shows the picture at a reasonable size: beside the text on a phone without scrolling, right of it on a desktop', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/reise');
+    const picture = page.locator('.pictures img');
+    await expect(picture).toHaveJSProperty('complete', true);
+    for (const target of [heading(page), picture, page.getByRole('link', { name: 'Eintauchen' }), page.getByRole('link', { name: 'Weiter' })]) {
+      await expect(target).toBeInViewport({ ratio: 1 });
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(844);
+    const phone = await picture.boundingBox();
+    expect(phone && phone.height <= 400 && phone.height >= 300).toBe(true);
+    // Centred on the screen.
+    expect(phone && Math.abs(phone.x + phone.width / 2 - 195)).toBeLessThan(2);
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/reise');
+    await expect(picture).toHaveCount(1);
+    await expect(picture).toHaveAttribute('src', /a-erde-desktop/);
+    const words = await page.locator('.words').boundingBox();
+    const desk = await picture.boundingBox();
+    expect(words && desk && desk.x >= words.x + words.width).toBe(true);
+    expect(desk && desk.height <= 0.6 * 900 && desk.width >= 400).toBe(true);
+  });
 });
