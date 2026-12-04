@@ -1,6 +1,4 @@
 <!-- While a planet is open up close, everything behind it is inert: the journey waits there. -->
-<!-- As tall as the viewport with the browser's address bar shown: the scale bar is chosen for that height. -->
-<div #smallViewport class="small-viewport" aria-hidden="true"></div>
 <div class="behind"[attr.inert]="planet() ? '' : null">
   <app-journey-scene class="picture" />
   <div class="veil" aria-hidden="true"></div>

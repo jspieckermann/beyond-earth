@@ -24,6 +24,14 @@ describe('OutwardJourney', { timeout: 30_000 }, () => {
 
   const button = (name: string) =>
     [...el.querySelectorAll('button')].find((b) => (b.getAttribute('aria-label') ?? b.textContent ?? '').trim() === name) as HTMLButtonElement;
+  /** Chooses a stage on the scale bar; on phones the stages are listed behind "Stufen". */
+  function stage(name: string) {
+    if (button('Stufen')?.getAttribute('aria-expanded') === 'false') {
+      button('Stufen').click();
+      advance(10);
+    }
+    button(name).click();
+  }
   /** The text on screen: without the invisible stack the stage texts measure their height with. */
   const text = () => {
     const copy = el.cloneNode(true) as HTMLElement;
@@ -119,9 +127,11 @@ describe('OutwardJourney', { timeout: 30_000 }, () => {
 
   it('flies to a stage from the scale bar', async () => {
     await render();
-    button('Lokale Gruppe').click();
+    stage('Lokale Gruppe');
     advance(30_000);
     expect(el.querySelector('h2')?.textContent).toBe('Die Lokale Gruppe');
+    button('Stufen').click();
+    advance(10);
     expect(button('Lokale Gruppe').getAttribute('aria-current')).toBe('location');
   });
 
@@ -149,7 +159,7 @@ describe('OutwardJourney', { timeout: 30_000 }, () => {
 
   it('opens a planet close-up from the solar system', async () => {
     await render();
-    button('Sonnensystem').click();
+    stage('Sonnensystem');
     advance(5000);
     button('Mars ansehen').click();
     advance(50);
@@ -164,7 +174,7 @@ describe('OutwardJourney', { timeout: 30_000 }, () => {
 
   it('opens the Moon from Erde und Mond, the Sun and Voyager 1 from the solar system', async () => {
     await render();
-    button('Mond').click();
+    stage('Mond');
     advance(5000);
     button('Mond ansehen').click();
     advance(50);
@@ -177,7 +187,7 @@ describe('OutwardJourney', { timeout: 30_000 }, () => {
     button('Zurück zu Erde und Mond').click();
     advance(50);
     expect(el.querySelector('h2')?.textContent).toBe('Erde und Mond');
-    button('Sonnensystem').click();
+    stage('Sonnensystem');
     advance(5000);
     button('Sonne ansehen').click();
     advance(50);
@@ -195,7 +205,7 @@ describe('OutwardJourney', { timeout: 30_000 }, () => {
 
   it('flashes the Earth marker when the Earth is selected', async () => {
     await render();
-    button('Sonnensystem').click();
+    stage('Sonnensystem');
     advance(5000);
     el.querySelector<HTMLButtonElement>('app-solar-system-layer button[aria-label="Erde ansehen"]')?.click();
     advance(50);
@@ -204,7 +214,7 @@ describe('OutwardJourney', { timeout: 30_000 }, () => {
 
   it('goes home from the universe and marks the module explored', async () => {
     await render();
-    button('Universum').click();
+    stage('Universum');
     advance(30_000);
     button('Und jetzt zurück. Nach Hause.').click();
     advance(4_000);
@@ -217,7 +227,7 @@ describe('OutwardJourney', { timeout: 30_000 }, () => {
 
   it('keeps the journey waiting while a planet is open', async () => {
     await render();
-    button('Sonnensystem').click();
+    stage('Sonnensystem');
     advance(5000);
     button('Jupiter ansehen').click();
     advance(50);
@@ -236,7 +246,7 @@ describe('OutwardJourney', { timeout: 30_000 }, () => {
 
   it('ignores travel keys while a planet is open', async () => {
     await render();
-    button('Sonnensystem').click();
+    stage('Sonnensystem');
     advance(5000);
     button('Mars ansehen').click();
     advance(50);

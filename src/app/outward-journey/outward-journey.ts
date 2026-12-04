@@ -80,7 +80,6 @@ export class OutwardJourney {
   protected readonly layout = inject(LayoutMode).layout;
 
   private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
-  private readonly smallViewport = viewChild.required<ElementRef<HTMLElement>>('smallViewport');
   private readonly stageText = viewChild(StageText);
   private readonly scaleBar = viewChild(ScaleBar);
 
@@ -154,7 +153,7 @@ export class OutwardJourney {
     // Measure the viewport the journey fills.
     const resize = () => {
       const rect = this.host.nativeElement.getBoundingClientRect();
-      this.geometry.resize(rect.width, rect.height, this.smallViewport().nativeElement.getBoundingClientRect().height);
+      this.geometry.resize(rect.width, rect.height);
     };
     const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(resize) : null;
     afterNextRender(() => {

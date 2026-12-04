@@ -19,7 +19,7 @@ import { STAGES } from '../data/stages';
 import { namesLightYears } from '../engine/format';
 import { ZoomState } from '../engine/zoom-state';
 import { JourneyUi } from '../journey-ui';
-import { TextureData, proceduralTexture, renderSphere, sphereLookup, tintTexture } from '../scene/sphere-renderer';
+import { TextureData, proceduralTexture, renderSphere, sphereLookup, tintContrast, tintTexture } from '../scene/sphere-renderer';
 import { loadTexture, textureWidth } from '../scene/textures';
 import { JOURNEY_TEXT } from '../i18n';
 import { BirthYearForm } from './birth-year-form';
@@ -96,7 +96,7 @@ export class PlanetCloseup {
       }
       void loadTexture(`journey/tex/${planet.texture}-${textureWidth()}.webp`).then((tex) => {
         if (tex && this.drawn() === planet) {
-          this.texture.set(planet.tint ? tintTexture(tex, planet.tint) : tex);
+          this.texture.set(planet.tint ? tintTexture(tex, planet.tint, tintContrast(planet.texture)) : tex);
         }
       });
     });

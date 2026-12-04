@@ -22,7 +22,7 @@ Es gibt keine einzelnen Bildschirme und keine Seitenwechsel. Das Modul ist ein e
 - **Einrasten an den Stufen:** Wer loslässt, gleitet sanft zur nächsten Stufe. Erst dort erscheinen Texte, direkt im Bild und ohne Kästen.
 - **Unterwegs nur die Entfernung:** Während des Zoomens verschwindet aller Text. Nur die Entfernung zählt gross und leise mit. So entsteht das Gefühl von Bewegung.
 - **Die Erde bleibt auffindbar:** Bis zum Sonnensystem ist die Erde eine Kugel mit ihrem Namen. Danach bleibt sie bis zum Rand des Universums als kleiner, ruhig leuchtender Punkt markiert, auch wenn sie längst kleiner als ein Pixel wäre. Sie ist der rote Faden zurück. Ab der Stufe „Erde und Mond“ lässt sie sich auf jeder Stufe antippen.
-- **Massstabsleiste am Rand:** Sie zeigt die Entfernung in der jeweils vertrauten Einheit (km, Mio. km, Lichtjahre, Millionen und Milliarden Lichtjahre) und darunter die Lichtzeit. Die Lichtzeit bereitet Modul B vor. Die Leiste nennt alle Stufen, ein Tipp auf einen Namen fliegt dorthin.
+- **Massstabsleiste am Rand:** Sie zeigt die Entfernung in der jeweils vertrauten Einheit (km, Mio. km, Lichtjahre, Millionen und Milliarden Lichtjahre) und darunter die Lichtzeit. Die Lichtzeit bereitet Modul B vor. Die Leiste nennt alle Stufen, ein Tipp auf einen Namen fliegt dorthin. Auf dem Handy nennt sie nur die aktuelle Stufe, die übrigen liegen hinter "Stufen": So bleibt das Bild frei.
 - **Die Leere dehnen:** Zwischen dem Sonnensystem und den benachbarten Sternen läuft der Zoom bewusst länger durch fast nichts. Hier soll Leere spürbar werden, nicht übersprungen.
 - **Alles Benannte lässt sich antippen:** Die Himmelskörper und Orte jeder Stufe öffnen eine Nahansicht, über ihr Symbol und auch über ihren Namen.
 
@@ -102,7 +102,7 @@ Weitere Vertiefungen an den Planeten:
 ### 4 · Benachbarte Sternensysteme
 
 - **Übergang:** die gedehnte Leere. Das Sonnensystem schrumpft zu einem Punkt, dann erscheint mehrere Sekunden lang nichts.
-- **Bild:** endlich die Nachbarn. Die Sonne ist nur noch ein heller Punkt. Am nächsten leuchten der Doppelstern Alpha Centauri und der schwache rote Proxima Centauri, weiter draussen Barnards Pfeilstern, die Braunen Zwerge Luhman 16 und WISE 0855-0714, die Roten Zwerge Wolf 359 und Lalande 21185 und der helle Sirius. Ein Ring markiert 5 Lichtjahre Abstand zur Sonne. Die Abstände zur Sonne stimmen, die Richtungen sind vereinfacht.
+- **Bild:** endlich die Nachbarn. Die Sonne und ihre Nachbarn sind glühende Kugeln mit Oberfläche, gestaffelt nach Grösse, viel grösser als im Massstab der Abstände. Am nächsten leuchten der Doppelstern Alpha Centauri und der schwache rote Proxima Centauri, weiter draussen Barnards Pfeilstern, die Braunen Zwerge Luhman 16 und WISE 0855-0714, die Roten Zwerge Wolf 359 und Lalande 21185 und der helle Sirius. Ein Ring markiert 5 Lichtjahre Abstand zur Sonne. Die Abstände zur Sonne stimmen, die Richtungen sind vereinfacht.
 - **Text:** *„Unsere nächsten Nachbarn. Und dazwischen: nichts.“*
 - **Aha:** Voyager 1, unser schnellstes fernes Raumschiff, bräuchte bis hierher rund 75.000 Jahre.
 - **Abzweig:** In der Nahansicht jedes Sterns führt „Wie lange bräuchte ich dorthin?“ zu Reisen mit Lichtgeschwindigkeit (B), mit diesem Stern als Ziel: Mit Voyager-Tempo wären es bis Proxima rund 75.000 Jahre.
@@ -295,7 +295,7 @@ There are no separate screens and no page changes. The module is one single view
 - **Snapping to the stages:** whoever lets go glides gently to the next stage. Only there do texts appear, directly in the picture and without boxes.
 - **On the way only the distance:** while zooming, all text disappears. Only the distance counts along, large and quiet. This creates the feeling of movement.
 - **The Earth can always be found:** up to the solar system the Earth is a sphere with its name. After that it stays marked up to the edge of the universe as a small, quietly glowing point, even when it would long since be smaller than a pixel. It is the thread back. From the stage "Earth and Moon" on, it can be tapped at every stage.
-- **Scale bar at the edge:** it shows the distance in the most familiar unit (km, millions of km, light-years, millions and billions of light-years) and below it the light time. The light time prepares Module B. The bar names all stages; tapping a name flies there.
+- **Scale bar at the edge:** it shows the distance in the most familiar unit (km, millions of km, light-years, millions and billions of light-years) and below it the light time. The light time prepares Module B. The bar names all stages; tapping a name flies there. On phones it names only the current stage, the others are listed behind "Stages": so the picture stays free.
 - **Stretching the emptiness:** between the solar system and the neighbouring stars the zoom deliberately runs longer through almost nothing. Here emptiness should be felt, not skipped.
 - **Everything named can be tapped:** the celestial bodies and places of every stage open a close-up, by their symbol and also by their name.
 
@@ -375,7 +375,7 @@ More to explore at the planets:
 ### 4 · Neighbouring star systems
 
 - **Transition:** the stretched emptiness. The solar system shrinks to a point, then for several seconds nothing appears.
-- **Picture:** at last the neighbours. The Sun is now only a bright point. Closest shine the double star Alpha Centauri and the faint red Proxima Centauri, further out Barnard's Star, the brown dwarfs Luhman 16 and WISE 0855-0714, the red dwarfs Wolf 359 and Lalande 21185 and the bright Sirius. A ring marks a distance of 5 light-years from the Sun. The distances from the Sun are true, the directions are simplified.
+- **Picture:** at last the neighbours. The Sun and its neighbours are glowing spheres with a surface, graded by size, much larger than the scale of their distances. Closest shine the double star Alpha Centauri and the faint red Proxima Centauri, further out Barnard's Star, the brown dwarfs Luhman 16 and WISE 0855-0714, the red dwarfs Wolf 359 and Lalande 21185 and the bright Sirius. A ring marks a distance of 5 light-years from the Sun. The distances from the Sun are true, the directions are simplified.
 - **Text:** *"Our nearest neighbours. And in between: nothing."*
 - **Aha:** Voyager 1, our fastest distant spacecraft, would need about 75,000 years to get here.
 - **Branch:** in the close-up of every star, "How long would it take me to get there?" leads to Travelling at the speed of light (B), with this star as the destination: at Voyager's speed it would take about 75,000 years to Proxima.

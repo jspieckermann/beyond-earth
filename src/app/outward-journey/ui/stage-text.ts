@@ -135,7 +135,7 @@ export class StageText {
       const box = this.measureBox().nativeElement;
       const height = box.offsetHeight;
       if (height > 0) {
-        geometry.reportTextHeight(height, box.getBoundingClientRect().width);
+        geometry.reportTextHeight(height);
       }
     };
     const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;

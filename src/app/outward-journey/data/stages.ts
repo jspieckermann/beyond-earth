@@ -114,10 +114,11 @@ export const STAGES: readonly Stage[] = [
       'Alpha Centauri A und B sind ca. 4,37 Lichtjahre entfernt.',
       'Proxima ist ein Roter Zwerg und mit blossem Auge nicht sichtbar.',
       'Bis Sirius in 8,6 Lichtjahren folgen Barnards Pfeilstern, Luhman 16, WISE 0855-0714, Wolf 359 und Lalande 21185. Die Abstände zur Sonne sind massstabsgetreu, die Richtungen vereinfacht.',
+      'Die Sterne sind viel grösser gezeichnet als im Massstab der Abstände: Sonst wären sie hier unsichtbar klein.',
     ],
     distanceM: 4.24 * LY,
     earthOffset: CENTRE,
-    alt: 'Dunkelheit. Die Sonne ist ein heller Punkt. Am nächsten leuchten der Doppelstern Alpha Centauri und der schwache rote Proxima Centauri, weiter draussen Barnards Pfeilstern, die Braunen Zwerge Luhman 16 und WISE 0855-0714, die Roten Zwerge Wolf 359 und Lalande 21185 und der helle Sirius. Ein Ring markiert 5 Lichtjahre Abstand zur Sonne.',
+    alt: 'Dunkelheit. Die Sonne ist eine kleine glühende Kugel. Als glühende Kugeln leuchten auch ihre Nachbarn: am nächsten der Doppelstern Alpha Centauri und der schwache rote Proxima Centauri, weiter draussen Barnards Pfeilstern, die Braunen Zwerge Luhman 16 und WISE 0855-0714, die Roten Zwerge Wolf 359 und Lalande 21185 und der helle Sirius. Ein Ring markiert 5 Lichtjahre Abstand zur Sonne.',
     credits: ['stars'],
   },
   {

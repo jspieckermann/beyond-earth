@@ -373,6 +373,69 @@ test.describe('Modul A: Die Reise nach draussen', () => {
       await layer.locator('.lbl', { hasText: 'Jupiter' }).click();
       await expect(page.getByRole('dialog', { name: 'Jupiter' })).toBeVisible();
     });
+
+    test(`draws the neighbouring stars as spheres, with uncovered names, at ${size.width} × ${size.height}`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await open(page);
+      await bar(page, 'Benachbarte Sternensysteme').click();
+      await expect(stageTitle(page)).toHaveText('Benachbarte Sternensysteme', { timeout: 30_000 });
+      await expect(page.locator('app-stage-text .text .aha')).toBeVisible({ timeout: 10_000 });
+      const layer = page.locator('app-star-system-layer');
+      type Box = { x: number; y: number; width: number; height: number };
+      const box = async (locator: ReturnType<Page['locator']>, what: string): Promise<Box> => {
+        const b = await locator.boundingBox();
+        expect(b, what).toBeTruthy();
+        return b ?? { x: 0, y: 0, width: 0, height: 0 };
+      };
+      const centre = (b: Box) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
+      // Twelve spheres, drawn as canvases: Sirius A (index 10) wider than the Sun (0), the Sun wider than Proxima (3).
+      const stars = layer.locator('app-body-globe.star');
+      await expect(stars).toHaveCount(12);
+      const spheres: Box[] = [];
+      for (const star of await stars.all()) spheres.push(await box(star, 'star'));
+      const [sun, , , proxima] = spheres;
+      expect(spheres[10].width).toBeGreaterThan(sun.width);
+      expect(sun.width).toBeGreaterThan(proxima.width);
+      expect(await stars.first().locator('canvas').count()).toBe(1);
+      // No two spheres overlap.
+      spheres.forEach((a, i) =>
+        spheres.slice(i + 1).forEach((b) => {
+          const apart = Math.hypot(centre(a).x - centre(b).x, centre(a).y - centre(b).y) - a.width / 2 - b.width / 2;
+          expect(apart, JSON.stringify({ a, b })).toBeGreaterThan(0);
+        }),
+      );
+      // The Earth marker (a 12 px Earth sphere with a 4 px ring) does not cover the Sun's sphere.
+      const dot = await box(page.locator('app-earth-marker .dot'), 'Earth marker');
+      const toMarker = Math.hypot(centre(sun).x - centre(dot).x, centre(sun).y - centre(dot).y) - sun.width / 2 - (dot.width / 2 + 4);
+      expect(toMarker).toBeGreaterThan(0);
+      // Names keep their font size and are visible on top, not under any overlay.
+      const drawn = [...spheres];
+      for (const label of await layer.locator('button.hit .lbl').all()) {
+        const name = (await label.textContent())?.trim() ?? '';
+        await expect(label).toHaveCSS('font-size', /^1[01]px$/);
+        const b = await box(label, name);
+        const hit = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('app-star-system-layer') !== null, centre(b));
+        expect(hit, name).toBe(true);
+        drawn.push(b);
+      }
+      drawn.push(await box(layer.locator('.ring-lbl'), 'ring name'));
+      // No sphere or name reaches the header, the stage texts, the distance readout or the scale bar.
+      const overlaps = (a: Box, b: Box) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+      const overlays = [
+        await box(page.locator('header.top'), 'header'),
+        await box(page.locator('app-stage-text .text'), 'texts'),
+        await box(page.locator('app-distance-readout .corner'), 'readout'),
+      ];
+      // The scale bar: its stops, or on narrow phones the toggle and the current stage's name.
+      for (const b of await page.locator('app-scale-bar button:visible, app-scale-bar .current:visible').all()) {
+        overlays.push(await box(b, 'scale bar'));
+      }
+      for (const d of drawn) {
+        for (const o of overlays) {
+          expect(overlaps(d, o), JSON.stringify({ d, o })).toBe(false);
+        }
+      }
+    });
   }
 
   test('keeps texts lower left and the scale bar right on desktop', async ({ page }) => {

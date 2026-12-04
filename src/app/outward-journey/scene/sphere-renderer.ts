@@ -212,10 +212,19 @@ export function proceduralTexture(base: string, banded: boolean, width = 128, he
 }
 
 /**
- * The texture recoloured in `tint`, keeping its brightness pattern: lets other stars share the Sun's surface.
- * Brightness is measured relative to the texture's brightest pixel.
+ * How much of a texture's brightness pattern a tint keeps: below 1 softened, above 1 strengthened. The Sun's
+ * granulation is softened, else a light tint turns it into Moon-like patches; the faint cloud bands that brown dwarfs
+ * borrow from Saturn are strengthened, else they vanish in the dark tint and the sphere looks like a flat disc.
  */
-export function tintTexture(tex: TextureData, tint: string): TextureData {
+export function tintContrast(texture: string): number {
+  return texture === 'sonne' ? 0.3 : 1.8;
+}
+
+/**
+ * The texture recoloured in `tint`, keeping its brightness pattern by `contrast` (see `tintContrast`): lets other
+ * stars share the Sun's surface, and brown dwarfs Saturn's bands. Brightness is measured relative to the brightest pixel.
+ */
+export function tintTexture(tex: TextureData, tint: string, contrast = 0.3): TextureData {
   const [r, g, b] = hexToRgb(tint);
   const lum = (i: number) => 0.3 * tex.data[i] + 0.59 * tex.data[i + 1] + 0.11 * tex.data[i + 2];
   let max = 1;
@@ -224,8 +233,7 @@ export function tintTexture(tex: TextureData, tint: string): TextureData {
   }
   const data = new Uint8ClampedArray(tex.data.length);
   for (let i = 0; i < tex.data.length; i += 4) {
-    // Softened contrast: a light tint would otherwise turn the Sun's granulation into Moon-like patches.
-    const k = 0.7 + 0.3 * (lum(i) / max);
+    const k = 1 - contrast + contrast * (lum(i) / max);
     data[i] = r * k;
     data[i + 1] = g * k;
     data[i + 2] = b * k;

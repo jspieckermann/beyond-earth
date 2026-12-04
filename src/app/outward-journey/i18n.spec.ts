@@ -156,7 +156,8 @@ describe('Modul A in English', () => {
       expect(el.querySelector('app-planet-closeup')?.textContent).toContain('How do we know this?');
       expect(el.querySelector('app-distance-readout')?.textContent).toContain('light-years');
       expect(el.querySelector('app-scale-bar nav')?.getAttribute('aria-label')).toBe('Scale');
-      expect([...el.querySelectorAll('app-scale-bar button')].map((b) => b.textContent?.trim())).toContain('Neighbouring star systems');
+      expect([...el.querySelectorAll('app-scale-bar button')].map((b) => b.textContent?.trim())).toContain('Stages');
+      expect(el.querySelector('app-scale-bar .current')?.textContent?.trim()).toBe('Neighbouring star systems');
       // The open close-up hides the app-wide settings control, which would sit on its label.
       expect(TestBed.inject(SettingsChrome).hidden()).toBe(true);
       fixture.destroy();

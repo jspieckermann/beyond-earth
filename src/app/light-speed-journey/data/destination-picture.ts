@@ -3,7 +3,7 @@ import { Lang } from '../../core/language';
 import { credits } from '../../outward-journey/data/credits';
 import { LIGHT_SPEED_TEXT } from '../i18n';
 import { BodyId, findBody } from '../../outward-journey/data/planets';
-import { proceduralTexture, renderSphere, sphereLookup, tintTexture } from '../../outward-journey/scene/sphere-renderer';
+import { proceduralTexture, renderSphere, sphereLookup, tintContrast, tintTexture } from '../../outward-journey/scene/sphere-renderer';
 import { loadTexture } from '../../outward-journey/scene/textures';
 
 /** Radius of a sphere drawn for the card, in pixels (the card shows it at up to 540 px). */
@@ -49,7 +49,7 @@ export async function loadDestinationPicture(id: BodyId, lang: Lang = 'de'): Pro
       return null;
     }
     const loaded = body.texture ? await loadTexture(`journey/tex/${body.texture}-1024.webp`) : null;
-    const texture = loaded ? (body.tint ? tintTexture(loaded, body.tint) : loaded) : proceduralTexture(body.color, false);
+    const texture = loaded ? (body.tint && body.texture ? tintTexture(loaded, body.tint, tintContrast(body.texture)) : loaded) : proceduralTexture(body.color, false);
     const lookup = sphereLookup(CARD_SPHERE_RADIUS);
     const canvas = document.createElement('canvas');
     canvas.width = lookup.size;

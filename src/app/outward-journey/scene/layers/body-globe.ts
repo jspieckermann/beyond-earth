@@ -1,7 +1,7 @@
 import { Component, ElementRef, afterRenderEffect, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { CLOCK } from '../../../core/clock';
 import { ZoomState } from '../../engine/zoom-state';
-import { TextureData, renderSphere, sphereLookup } from '../sphere-renderer';
+import { TextureData, renderSphere, sphereLookup, tintContrast, tintTexture } from '../sphere-renderer';
 import { loadTexture } from '../textures';
 import { sunInView } from './earth-globe';
 
@@ -9,6 +9,14 @@ import { sunInView } from './earth-globe';
 export interface SunDirection {
   readonly lat: number;
   readonly lon: number;
+}
+
+/**
+ * The texture a globe draws: recoloured in `tint` when one is given (other stars sharing the Sun's surface, brown dwarfs
+ * Saturn's bands), else as loaded. `name` is the texture's base name: it decides how much contrast the tint keeps.
+ */
+export function globeTexture(texture: TextureData, tint: string | null, name = 'sonne'): TextureData {
+  return tint ? tintTexture(texture, tint, tintContrast(name)) : texture;
 }
 
 /**
@@ -56,6 +64,8 @@ export class BodyGlobe {
   readonly loadFrom = input(0);
   /** Glows by itself (the Sun): no shadow side, only a slightly darker rim. */
   readonly emissive = input(false);
+  /** Colour the texture is recoloured in (stars that share the Sun's surface), as in their close-ups. */
+  readonly tint = input<string | null>(null);
 
   /** Rendered at about four pixels per base unit, so it stays sharp at twice the size on dense screens. */
   protected readonly size = computed(() => 2 * Math.max(8, Math.round(this.radius() * 4)));
@@ -63,6 +73,11 @@ export class BodyGlobe {
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly data = signal<TextureData | null>(null);
+  /** The loaded texture, tinted once. */
+  private readonly drawn = computed(() => {
+    const data = this.data();
+    return data ? globeTexture(data, this.tint(), this.texture()) : null;
+  });
   protected readonly ready = signal(false);
   private loading = false;
 
@@ -74,7 +89,7 @@ export class BodyGlobe {
       }
     });
     afterRenderEffect(() => {
-      const texture = this.data();
+      const texture = this.drawn();
       if (texture) {
         this.ready.set(this.draw(texture, this.sun() ?? sunInView(this.clock())));
       }

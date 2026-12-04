@@ -53,8 +53,9 @@ export const STAGE_EN: Readonly<Record<StageId, StageText>> = {
       'Alpha Centauri A and B are about 4.37 light-years away.',
       'Proxima is a red dwarf and not visible to the naked eye.',
       'Up to Sirius at 8.6 light-years follow Barnard’s Star, Luhman 16, WISE 0855-0714, Wolf 359 and Lalande 21185. The distances from the Sun are to scale, the directions simplified.',
+      'The stars are drawn much larger than the scale of their distances: otherwise they would be invisibly small here.',
     ],
-    alt: 'Darkness. The Sun is a bright point. Closest shine the double star Alpha Centauri and the faint red Proxima Centauri, further out Barnard’s Star, the brown dwarfs Luhman 16 and WISE 0855-0714, the red dwarfs Wolf 359 and Lalande 21185 and the bright Sirius. A ring marks a distance of 5 light-years from the Sun.',
+    alt: 'Darkness. The Sun is a small glowing sphere. Its neighbours glow as spheres too: closest shine the double star Alpha Centauri and the faint red Proxima Centauri, further out Barnard’s Star, the brown dwarfs Luhman 16 and WISE 0855-0714, the red dwarfs Wolf 359 and Lalande 21185 and the bright Sirius. A ring marks a distance of 5 light-years from the Sun.',
   },
   milchstrasse: {
     label: 'Milky Way',

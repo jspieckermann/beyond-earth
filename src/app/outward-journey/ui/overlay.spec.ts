@@ -6,7 +6,7 @@ import { JourneyScene } from '../scene/journey-scene';
 import { LOCAL_GROUP_MARKS, UNIVERSE_MARKS } from '../scene/layers/galaxy-layers';
 import { EARTH_R, EARTH_VIEW_R, EarthMoonLayer, MOON_LABEL_LEFT, MOON_VIEW_R } from '../scene/layers/near-layers';
 import { SceneGeometry } from '../scene/scene-geometry';
-import { JourneyTestOptions, journeyTestProviders } from '../testing';
+import { JourneyTestOptions, TestLayout, journeyTestProviders } from '../testing';
 import { DistanceReadout } from './distance-readout';
 import { EarthMarker } from './earth-marker';
 import { ScaleBar } from './scale-bar';
@@ -84,8 +84,8 @@ describe('journey overlay', { timeout: 30_000 }, () => {
     expect(el.querySelector('.text')).toBeNull();
   });
 
-  it('highlights the resting stage and jumps from the bar', async () => {
-    await render();
+  it('highlights the resting stage and jumps from the full bar', async () => {
+    await render({ layout: 'desktop' });
     const current = () => el.querySelector('[data-scale-bar] button[aria-current="location"]')?.textContent?.trim();
     expect(current()).toBe('Erde');
     const mond = [...el.querySelectorAll<HTMLButtonElement>('[data-scale-bar] button')].find((b) => b.textContent?.trim() === 'Mond');
@@ -112,14 +112,15 @@ describe('journey overlay', { timeout: 30_000 }, () => {
   });
 
   it('keeps keyboard focus in the scale bar when it turns compact and after choosing from the list', async () => {
-    await render();
+    const layout = new TestLayout('desktop');
+    await render({ layout });
     document.body.appendChild(el);
     const stop = (name: string) =>
       [...el.querySelectorAll<HTMLButtonElement>('app-scale-bar button')].find((b) => b.textContent?.trim() === name) as HTMLButtonElement;
-    // Full bar: focus a stage button, then the tallest stage text turns out too tall and the bar turns compact.
+    // Full bar: focus a stage button, then the window narrows to a phone's and the bar turns compact.
     stop('Mond').focus();
     expect(document.activeElement?.textContent?.trim()).toBe('Mond');
-    host.geometry.reportTextHeight(518);
+    layout.set('phone');
     advance(10);
     expect(el.querySelector('app-scale-bar')?.classList).toContain('compact');
     expect(document.activeElement?.textContent?.trim()).toBe('Stufen');
@@ -141,60 +142,20 @@ describe('journey overlay', { timeout: 30_000 }, () => {
     el.remove();
   });
 
-  it('keeps the form of the scale bar while the address bar of a phone browser hides and shows', async () => {
-    await render();
+  it('lists the stages behind "Stufen" on every phone, also a tall one, and shows the full bar on wider screens', async () => {
+    const layout = new TestLayout('phone');
+    await render({ layout });
     const compact = () => el.querySelector('app-scale-bar')?.classList.contains('compact');
-    host.geometry.resize(384, 800);
-    host.geometry.reportTextHeight(380);
+    for (const [width, height] of [[320, 640], [384, 832], [412, 915], [430, 932]]) {
+      host.geometry.resize(width, height);
+      host.geometry.reportTextHeight(200);
+      advance(10);
+      expect(compact(), `${width} × ${height}`).toBe(true);
+    }
+    layout.set('desktop');
+    host.geometry.resize(1440, 900);
     advance(10);
     expect(compact()).toBe(false);
-    // The address bar shows: too little room, the bar turns compact ...
-    host.geometry.resize(384, 744);
-    advance(10);
-    expect(compact()).toBe(true);
-    // ... and stays compact when it hides again, instead of flipping back and forth.
-    host.geometry.resize(384, 800);
-    advance(10);
-    expect(compact()).toBe(true);
-    // A new width (rotation, window resize) chooses again.
-    host.geometry.resize(400, 800);
-    advance(10);
-    expect(compact()).toBe(false);
-  });
-
-  it('keeps the form of the scale bar when the phone turns sideways and back', async () => {
-    await render();
-    const compact = () => el.querySelector('app-scale-bar')?.classList.contains('compact');
-    // Upright, with the address bar shown the journey is 744 px tall: compact.
-    host.geometry.resize(384, 800, 744);
-    host.geometry.reportTextHeight(380, 384 - 48);
-    advance(10);
-    expect(compact()).toBe(true);
-    // Back upright, the texts still report their height from the sideways width: no flip to the full bar ...
-    host.geometry.resize(384, 800, 800);
-    host.geometry.reportTextHeight(200, 800 - 48);
-    advance(10);
-    expect(compact()).toBe(true);
-    // ... and once measured again it stays compact at this width.
-    host.geometry.reportTextHeight(380, 384 - 48);
-    advance(10);
-    expect(compact()).toBe(true);
-  });
-
-  it('keeps the full scale bar while the texts are not measured at a new width yet', async () => {
-    await render();
-    const compact = () => el.querySelector('app-scale-bar')?.classList.contains('compact');
-    host.geometry.resize(384, 800, 800);
-    host.geometry.reportTextHeight(380, 384 - 48);
-    advance(10);
-    expect(compact()).toBe(false);
-    // A narrower width with the old, shorter measurement: nothing is decided until the texts report again.
-    host.geometry.resize(360, 800, 800);
-    advance(10);
-    expect(compact()).toBe(false);
-    host.geometry.reportTextHeight(420, 360 - 48);
-    advance(10);
-    expect(compact()).toBe(true);
   });
 
   it('measures every stage text at once, hidden from assistive technology', async () => {
