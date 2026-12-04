@@ -16,7 +16,7 @@ import { BodyGlobe, SunDirection, sunFrom } from './body-globe';
 export class EarthLayer {}
 
 /** Earth radius in the Earth–Moon layer; everything there is drawn at true ratio. */
-const EARTH_R = 3.2;
+export const EARTH_R = 3.2;
 /** One base unit in km at this layer (Earth diameter 12,742 km). */
 const KM_PER_UNIT = 12_742 / (2 * EARTH_R);
 const MOON_DISTANCE = 384_400 / KM_PER_UNIT;
@@ -33,13 +33,18 @@ const GAP_PLANETS = [
 ];
 
 /**
- * Radius the Earth is drawn with here, so it shows as a sphere: larger than to scale. The Moon keeps the true
- * ratio to it (1.737 km : 6.371 km). For "Planeten in die Lücke" both shrink to their true size.
+ * Radius the Earth is drawn with here, so it shows as a sphere: larger than to scale ("gut zwölfmal",
+ * 12.5 ×). The Moon keeps the true ratio to it (1.737 km : 6.371 km). For "Planeten in die Lücke" both shrink
+ * to their true size.
  */
-export const EARTH_VIEW_R = 20;
-const MOON_VIEW_R = (EARTH_VIEW_R * 1_737.4) / 6_371;
+export const EARTH_VIEW_R = 40;
+export const MOON_VIEW_R = (EARTH_VIEW_R * 1_737.4) / 6_371;
 /** Scale that brings both spheres back to their true size. */
-const TRUE_SIZE = EARTH_R / EARTH_VIEW_R;
+export const TRUE_SIZE = EARTH_R / EARTH_VIEW_R;
+/** Side of the Moon's selectable area: a comfortable target, and never smaller than the sphere with a margin. */
+export const MOON_HIT = Math.max(28, Math.ceil(MOON_VIEW_R * 2 + 4));
+/** Where the Moon's name starts, from the left edge of its selectable area: just beyond the sphere. */
+export const MOON_LABEL_LEFT = MOON_HIT / 2 + MOON_VIEW_R + 4;
 const MOON_POS = {
   x: Math.cos((MOON_ANGLE * Math.PI) / 180) * MOON_DISTANCE,
   y: Math.sin((MOON_ANGLE * Math.PI) / 180) * MOON_DISTANCE,
@@ -69,9 +74,9 @@ const MOON_POS = {
       <span class="lbl earth-lbl" aria-hidden="true" [class.near]="ui.planetsInGap()">{{ ui.text().earth.name }}</span>
     </button>
     <button type="button" class="hit moon-hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName('mond'))" (click)="ui.planet.set('mond')"
-      [style.left.px]="moon.x - 14" [style.top.px]="moon.y - 14">
+      [style.width.px]="moonHit" [style.height.px]="moonHit" [style.left.px]="moon.x - moonHit / 2" [style.top.px]="moon.y - moonHit / 2">
       <app-body-globe class="sphere" [class.true-size]="ui.planetsInGap()" texture="mond" [radius]="moonR" [loadFrom]="moonLoadFrom" />
-      <span class="lbl moon-lbl" aria-hidden="true">{{ ui.bodyName('mond') }}</span>
+      <span class="lbl moon-lbl" aria-hidden="true" [style.left.px]="moonLabelLeft">{{ ui.bodyName('mond') }}</span>
     </button>
   `,
   styles: `
@@ -79,18 +84,18 @@ const MOON_POS = {
     .orbit { position: absolute; border-radius: 50%; border: 1px dashed rgb(236 232 221 / 0.2); }
     .hit { position: absolute; padding: 0; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; cursor: pointer; font-family: inherit; }
     .hit:focus-visible { outline: 2px solid #f3d9a4; outline-offset: 2px; }
-    .moon-hit { width: 28px; height: 28px; }
     .sphere { transition: transform 0.6s ease; }
     .sphere.alone { position: absolute; }
     .sphere.true-size { transform: scale(${TRUE_SIZE}); }
     .gap-planet { position: absolute; border-radius: 50%; opacity: 0; transform: translateY(40px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .gap-planet.in { opacity: 1; transform: none; }
     .lbl { position: absolute; font-size: 11px; color: #c3c6d6; white-space: nowrap; opacity: var(--lo, 1); transition: transform 0.6s ease; }
-    .lbl.near { transform: translateX(${-(EARTH_VIEW_R - EARTH_R)}px); }
+    /* The Earth's name sits centred below the sphere, clear of the scale bar of phones; with the planets in the gap it moves up to the shrunken sphere. */
+    .earth-lbl { left: 50%; top: 100%; transform: translateX(-50%); }
+    .earth-lbl.near { transform: translate(-50%, ${-(EARTH_VIEW_R - EARTH_R)}px); }
     /* Inside the buttons: padded, so the name itself is a comfortable target. */
     .hit .lbl { padding: 4px 2px; cursor: pointer; }
-    .earth-lbl { left: calc(100% + 4px); top: 50%; margin-top: -11px; }
-    .moon-lbl { left: 18px; top: -8px; }
+    .moon-lbl { top: -8px; }
     @media (prefers-reduced-motion: reduce) { .gap-planet { transition: opacity 0.2s; transform: none; } .sphere, .lbl { transition: none; } }
   `,
 })
@@ -98,6 +103,8 @@ export class EarthMoonLayer {
   protected readonly ui = inject(JourneyUi);
   protected readonly earthR = EARTH_VIEW_R;
   protected readonly moonR = MOON_VIEW_R;
+  protected readonly moonHit = MOON_HIT;
+  protected readonly moonLabelLeft = MOON_LABEL_LEFT;
   /** The Moon's texture loads once the view starts to leave the Earth. */
   protected readonly moonLoadFrom = 0.2;
   protected readonly moon = MOON_POS;

@@ -78,7 +78,7 @@ export const STAGES: readonly Stage[] = [
       'Mittlerer Abstand 384.400 km',
       'Licht braucht 1,3 Sekunden',
       'Die Planeten passen nur bei grösstem Mondabstand ganz in die Lücke.',
-      'Erde und Mond sind hier gut sechsmal grösser gezeichnet, damit man sie als Kugeln sieht; ihr Grössenverhältnis und der Abstand stimmen. Bei „Planeten in die Lücke“ schrumpfen sie auf ihre echte Grösse.',
+      'Erde und Mond sind hier gut zwölfmal grösser gezeichnet, damit man sie als Kugeln sieht; ihr Grössenverhältnis und der Abstand stimmen. Bei „Planeten in die Lücke“ schrumpfen sie auf ihre echte Grösse.',
     ],
     distanceM: 3.844e8,
     earthOffset: CENTRE,

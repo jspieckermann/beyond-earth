@@ -25,7 +25,7 @@ export const STAGE_EN: Readonly<Record<StageId, StageText>> = {
       'Average distance 384,400 km',
       'Light takes 1.3 seconds',
       'The planets only fit into the gap completely when the Moon is at its farthest.',
-      'Earth and Moon are drawn just over six times larger here so that you can see them as spheres; their sizes relative to each other and the distance are true. With “Planets in the gap” they shrink to their real size.',
+      'Earth and Moon are drawn just over twelve times larger here so that you can see them as spheres; their sizes relative to each other and the distance are true. With “Planets in the gap” they shrink to their real size.',
     ],
     alt: 'The Earth as a blue sphere with day and night side, far away on its orbit the Moon as a small grey sphere. The distance is real, the two spheres are enlarged.',
   },

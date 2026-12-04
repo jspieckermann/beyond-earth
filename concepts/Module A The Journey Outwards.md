@@ -63,7 +63,7 @@ Kursiv stehen die Texte für die Nutzer.
 
 ### 2 · Erde und Mond
 
-- **Bild:** Erde und Mond als Kugeln mit ihrer echten Oberfläche, im echten Abstand. Die Kugeln sind gut sechsmal grösser gezeichnet als im Massstab, damit man sie als Kugeln erkennt; ihr Grössenverhältnis stimmt. Beide werden von derselben Seite beleuchtet. Die Lücke wirkt überraschend gross.
+- **Bild:** Erde und Mond als Kugeln mit ihrer echten Oberfläche, im echten Abstand. Die Kugeln sind gut zwölfmal grösser gezeichnet als im Massstab, damit man sie als Kugeln erkennt; ihr Grössenverhältnis stimmt. Beide werden von derselben Seite beleuchtet. Die Lücke wirkt überraschend gross.
 - **Text:** *„Weiter als bis knapp hinter den Mond sind Menschen nie gekommen.“*
 - **Aha:** Alle anderen Planeten passen nebeneinander fast in die Lücke zwischen Erde und Mond.
 - **Interaktion:** Auf Wunsch („Planeten in die Lücke“) gleiten die Planeten einer nach dem anderen in die Lücke. Dabei schrumpfen Erde und Mond auf ihre echte Grösse, damit der Vergleich stimmt.
@@ -231,7 +231,7 @@ Modul A braucht keinen Standort und keine persönlichen Daten. Der persönliche 
 | --- | --- | --- |
 | Atmosphäre dünner als Apfelschale | 1 | Gebräuchlicher Vergleich, Grenze der Atmosphäre definieren |
 | Alle Planeten passen zwischen Erde und Mond | 2 | Summe der Durchmesser ca. 380.000 km. Das passt nur bei grösstem Mondabstand ganz, darum lautet die Formulierung „fast“. |
-| Erde und Mond gut sechsmal vergrössert | 2 | Darstellung, kein Messwert; Verhältnis Erde : Mond 6.371 : 1.737 km |
+| Erde und Mond gut zwölfmal vergrössert | 2 | Darstellung, kein Messwert; Verhältnis Erde : Mond 6.371 : 1.737 km |
 | 171 Jahre mit dem Auto zur Sonne | 3 | 149,6 Mio. km bei 100 km/h |
 | Merkur bis 430 °C / −180 °C, Venus 465 °C | 3 | Extremwerte am Tag und in der Nacht gegenüber Mittelwerten |
 | Venus dreht sich langsamer um sich selbst, als sie die Sonne umrundet | 3 | Eine Drehung dauert 243 Erdtage, ein Umlauf 225 Erdtage. Von Sonnenaufgang zu Sonnenaufgang sind es aber nur 117 Tage. Darum steht dort nicht „Tag länger als Jahr“. |
@@ -336,7 +336,7 @@ The texts for users are in italics.
 
 ### 2 · Earth and Moon
 
-- **Picture:** Earth and Moon as spheres with their real surfaces, at their real distance. The spheres are drawn just over six times larger than to scale so that they can be seen as spheres; their sizes relative to each other are true. Both are lit from the same side. The gap looks surprisingly large.
+- **Picture:** Earth and Moon as spheres with their real surfaces, at their real distance. The spheres are drawn just over twelve times larger than to scale so that they can be seen as spheres; their sizes relative to each other are true. Both are lit from the same side. The gap looks surprisingly large.
 - **Text:** *"People have never travelled further than just beyond the Moon."*
 - **Aha:** All the other planets side by side almost fit into the gap between Earth and Moon.
 - **Interaction:** on request ("Planets in the gap"), the planets glide into the gap one after the other. Earth and Moon shrink to their real size so that the comparison is right.
@@ -504,7 +504,7 @@ Module A needs no location and no personal data. The personal connection comes f
 | --- | --- | --- |
 | Atmosphere thinner than an apple's skin | 1 | Common comparison; define the boundary of the atmosphere |
 | All the planets fit between Earth and Moon | 2 | Sum of the diameters about 380,000 km. It only fits completely when the Moon is at its farthest, which is why the wording is "almost". |
-| Earth and Moon just over six times enlarged | 2 | Depiction, not a measured value; ratio Earth : Moon 6,371 : 1,737 km |
+| Earth and Moon just over twelve times enlarged | 2 | Depiction, not a measured value; ratio Earth : Moon 6,371 : 1,737 km |
 | 171 years by car to the Sun | 3 | 149.6 million km at 100 km/h |
 | Mercury up to 430 °C / −180 °C, Venus 465 °C | 3 | Extreme values by day and at night versus averages |
 | Venus turns around itself more slowly than it goes around the Sun | 3 | One rotation takes 243 Earth days, one orbit 225 Earth days. From sunrise to sunrise, however, it is only 117 days. That is why it does not say "day longer than year". |

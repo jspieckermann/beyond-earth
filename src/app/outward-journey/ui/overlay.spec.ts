@@ -4,7 +4,7 @@ import { ZoomState } from '../engine/zoom-state';
 import { JourneyUi } from '../journey-ui';
 import { JourneyScene } from '../scene/journey-scene';
 import { LOCAL_GROUP_MARKS, UNIVERSE_MARKS } from '../scene/layers/galaxy-layers';
-import { EarthMoonLayer } from '../scene/layers/near-layers';
+import { EARTH_R, EARTH_VIEW_R, EarthMoonLayer, MOON_LABEL_LEFT, MOON_VIEW_R } from '../scene/layers/near-layers';
 import { SceneGeometry } from '../scene/scene-geometry';
 import { JourneyTestOptions, journeyTestProviders } from '../testing';
 import { DistanceReadout } from './distance-readout';
@@ -234,6 +234,40 @@ describe('journey overlay', { timeout: 30_000 }, () => {
     host.zoom.flyTo(3);
     advance(10_000);
     expect([...el.querySelectorAll('app-stage-text a')].some((a) => a.textContent?.includes('Wie leer ist das wirklich?'))).toBe(false);
+  });
+
+  it('draws Earth and Moon twice as large, with their names beside them, until the planets fill the gap', async () => {
+    await render({ reducedMotion: true });
+    host.zoom.flyTo(1);
+    advance(20_000);
+    const layer = el.querySelector<HTMLElement>('app-earth-moon-layer')!;
+    const earthHit = layer.querySelector<HTMLElement>('.earth-hit')!;
+    const moonHit = layer.querySelector<HTMLElement>('.moon-hit')!;
+    const earth = layer.querySelector<HTMLElement>('.earth-hit .sphere')!;
+    const moon = layer.querySelector<HTMLElement>('.moon-hit .sphere')!;
+    const earthLbl = layer.querySelector<HTMLElement>('.earth-lbl')!;
+    const moonLbl = layer.querySelector<HTMLElement>('.moon-lbl')!;
+    expect(earthHit.style.width).toBe('80px');
+    expect(parseFloat(moonHit.style.width)).toBeGreaterThan(MOON_VIEW_R * 2);
+    expect(moonLbl.style.left).toBe(`${MOON_LABEL_LEFT}px`);
+    // The name of the Earth sits centred below the enlarged sphere; the font size is unchanged.
+    expect(getComputedStyle(earthLbl).left).toBe('50%');
+    expect(getComputedStyle(earthLbl).top).toBe('100%');
+    expect(getComputedStyle(earthLbl).transform).toBe('translateX(-50%)');
+    expect(getComputedStyle(earthLbl).fontSize).toBe('11px');
+    expect(getComputedStyle(moonLbl).fontSize).toBe('11px');
+    expect(earth.classList.contains('true-size')).toBe(false);
+    expect(moon.classList.contains('true-size')).toBe(false);
+    // Planeten in die Lücke: both shrink to their true size, the Earth's name moves along.
+    host.ui.planetsInGap.set(true);
+    fixture.detectChanges();
+    expect(earth.classList.contains('true-size')).toBe(true);
+    expect(moon.classList.contains('true-size')).toBe(true);
+    expect(earthLbl.classList.contains('near')).toBe(true);
+    expect(getComputedStyle(earthLbl).transform).toBe(`translate(-50%, ${-(EARTH_VIEW_R - EARTH_R)}px)`);
+    // The planets start at the Earth's true edge, not at the drawn one.
+    const first = layer.querySelector<HTMLElement>('.gap-planet')!;
+    expect(parseFloat(first.style.left)).toBeCloseTo(EARTH_R, 6);
   });
 
   it('lines the seven planets up in the Earth–Moon gap', () => {

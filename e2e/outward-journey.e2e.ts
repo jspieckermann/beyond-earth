@@ -255,6 +255,58 @@ test.describe('Modul A: Die Reise nach draussen', () => {
     expect(readout.y + readout.height).toBeLessThanOrEqual(scale.y + 40);
   });
 
+  for (const size of [
+    { width: 390, height: 844 },
+    { width: 320, height: 640 },
+    { width: 1440, height: 900 },
+  ]) {
+    test(`draws Earth and Moon large, with uncovered names, at ${size.width} × ${size.height}`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await open(page);
+      await bar(page, 'Mond').click();
+      await expect(stageTitle(page)).toHaveText('Erde und Mond', { timeout: 30_000 });
+      await expect(page.locator('app-stage-text .text .aha')).toBeVisible({ timeout: 10_000 });
+      const layer = page.locator('app-earth-moon-layer');
+      const box = async (selector: string) => {
+        const b = await page.locator(selector).first().boundingBox();
+        expect(b, selector).toBeTruthy();
+        return b ?? { x: 0, y: 0, width: 0, height: 0 };
+      };
+      // The orbit is 2 × 193 base units across, the Earth 2 × 40: about a fifth of it (before: a tenth).
+      const orbit = await box('app-earth-moon-layer .orbit');
+      const earth = await box('app-earth-moon-layer .earth-hit .sphere');
+      const moon = await box('app-earth-moon-layer .moon-hit .sphere');
+      const ratio = earth.width / orbit.width;
+      expect(ratio).toBeGreaterThan(0.19);
+      expect(ratio).toBeLessThan(0.23);
+      expect(moon.width / earth.width).toBeCloseTo(1_737.4 / 6_371, 1);
+      // Names keep their font size and are visible on top, not under any overlay.
+      for (const name of ['.earth-lbl', '.moon-lbl']) {
+        await expect(layer.locator(name)).toHaveCSS('font-size', '11px');
+        const label = await box(`app-earth-moon-layer ${name}`);
+        const hit = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('app-earth-moon-layer') !== null, {
+          x: label.x + label.width / 2,
+          y: label.y + label.height / 2,
+        });
+        expect(hit, name).toBe(true);
+      }
+      // Neither sphere nor name reaches the stage texts, the distance readout or the scale bar.
+      const overlaps = (a: { x: number; y: number; width: number; height: number }, b: typeof a) =>
+        a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+      const drawn = [earth, moon, await box('app-earth-moon-layer .earth-lbl'), await box('app-earth-moon-layer .moon-lbl')];
+      const overlays = [await box('app-stage-text .text'), await box('app-distance-readout .corner')];
+      for (const button of await page.locator('app-scale-bar button:visible').all()) {
+        const b = await button.boundingBox();
+        if (b) overlays.push(b);
+      }
+      for (const d of drawn) {
+        for (const o of overlays) {
+          expect(overlaps(d, o), JSON.stringify({ d, o })).toBe(false);
+        }
+      }
+    });
+  }
+
   test('keeps texts lower left and the scale bar right on desktop', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
