@@ -46,7 +46,7 @@ The module SHALL be a single view without screen or page changes. Zooming out SH
 - **AND** the address of the page does not change
 
 ### Requirement: User-driven stepless zoom
-The zoom SHALL be stepless and logarithmic, so that each factor of distance takes the same zoom movement at every scale. Users SHALL be able to zoom out and back in with a two-finger pinch, the scroll wheel, a vertical drag on the picture (dragging up zooms out), the keyboard (Arrow-Up/Page-Down and "+" out, Arrow-Down/Page-Up and "−" in) and the scale bar. When the user lets go, the view SHALL ease into the nearest stage in the direction of the last movement. The view SHALL never move to another stage by itself without a user action. Zooming in SHALL stop at "Die Erde", and zooming out SHALL stop at "Das ganze Universum".
+The zoom SHALL be stepless and logarithmic, so that each factor of distance takes the same zoom movement at every scale. Users SHALL be able to zoom out and back in with the scroll wheel, a vertical drag on the picture (dragging up zooms out), the keyboard (Arrow-Up/Page-Down and "+" out, Arrow-Down/Page-Up and "−" in) and the scale bar. A two-finger pinch SHALL move exactly one stage per gesture: spreading the fingers apart SHALL go one stage up (out, towards "Das ganze Universum"), moving them together one stage down (in, towards "Die Erde"). When the user lets go, the view SHALL ease into the nearest stage in the direction of the last movement. The view SHALL never move to another stage by itself without a user action. Zooming in SHALL stop at "Die Erde", and zooming out SHALL stop at "Das ganze Universum".
 
 #### Scenario: Snap after release
 - **WHEN** the user drags up from "Die Erde" by a small amount and lets go
@@ -65,7 +65,7 @@ The zoom SHALL be stepless and logarithmic, so that each factor of distance take
 - **THEN** the view moves to "Erde und Mond"
 
 ### Requirement: Texts at stages only
-Each stage SHALL have a title, a poetic line, an Aha comparison and a fact sheet. When the view rests at a stage, the title, the poetic line and the Aha comparison SHALL appear together and without delay, directly in the picture, without boxes; this includes "Das ganze Universum". Below them a "Wie genau weiss man das?" control SHALL be offered. While the view is moving between stages, all stage texts SHALL be hidden, and only the current distance SHALL be shown, large and centred. At the start, a quiet hint SHALL explain how to zoom out. It SHALL disappear after the first zoom. The texts SHALL be those of the concept:
+Each stage SHALL have a title, a poetic line, an Aha comparison and a fact sheet. When the view rests at a stage, the title, the poetic line and the Aha comparison SHALL appear together and without delay, directly in the picture, without boxes; this includes "Das ganze Universum". Below them a "Wie genau weiss man das?" control SHALL be offered. While the view is moving between stages, all stage texts SHALL be hidden, and only the current distance SHALL be shown, large and centred. At the start, a prominent hint SHALL explain how to zoom out, naming the pinch (spreading two fingers), the upward swipe, scrolling and the ↑ key. It SHALL disappear after the first zoom. The texts SHALL be those of the concept:
 
 | Stage | Poetic line | Aha comparison |
 | --- | --- | --- |

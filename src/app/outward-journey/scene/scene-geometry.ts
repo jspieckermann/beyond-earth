@@ -79,10 +79,22 @@ export class SceneGeometry {
     return Math.max(160, Math.min(SCALE_BAR_FULL, top - SCALE_BAR_TOP - 12));
   });
 
-  /** True when the stage buttons do not fit at full touch size (44 px each). */
+  /**
+   * Smallest height seen at the current width. Mobile browsers grow and shrink the viewport when
+   * their address bar hides or shows; the form of the scale bar follows this height, so it is
+   * chosen once per width (rotation, window resize) instead of flipping while the bar moves.
+   */
+  private readonly stableHeight = signal(844);
+
+  /** True when the stage buttons do not fit at full touch size (44 px each), even with the address bar shown. */
   readonly compactScaleBar = computed(() => {
-    const height = this.scaleBarHeight();
-    return height !== null && height < STAGE_COUNT * 44;
+    if (this.wide()) {
+      return false;
+    }
+    const text = this.textHeight();
+    const height = this.stableHeight();
+    const top = text === null ? height - 300 : height - STAGE_TEXT_BOTTOM - text;
+    return Math.max(160, Math.min(SCALE_BAR_FULL, top - SCALE_BAR_TOP - 12)) < STAGE_COUNT * 44;
   });
 
   /** The stage texts report the height of the tallest of them. */
@@ -96,6 +108,7 @@ export class SceneGeometry {
     }
     const { width: w, height: h } = this.size();
     if (w !== width || h !== height) {
+      this.stableHeight.set(w !== width ? height : Math.min(this.stableHeight(), height));
       this.size.set({ width, height });
     }
   }

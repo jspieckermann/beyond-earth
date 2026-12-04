@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ZoomState } from '../engine/zoom-state';
-import { DRAG_RATE, WHEEL_RATE, WHEEL_RELEASE_MS, ZoomInput, keyIntent } from './zoom-input';
+import { DRAG_RATE, PINCH_STEP_RATIO, WHEEL_RATE, WHEEL_RELEASE_MS, ZoomInput, keyIntent } from './zoom-input';
 
 @Component({
   imports: [ZoomInput],
@@ -16,11 +16,11 @@ function pointer(type: string, id: number, x: number, y: number): PointerEvent {
 }
 
 describe('ZoomInput', () => {
-  let zoom: { nudge: ReturnType<typeof vi.fn>; release: ReturnType<typeof vi.fn>; stop: ReturnType<typeof vi.fn> };
+  let zoom: { nudge: ReturnType<typeof vi.fn>; release: ReturnType<typeof vi.fn>; stop: ReturnType<typeof vi.fn>; step: ReturnType<typeof vi.fn> };
   let scene: HTMLElement;
 
   beforeEach(async () => {
-    zoom = { nudge: vi.fn(), release: vi.fn(), stop: vi.fn() };
+    zoom = { nudge: vi.fn(), release: vi.fn(), stop: vi.fn(), step: vi.fn() };
     TestBed.configureTestingModule({ providers: [{ provide: ZoomState, useValue: zoom }] });
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
@@ -54,15 +54,41 @@ describe('ZoomInput', () => {
     expect(zoom.release).toHaveBeenCalledTimes(1);
   });
 
-  it('zooms in when two fingers spread apart', () => {
+  it('goes exactly one stage up when two fingers spread apart', () => {
     scene.dispatchEvent(pointer('pointerdown', 1, 100, 400));
     scene.dispatchEvent(pointer('pointerdown', 2, 200, 400));
+    // Too little to count yet.
+    scene.dispatchEvent(pointer('pointermove', 2, 100 + 100 * PINCH_STEP_RATIO - 10, 400));
+    expect(zoom.step).not.toHaveBeenCalled();
     scene.dispatchEvent(pointer('pointermove', 2, 300, 400));
-    const delta = zoom.nudge.mock.calls.at(-1)?.[0] as number;
-    expect(delta).toBeLessThan(0);
-    scene.dispatchEvent(pointer('pointerup', 2, 300, 400));
+    scene.dispatchEvent(pointer('pointermove', 2, 500, 400));
+    expect(zoom.step).toHaveBeenCalledTimes(1);
+    expect(zoom.step).toHaveBeenCalledWith(1);
+    expect(zoom.nudge).not.toHaveBeenCalled();
+    // The finger left over does not drag, and letting go does not snap the flight away.
+    scene.dispatchEvent(pointer('pointerup', 2, 500, 400));
+    scene.dispatchEvent(pointer('pointermove', 1, 100, 200));
+    expect(zoom.nudge).not.toHaveBeenCalled();
+    scene.dispatchEvent(pointer('pointercancel', 1, 100, 200));
     expect(zoom.release).not.toHaveBeenCalled();
-    scene.dispatchEvent(pointer('pointercancel', 1, 100, 400));
+  });
+
+  it('goes exactly one stage down when two fingers move together', () => {
+    scene.dispatchEvent(pointer('pointerdown', 1, 100, 400));
+    scene.dispatchEvent(pointer('pointerdown', 2, 300, 400));
+    scene.dispatchEvent(pointer('pointermove', 2, 200, 400));
+    scene.dispatchEvent(pointer('pointermove', 2, 120, 400));
+    expect(zoom.step).toHaveBeenCalledTimes(1);
+    expect(zoom.step).toHaveBeenCalledWith(-1);
+  });
+
+  it('snaps as usual when a pinch stays too small to count', () => {
+    scene.dispatchEvent(pointer('pointerdown', 1, 100, 400));
+    scene.dispatchEvent(pointer('pointerdown', 2, 200, 400));
+    scene.dispatchEvent(pointer('pointermove', 2, 210, 400));
+    scene.dispatchEvent(pointer('pointerup', 2, 210, 400));
+    scene.dispatchEvent(pointer('pointerup', 1, 100, 400));
+    expect(zoom.step).not.toHaveBeenCalled();
     expect(zoom.release).toHaveBeenCalledTimes(1);
   });
 

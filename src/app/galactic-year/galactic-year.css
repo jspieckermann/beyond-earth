@@ -38,12 +38,10 @@ h1 {
   outline: none;
 }
 
-/* The picture stays in view while the page scrolls, so turning back is always visible. */
+/* The picture scrolls with the page, so the text below never slides underneath it. */
 .stage {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  width: min(100%, 44dvh);
+  position: relative;
+  width: 100%;
   margin: 0 auto;
   padding: 4px 0 8px;
   background: var(--color-night-950);

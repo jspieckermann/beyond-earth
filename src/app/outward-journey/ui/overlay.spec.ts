@@ -141,6 +141,27 @@ describe('journey overlay', { timeout: 30_000 }, () => {
     el.remove();
   });
 
+  it('keeps the form of the scale bar while the address bar of a phone browser hides and shows', async () => {
+    await render();
+    const compact = () => el.querySelector('app-scale-bar')?.classList.contains('compact');
+    host.geometry.resize(384, 800);
+    host.geometry.reportTextHeight(380);
+    advance(10);
+    expect(compact()).toBe(false);
+    // The address bar shows: too little room, the bar turns compact ...
+    host.geometry.resize(384, 744);
+    advance(10);
+    expect(compact()).toBe(true);
+    // ... and stays compact when it hides again, instead of flipping back and forth.
+    host.geometry.resize(384, 800);
+    advance(10);
+    expect(compact()).toBe(true);
+    // A new width (rotation, window resize) chooses again.
+    host.geometry.resize(400, 800);
+    advance(10);
+    expect(compact()).toBe(false);
+  });
+
   it('measures every stage text at once, hidden from assistive technology', async () => {
     await render();
     const measure = el.querySelector('app-stage-text .measure') as HTMLElement;

@@ -5,8 +5,11 @@ import { ZoomState } from '../engine/zoom-state';
 export const WHEEL_RATE = 0.0025;
 /** Stages per pixel of vertical drag (dragging up zooms out). */
 export const DRAG_RATE = 0.008;
-/** Stages per natural-log unit of pinch distance ratio (spreading zooms in). */
-export const PINCH_RATE = 1.6;
+/**
+ * How far two fingers must spread apart or move together, as a factor of their starting distance,
+ * before the pinch counts as one step: spreading goes one stage up (out), pinching one stage down (in).
+ */
+export const PINCH_STEP_RATIO = 1.25;
 /** Quiet time after the last wheel event that counts as letting go. */
 export const WHEEL_RELEASE_MS = 240;
 
@@ -38,8 +41,9 @@ export function keyIntent(event: KeyboardEvent): 1 | -1 | null {
 }
 
 /**
- * Turns wheel, one-finger drag and two-finger pinch on the scene into stepless zoom,
- * and snaps to the nearest stage when the user lets go.
+ * Turns wheel and one-finger drag on the scene into stepless zoom, and snaps to the nearest stage
+ * when the user lets go. A two-finger pinch moves exactly one stage per gesture: spreading the
+ * fingers goes one stage up, moving them together one stage down.
  */
 @Directive({
   selector: '[appZoomInput]',
@@ -54,7 +58,12 @@ export function keyIntent(event: KeyboardEvent): 1 | -1 | null {
 export class ZoomInput {
   private readonly zoom = inject(ZoomState);
   private readonly pointers = new Map<number, { x: number; y: number }>();
-  private pinchDistance = 0;
+  /** Finger distance when the pinch began, or 0 while fewer than two fingers are down. */
+  private pinchStart = 0;
+  /** True from the second finger until all fingers are up: one finger left over must not drag. */
+  private pinching = false;
+  /** True once this pinch has taken its one step. */
+  private pinchStepped = false;
   private wheelTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
@@ -81,8 +90,16 @@ export class ZoomInput {
         // Synthetic events in tests have no active pointer to capture.
       }
     }
+    if (this.pointers.size >= 2) {
+      // A second finger turns the touch into a pinch; a flight it started keeps going.
+      this.pinching = true;
+      this.pinchStart = this.currentPinchDistance();
+      if (!this.pinchStepped) {
+        this.zoom.stop();
+      }
+      return;
+    }
     this.zoom.stop();
-    this.pinchDistance = this.currentPinchDistance();
   }
 
   onPointerMove(event: PointerEvent): void {
@@ -91,12 +108,8 @@ export class ZoomInput {
       return;
     }
     this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    if (this.pointers.size >= 2) {
-      const distance = this.currentPinchDistance();
-      if (this.pinchDistance > 0 && distance > 0) {
-        this.zoom.nudge(-Math.log(distance / this.pinchDistance) * PINCH_RATE);
-      }
-      this.pinchDistance = distance;
+    if (this.pinching) {
+      this.onPinchMove();
       return;
     }
     const dy = previous.y - event.clientY;
@@ -107,9 +120,30 @@ export class ZoomInput {
     if (!this.pointers.delete(event.pointerId)) {
       return;
     }
-    this.pinchDistance = this.currentPinchDistance();
+    this.pinchStart = this.currentPinchDistance();
     if (this.pointers.size === 0) {
-      this.zoom.release();
+      const stepped = this.pinchStepped;
+      this.pinching = false;
+      this.pinchStepped = false;
+      if (!stepped) {
+        this.zoom.release();
+      }
+    }
+  }
+
+  /** One step as soon as the fingers have spread apart or come together far enough; then nothing until they lift. */
+  private onPinchMove(): void {
+    const distance = this.currentPinchDistance();
+    if (this.pinchStepped || this.pinchStart <= 0 || distance <= 0) {
+      return;
+    }
+    const ratio = distance / this.pinchStart;
+    if (ratio >= PINCH_STEP_RATIO) {
+      this.pinchStepped = true;
+      this.zoom.step(1);
+    } else if (ratio <= 1 / PINCH_STEP_RATIO) {
+      this.pinchStepped = true;
+      this.zoom.step(-1);
     }
   }
 

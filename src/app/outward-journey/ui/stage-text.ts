@@ -44,7 +44,7 @@ const MOON_STAGE = 1;
       </section>
     }
     @if (hint()) {
-      <p class="hint">{{ t().zoomHint }}</p>
+      <p class="hint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10l6-6M15 4h5v5M10 14l-6 6M4 15v5h5" /></svg>{{ t().zoomHint }}</p>
     }
     <!-- Every stage's text at once, invisible and on top of each other: its height is the tallest text's. -->
     <div #measure class="measure" aria-hidden="true" inert>
@@ -66,7 +66,7 @@ const MOON_STAGE = 1;
             </div>
           }
           @if (m.hint) {
-            <p class="hint">{{ t().zoomHint }}</p>
+            <p class="hint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10l6-6M15 4h5v5M10 14l-6 6M4 15v5h5" /></svg>{{ t().zoomHint }}</p>
           }
         </div>
       }

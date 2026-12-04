@@ -5,7 +5,7 @@ const de = {
   planetsIn: 'Planeten in die Lücke',
   planetsBack: 'Planeten zurücknehmen',
   goHome: 'Und jetzt zurück. Nach Hause.',
-  zoomHint: 'Zum Hinauszoomen scrollen, nach oben ziehen oder ↑ drücken',
+  zoomHint: 'Zum Hinauszoomen: zwei Finger spreizen, nach oben wischen, scrollen oder ↑ drücken',
   credits: {
     title: 'Bildnachweise',
     close: 'Bildnachweise schliessen',
@@ -56,7 +56,7 @@ const en: JourneyTexts = {
   planetsIn: 'Planets in the gap',
   planetsBack: 'Take the planets back',
   goHome: 'And now back. Home.',
-  zoomHint: 'Scroll, drag upwards or press ↑ to zoom out',
+  zoomHint: 'To zoom out: spread two fingers, swipe up, scroll or press ↑',
   credits: {
     title: 'Picture credits',
     close: 'Close picture credits',
