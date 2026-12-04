@@ -9,6 +9,16 @@
   user-select: none;
 }
 
+.small-viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100svh;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .behind {
   position: absolute;
   inset: 0;

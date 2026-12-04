@@ -1,8 +1,9 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, linkedSignal, signal } from '@angular/core';
 import { LayoutMode } from '../../core/layout-mode';
 import { STAGE_OFFSETS } from '../data/stages';
 import { Point, Rect, STAGE_COUNT, earthOffsetAt, placeMarker } from '../engine/zoom-math';
 import { ZoomState } from '../engine/zoom-state';
+import { ScaleBarMemory } from './scale-bar-memory';
 
 /** Width of the phone design the layers are drawn for, in base units. */
 export const BASE_WIDTH = 390;
@@ -11,6 +12,8 @@ export const SCALE_BAR_TOP = 72;
 export const SCALE_BAR_FULL = STAGE_COUNT * 44 + 24;
 /** Gap between the stage texts and the bottom edge on phones (stage-text.css). */
 export const STAGE_TEXT_BOTTOM = 26;
+/** Gap between the stage texts and the left and right edges on phones (stage-text.css). */
+export const STAGE_TEXT_SIDE = 24;
 
 /**
  * Screen geometry of one journey: viewport size, the base unit layers are drawn in,
@@ -20,6 +23,7 @@ export const STAGE_TEXT_BOTTOM = 26;
 export class SceneGeometry {
   private readonly zoom = inject(ZoomState);
   private readonly layout = inject(LayoutMode).layout;
+  private readonly memory = inject(ScaleBarMemory);
   private readonly size = signal({ width: BASE_WIDTH, height: 844 });
 
   readonly viewport = this.size.asReadonly();
@@ -62,7 +66,20 @@ export class SceneGeometry {
    * above it, so it keeps one form (full or compact) through the whole journey instead of switching
    * with the length of each stage's text.
    */
-  private readonly textHeight = signal<number | null>(null);
+  private readonly text = signal<{ height: number; width: number | null } | null>(null);
+  private readonly textHeight = computed(() => this.text()?.height ?? null);
+
+  /**
+   * The tallest text's height if it was measured at the current width. Right after a rotation the
+   * stage texts still report the old width's height for a moment; that one must not decide anything.
+   */
+  private readonly currentTextHeight = computed(() => {
+    const text = this.text();
+    if (text === null || (text.width !== null && Math.abs(text.width - (this.size().width - 2 * STAGE_TEXT_SIDE)) >= 1)) {
+      return null;
+    }
+    return text.height;
+  });
 
   /** Top edge of the tallest stage text, in pixels from the top of the journey. */
   readonly textTop = computed(() => {
@@ -79,37 +96,75 @@ export class SceneGeometry {
     return Math.max(160, Math.min(SCALE_BAR_FULL, top - SCALE_BAR_TOP - 12));
   });
 
-  /**
-   * Smallest height seen at the current width. Mobile browsers grow and shrink the viewport when
-   * their address bar hides or shows; the form of the scale bar follows this height, so it is
-   * chosen once per width (rotation, window resize) instead of flipping while the bar moves.
-   */
-  private readonly stableHeight = signal(844);
+  /** Height of the viewport with the browser's address bar shown (CSS `100svh`), or 0 where unknown. */
+  private readonly smallViewport = signal(0);
 
-  /** True when the stage buttons do not fit at full touch size (44 px each), even with the address bar shown. */
-  readonly compactScaleBar = computed(() => {
-    if (this.wide()) {
-      return false;
-    }
-    const text = this.textHeight();
-    const height = this.stableHeight();
-    const top = text === null ? height - 300 : height - STAGE_TEXT_BOTTOM - text;
-    return Math.max(160, Math.min(SCALE_BAR_FULL, top - SCALE_BAR_TOP - 12)) < STAGE_COUNT * 44;
+  /**
+   * The height the form of the scale bar is chosen for: the smallest the journey gets at this width.
+   * Mobile browsers grow and shrink the viewport when their address bar hides or shows; going by the
+   * smallest height keeps the scale bar from flipping while the bar moves.
+   */
+  private readonly stableHeight = computed(() => {
+    const { width, height } = this.size();
+    const small = this.smallViewport();
+    // Where the browser knows the small viewport, that is it; elsewhere the smallest height seen so far.
+    return small > 0 ? Math.min(height, small) : Math.min(height, this.memory.smallestHeight(width) ?? height);
   });
 
-  /** The stage texts report the height of the tallest of them. */
-  reportTextHeight(height: number): void {
-    this.textHeight.set(height);
+  /**
+   * True when the stage buttons do not fit at full touch size (44 px each), even with the address bar
+   * shown. Once compact at a width, it stays compact there (also after turning the phone and back);
+   * while the stage texts have not been measured at a new width yet, it keeps its form.
+   */
+  readonly compactScaleBar = linkedSignal<{ wide: boolean; width: number; height: number; text: number | null; measured: boolean }, boolean>({
+    source: () => ({
+      wide: this.wide(),
+      width: this.size().width,
+      height: this.stableHeight(),
+      text: this.currentTextHeight(),
+      measured: this.text() !== null,
+    }),
+    computation: ({ wide, width, height, text, measured }, previous) => {
+      if (wide) {
+        return false;
+      }
+      if (this.memory.wasCompact(width)) {
+        return true;
+      }
+      if (text === null && measured && previous !== undefined) {
+        return previous.value;
+      }
+      const top = text === null ? height - 300 : height - STAGE_TEXT_BOTTOM - text;
+      return Math.max(160, Math.min(SCALE_BAR_FULL, top - SCALE_BAR_TOP - 12)) < STAGE_COUNT * 44;
+    },
+  });
+
+  /**
+   * The stage texts report the height of the tallest of them, and the width of the box they were
+   * measured in (null when unknown).
+   */
+  reportTextHeight(height: number, width: number | null = null): void {
+    this.text.set({ height, width });
+    this.remember();
   }
 
-  resize(width: number, height: number): void {
+  /** The journey's size, and the height of the viewport with the address bar shown (0 when unknown). */
+  resize(width: number, height: number, smallViewportHeight = 0): void {
     if (width <= 0 || height <= 0) {
       return;
     }
+    this.memory.noteHeight(width, height);
+    this.smallViewport.set(smallViewportHeight);
     const { width: w, height: h } = this.size();
     if (w !== width || h !== height) {
-      this.stableHeight.set(w !== width ? height : Math.min(this.stableHeight(), height));
       this.size.set({ width, height });
+    }
+    this.remember();
+  }
+
+  private remember(): void {
+    if (!this.wide() && this.currentTextHeight() !== null && this.compactScaleBar()) {
+      this.memory.noteCompact(this.size().width);
     }
   }
 }

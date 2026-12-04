@@ -162,6 +162,41 @@ describe('journey overlay', { timeout: 30_000 }, () => {
     expect(compact()).toBe(false);
   });
 
+  it('keeps the form of the scale bar when the phone turns sideways and back', async () => {
+    await render();
+    const compact = () => el.querySelector('app-scale-bar')?.classList.contains('compact');
+    // Upright, with the address bar shown the journey is 744 px tall: compact.
+    host.geometry.resize(384, 800, 744);
+    host.geometry.reportTextHeight(380, 384 - 48);
+    advance(10);
+    expect(compact()).toBe(true);
+    // Back upright, the texts still report their height from the sideways width: no flip to the full bar ...
+    host.geometry.resize(384, 800, 800);
+    host.geometry.reportTextHeight(200, 800 - 48);
+    advance(10);
+    expect(compact()).toBe(true);
+    // ... and once measured again it stays compact at this width.
+    host.geometry.reportTextHeight(380, 384 - 48);
+    advance(10);
+    expect(compact()).toBe(true);
+  });
+
+  it('keeps the full scale bar while the texts are not measured at a new width yet', async () => {
+    await render();
+    const compact = () => el.querySelector('app-scale-bar')?.classList.contains('compact');
+    host.geometry.resize(384, 800, 800);
+    host.geometry.reportTextHeight(380, 384 - 48);
+    advance(10);
+    expect(compact()).toBe(false);
+    // A narrower width with the old, shorter measurement: nothing is decided until the texts report again.
+    host.geometry.resize(360, 800, 800);
+    advance(10);
+    expect(compact()).toBe(false);
+    host.geometry.reportTextHeight(420, 360 - 48);
+    advance(10);
+    expect(compact()).toBe(true);
+  });
+
   it('measures every stage text at once, hidden from assistive technology', async () => {
     await render();
     const measure = el.querySelector('app-stage-text .measure') as HTMLElement;

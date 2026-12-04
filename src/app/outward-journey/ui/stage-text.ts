@@ -132,9 +132,10 @@ export class StageText {
     // Report the height of the tallest text, so the scale bar can end above every one of them on short phones.
     const geometry = inject(SceneGeometry);
     const measure = () => {
-      const height = this.measureBox().nativeElement.offsetHeight;
+      const box = this.measureBox().nativeElement;
+      const height = box.offsetHeight;
       if (height > 0) {
-        geometry.reportTextHeight(height);
+        geometry.reportTextHeight(height, box.getBoundingClientRect().width);
       }
     };
     const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
