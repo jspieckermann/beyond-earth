@@ -11,6 +11,7 @@ const de = {
   quote: (text: string) => `„${text}“`,
   earthThen: 'Die Erde damals: ',
   slider: 'Zieh die Sonne zurück auf ihrer Bahn',
+  hint: 'Zwei Finger spreizen: Richtung heute. Zusammenführen: zurück in die Vergangenheit. Oder die Sonne auf ihrer Bahn ziehen.',
   unit: 'Runden · 1 Runde = 230 Mio. Jahre',
   back: (text: string) => `${text} zurück`,
   globe: {
@@ -74,6 +75,7 @@ const en: GalacticTexts = {
   quote: (text: string) => `“${text}”`,
   earthThen: 'The Earth back then: ',
   slider: 'Drag the Sun back along its orbit',
+  hint: 'Spread two fingers: towards today. Pinch them together: back into the past. Or drag the Sun along its orbit.',
   unit: 'rounds · 1 round = 230 million years',
   back: (text: string) => `${text} back`,
   globe: {

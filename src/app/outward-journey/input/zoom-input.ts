@@ -1,15 +1,13 @@
 import { DestroyRef, Directive, inject } from '@angular/core';
+import { PINCH_STEP_RATIO, WheelPinch } from '../../core/pinch-step';
 import { ZoomState } from '../engine/zoom-state';
+
+export { PINCH_STEP_RATIO };
 
 /** Stages per wheel delta unit. */
 export const WHEEL_RATE = 0.0025;
 /** Stages per pixel of vertical drag (dragging up zooms out). */
 export const DRAG_RATE = 0.008;
-/**
- * How far two fingers must spread apart or move together, as a factor of their starting distance,
- * before the pinch counts as one step: spreading goes one stage up (out), pinching one stage down (in).
- */
-export const PINCH_STEP_RATIO = 1.25;
 /** Quiet time after the last wheel event that counts as letting go. */
 export const WHEEL_RELEASE_MS = 240;
 
@@ -43,7 +41,7 @@ export function keyIntent(event: KeyboardEvent): 1 | -1 | null {
 /**
  * Turns wheel and one-finger drag on the scene into stepless zoom, and snaps to the nearest stage
  * when the user lets go. A two-finger pinch moves exactly one stage per gesture: spreading the
- * fingers goes one stage up, moving them together one stage down.
+ * fingers goes one stage up, moving them together one stage down; a trackpad pinch (Ctrl + wheel) does the same.
  */
 @Directive({
   selector: '[appZoomInput]',
@@ -65,12 +63,19 @@ export class ZoomInput {
   /** True once this pinch has taken its one step. */
   private pinchStepped = false;
   private wheelTimer: ReturnType<typeof setTimeout> | undefined;
+  private readonly wheelPinch = new WheelPinch((direction) => this.zoom.step(direction));
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.wheelTimer));
+    inject(DestroyRef).onDestroy(() => {
+      clearTimeout(this.wheelTimer);
+      this.wheelPinch.dispose();
+    });
   }
 
   onWheel(event: WheelEvent): void {
+    if (this.wheelPinch.handle(event)) {
+      return;
+    }
     event.preventDefault();
     const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
     this.zoom.nudge(delta * WHEEL_RATE);

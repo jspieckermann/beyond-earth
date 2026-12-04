@@ -38,7 +38,7 @@ test.describe('Modul B: Reisen mit Lichtgeschwindigkeit', () => {
 
   test('starts with Proxima Centauri at 10 % and recalculates at once', async ({ page }) => {
     await open(page);
-    await expect(page).toHaveTitle('Reisen mit Lichtgeschwindigkeit · Die Milchstrasse erleben');
+    await expect(page).toHaveTitle('Reisen mit Lichtgeschwindigkeit · Beyond Earth');
     await expect(goal(page)).toHaveText('Proxima Centauri');
     await expect(page.getByRole('slider', { name: 'Tempo' })).toHaveAttribute('aria-valuetext', '10 % der Lichtgeschwindigkeit');
     for (const name of ['Ziel', 'Tempo', 'Ankunft']) {

@@ -79,7 +79,7 @@ test.describe('Heute Nacht', () => {
     await page.goto('/');
     await page.getByRole('link', { name: /Wo stehst du heute Nacht\?/ }).click();
     await expect(page).toHaveURL(/\/heute-nacht$/);
-    await expect(page).toHaveTitle('Heute Nacht · Die Milchstrasse erleben');
+    await expect(page).toHaveTitle('Heute Nacht · Beyond Earth');
     await expect(page.getByRole('heading', { name: 'Wo stehst du heute Nacht?' })).toBeFocused();
     await expect(placeField(page)).toHaveValue('');
     await expect(page.locator('app-object-card')).toHaveCount(0);

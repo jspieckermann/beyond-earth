@@ -32,11 +32,11 @@ test.describe('Modul A: Die Reise nach draussen', () => {
 
   test('starts at the Earth with distance, light time and a start hint', async ({ page }) => {
     await open(page);
-    await expect(page.locator('app-stage-text .line')).toHaveText('„Jeder Mensch, den du je gekannt hast, hat auf dieser Kugel gelebt.“');
+    await expect(page.locator('app-stage-text .text .line')).toHaveText('„Jeder Mensch, den du je gekannt hast, hat auf dieser Kugel gelebt.“');
     await expect(page.locator('app-distance-readout .distance')).toHaveText('12.742 km');
     await expect(page.getByText('Licht · 0,04 s')).toBeVisible();
-    await expect(page.getByText(/Zum Hinauszoomen/)).toBeVisible();
-    await expect(page.locator('app-stage-text .aha')).toHaveText('Licht umrundet die Erde 7,5-mal in einer Sekunde.', { timeout: 5000 });
+    await expect(page.locator('app-stage-text > .hint')).toContainText('Zum Hinauszoomen');
+    await expect(page.locator('app-stage-text .text .aha')).toHaveText('Licht umrundet die Erde 7,5-mal in einer Sekunde.', { timeout: 5000 });
   });
 
   test('zooms stage by stage with the keyboard, showing texts only at rest', async ({ page }) => {
@@ -53,21 +53,45 @@ test.describe('Modul A: Die Reise nach draussen', () => {
       await expect(stageTitle(page)).toHaveText(title, { timeout: 12_000 });
       await expect(page.locator('app-distance-readout .distance')).toHaveText(distance);
     }
-    await expect(page.getByText(/Zum Hinauszoomen/)).toHaveCount(0);
+    await expect(page.locator('app-stage-text > .hint')).toHaveCount(0);
   });
 
-  test('takes at least 6 seconds through the emptiness, showing nothing', async ({ page }) => {
+  test('crosses the emptiness as long as any other stage, showing nothing but the Earth marker', async ({ page }) => {
     await open(page);
     await bar(page, 'Sonnensystem').click();
     await expect(stageTitle(page)).toHaveText('Das Sonnensystem');
     const start = Date.now();
+    // Watch every frame of the flight: somewhere in the middle no layer at all is shown, only the Earth marker.
+    const watch = page.evaluate(
+      () =>
+        new Promise<{ fewest: number; marker: boolean }>((resolve) => {
+          let fewest = Infinity;
+          let marker = false;
+          let left = false;
+          const tick = () => {
+            const title = document.querySelector('#stage-title');
+            if (!title) {
+              left = true;
+              const shown = [...document.querySelectorAll<HTMLElement>('.layer')].filter((e) => e.style.visibility === 'visible').length;
+              if (shown < fewest) {
+                fewest = shown;
+                marker = !!document.querySelector('app-earth-marker')?.getClientRects().length;
+              }
+            } else if (left) {
+              resolve({ fewest, marker });
+              return;
+            }
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }),
+    );
     await page.keyboard.press('ArrowUp');
-    await page.waitForTimeout(3000);
-    const visibleLayers = await page.locator('.layer').evaluateAll((els) => els.filter((e) => (e as HTMLElement).style.visibility === 'visible').length);
-    expect(visibleLayers).toBe(0);
-    await expect(page.locator('app-earth-marker')).toBeVisible();
+    expect(await watch).toEqual({ fewest: 0, marker: true });
     await expect(stageTitle(page)).toHaveText('Benachbarte Sternensysteme', { timeout: 10_000 });
-    expect(Date.now() - start).toBeGreaterThanOrEqual(6000);
+    const elapsed = Date.now() - start;
+    expect(elapsed).toBeGreaterThanOrEqual(800);
+    expect(elapsed).toBeLessThan(5000);
   });
 
   test('jumps via the scale bar and zooms with the wheel', async ({ page }) => {
@@ -168,10 +192,10 @@ test.describe('Modul A: Die Reise nach draussen', () => {
     const home = page.getByRole('button', { name: 'Und jetzt zurück. Nach Hause.' });
     await expect(home).toBeVisible({ timeout: 10_000 });
     await home.click();
-    await expect(page.locator('app-stage-text .line')).toHaveText('„All das. Und mittendrin: wir.“', { timeout: 15_000 });
-    await expect(page.getByRole('button', { name: 'Nochmal reisen' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Zu einer Stufe springen' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Bild teilen' })).toBeVisible();
+    // Home again: the stage "Die Erde" as at any other time, with no separate end screen.
+    await expect(stageTitle(page)).toHaveText('Die Erde', { timeout: 15_000 });
+    await expect(page.locator('app-stage-text .text .line')).toHaveText('„Jeder Mensch, den du je gekannt hast, hat auf dieser Kugel gelebt.“');
+    await expect(page.getByRole('button', { name: 'Nochmal reisen' })).toHaveCount(0);
     await page.getByRole('link', { name: 'Zurück zum Himmel' }).click();
     await expect(page.getByRole('button', { name: 'Die Reise nach draussen', exact: true })).toHaveClass(/explored/);
   });
@@ -218,7 +242,7 @@ test.describe('Modul A: Die Reise nach draussen', () => {
     await page.setViewportSize({ width: 320, height: 640 });
     await open(page);
     await bar(page, 'Milchstrasse').click();
-    await expect(page.locator('app-stage-text .aha')).toContainText('Kronkorken', { timeout: 30_000 });
+    await expect(page.locator('app-stage-text .text .aha')).toContainText('Kronkorken', { timeout: 30_000 });
     const scroll = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(scroll).toBeLessThanOrEqual(320);
     const text = await page.locator('app-stage-text .text').boundingBox();
@@ -235,7 +259,7 @@ test.describe('Modul A: Die Reise nach draussen', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page);
     await bar(page, 'Milchstrasse').click();
-    await expect(page.locator('app-stage-text .aha')).toContainText('Kronkorken', { timeout: 30_000 });
+    await expect(page.locator('app-stage-text .text .aha')).toContainText('Kronkorken', { timeout: 30_000 });
     const text = await page.locator('app-stage-text .text').boundingBox();
     const scale = await page.locator('app-scale-bar').boundingBox();
     expect(text && scale).toBeTruthy();
@@ -262,12 +286,19 @@ test.describe('Modul A: Die Reise nach draussen', () => {
     await bar(page, 'Universum').click();
     await expect(stageTitle(page)).toHaveText('Das ganze Universum', { timeout: 30_000 });
     await bar(page, 'Erde').click();
-    // Zooming back by hand after the universe also counts as coming home.
-    await expect(stageTitle(page)).toHaveText('Zurück bei der Erde', { timeout: 30_000 });
-    // A picture card is drawn and saved on the device, without any upload.
-    await page.getByRole('button', { name: 'Bild teilen' }).click();
+    // Zooming back by hand after the universe leads home to the Earth stage.
+    await expect(stageTitle(page)).toHaveText('Die Erde', { timeout: 30_000 });
+    // A picture card (the age on Mars) is drawn and saved on the device, without any upload.
+    await bar(page, 'Sonnensystem').click();
+    await expect(stageTitle(page)).toHaveText('Das Sonnensystem', { timeout: 30_000 });
+    await page.getByRole('button', { name: 'Mars ansehen' }).click();
+    const closeup = page.getByRole('dialog', { name: 'Mars' });
+    await closeup.getByRole('button', { name: 'Wie alt wäre ich hier?' }).click();
+    await closeup.locator('#birth-year').fill('1989');
+    await closeup.locator('#birth-year').press('Enter');
+    await closeup.getByRole('button', { name: /Als Bild teilen/ }).click();
     const dialog = page.getByRole('dialog', { name: 'Bild teilen' });
-    await expect(dialog.getByRole('img')).toHaveAttribute('alt', /Kronkorken/);
+    await expect(dialog.getByRole('img')).toHaveAttribute('alt', /Mars/);
     const download = page.waitForEvent('download');
     await dialog.getByRole('button', { name: 'Herunterladen' }).click();
     expect((await download).suggestedFilename()).toBe('milchstrasse.png');

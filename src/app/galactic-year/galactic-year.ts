@@ -16,6 +16,7 @@ import { SLIDER_STEPS, nearestStation, roundsAtSlider, ruler, sliderFraction, sl
 import { GALACTIC_TEXT } from './i18n';
 import { EarthGlobe } from './ui/earth-globe';
 import { GalaxyView } from './ui/galaxy-view';
+import { PinchStep } from '../core/pinch-step';
 
 
 /** How long the Sun glides to a station. */
@@ -27,7 +28,7 @@ export const GLIDE_MS = 450;
  */
 @Component({
   selector: 'app-galactic-year',
-  imports: [RouterLink, GalaxyView, EarthGlobe, FactSheet],
+  imports: [RouterLink, GalaxyView, EarthGlobe, FactSheet, PinchStep],
   host: { '[attr.data-layout]': 'layout()' },
   templateUrl: './galactic-year.html',
   styleUrl: './galactic-year.css',
@@ -105,6 +106,12 @@ export class GalacticYear {
   );
   protected readonly sunLabel = computed(() => (this.rounds() > 0.002 ? this.t().sun(this.time()) : this.t().earth));
 
+  /**
+   * The navigation hint under the picture shows until the user first reaches a station in the past through the
+   * picture (pinch or dragging the Sun). The slider and the keys leave it, so the slider below never moves while used.
+   */
+  protected readonly hintVisible = signal(true);
+
   protected readonly announcement = signal('');
   /** Which part's facts are open. */
   protected readonly factsOpen = signal<Section | null>(null);
@@ -165,13 +172,27 @@ export class GalacticYear {
     return step > 0 ? stations.length - 1 : 0;
   }
 
+  /** A pinch on the picture: spreading the fingers goes one station towards today, pinching one station into the past. */
+  protected pinch(direction: 1 | -1): void {
+    const last = this.stations().length - 1;
+    this.settleFromPicture(Math.min(Math.max(this.settled() - direction, 0), last));
+  }
+
   protected drag(rounds: number): void {
     this.stopGlide();
     this.turnTo(rounds);
   }
 
   protected dragEnd(): void {
-    this.settleAt(nearestStation(this.rounds(), this.stationRounds()));
+    this.settleFromPicture(nearestStation(this.rounds(), this.stationRounds()));
+  }
+
+  /** Settles after a gesture on the picture; reaching the past that way makes the hint unnecessary. */
+  private settleFromPicture(index: number): void {
+    this.settleAt(index);
+    if (index > 0) {
+      this.hintVisible.set(false);
+    }
   }
 
   /**

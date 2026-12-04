@@ -47,13 +47,38 @@ h1 {
   background: var(--color-night-950);
 }
 
+.frame {
+  position: relative;
+}
+
 .globe {
   position: absolute;
   right: 8px;
-  bottom: 16px;
+  bottom: 8px;
   width: 28%;
   aspect-ratio: 1;
   pointer-events: none;
+}
+
+/* How to turn time with the picture: a clear note with a spread-and-pinch symbol right below it. */
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  margin: 12px 0 0;
+  padding: 10px 16px 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--color-starlight) 55%, transparent);
+  border-radius: 18px;
+  background: var(--color-night-800);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-starlight);
+}
+
+.hint svg {
+  flex: none;
 }
 
 section {
@@ -323,11 +348,13 @@ p {
   grid-column: 1;
 }
 
+/* Beside the text there is nothing to slide under the picture: it stays in view, with room for the hint below. */
 :host([data-layout='desktop']) .stage {
+  position: sticky;
   grid-column: 2;
   grid-row: 1 / span 3;
   top: 16px;
-  width: min(100%, calc(100dvh - 64px));
+  width: min(100%, calc(100dvh - 140px));
 }
 
 :host([data-layout='desktop']) .big {

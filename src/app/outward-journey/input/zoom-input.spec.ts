@@ -82,6 +82,19 @@ describe('ZoomInput', () => {
     expect(zoom.step).toHaveBeenCalledWith(-1);
   });
 
+  it('takes one stage per trackpad pinch (Ctrl + wheel), however many events it sends', () => {
+    const wheel = (deltaY: number) => scene.dispatchEvent(new WheelEvent('wheel', { deltaY, ctrlKey: true, cancelable: true }));
+    wheel(-30);
+    wheel(-30);
+    wheel(-30);
+    expect(zoom.step).toHaveBeenCalledTimes(1);
+    expect(zoom.step).toHaveBeenCalledWith(1);
+    expect(zoom.nudge).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(300);
+    wheel(50);
+    expect(zoom.step).toHaveBeenLastCalledWith(-1);
+  });
+
   it('snaps as usual when a pinch stays too small to count', () => {
     scene.dispatchEvent(pointer('pointerdown', 1, 100, 400));
     scene.dispatchEvent(pointer('pointerdown', 2, 200, 400));

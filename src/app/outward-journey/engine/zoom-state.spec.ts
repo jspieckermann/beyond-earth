@@ -51,11 +51,23 @@ describe('ZoomState', () => {
     zoom.nudge(0.3);
     expect(zoom.phase()).toBe('moving');
     expect(zoom.restingStage()).toBeNull();
-    expect(zoom.moved()).toBe(true);
+    // Only arriving at another stage counts as leaving the Earth (the start hint stays until then).
+    expect(zoom.moved()).toBe(false);
     zoom.release();
     vi.advanceTimersByTime(1000);
     expect(zoom.z()).toBe(1);
     expect(zoom.restingStage()).toBe(1);
+    expect(zoom.moved()).toBe(true);
+  });
+
+  it('keeps the start hint when a small movement snaps back to the Earth', () => {
+    const zoom = setup();
+    zoom.nudge(0.2);
+    zoom.nudge(-0.15);
+    zoom.release();
+    vi.advanceTimersByTime(1000);
+    expect(zoom.restingStage()).toBe(0);
+    expect(zoom.moved()).toBe(false);
   });
 
   it('continues in the direction of movement once clearly past a stage', () => {

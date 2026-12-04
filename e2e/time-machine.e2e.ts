@@ -29,7 +29,7 @@ test.describe('Modul D: Licht als Zeitmaschine', () => {
 
   test('opens with the entry, then the birth star and the light ladder', async ({ page }) => {
     await open(page);
-    await expect(page).toHaveTitle('Licht als Zeitmaschine · Die Milchstrasse erleben');
+    await expect(page).toHaveTitle('Licht als Zeitmaschine · Beyond Earth');
     await expect(page.getByText('„Wenn du einen Stern siehst, siehst du ihn nicht so, wie er jetzt ist. Du siehst ihn so, wie er früher war.“')).toBeVisible();
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Dein Geburtsstern', 'Die Lichtleiste']);
     await expect(page.locator('app-light-ladder li.entry')).toHaveCount(17);

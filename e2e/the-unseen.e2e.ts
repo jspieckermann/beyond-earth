@@ -38,7 +38,7 @@ test.describe('Modul E: Das Unsichtbare', () => {
     await page.getByRole('button', { name: 'Das Unsichtbare' }).click();
     await page.getByRole('region').getByRole('link', { name: 'Eintauchen' }).click();
     await expect(page).toHaveURL(/\/module\/das-unsichtbare$/);
-    await expect(page).toHaveTitle('Das Unsichtbare · Die Milchstrasse erleben');
+    await expect(page).toHaveTitle('Das Unsichtbare · Beyond Earth');
     await expect(page.getByRole('heading', { level: 1, name: 'Das Unsichtbare' })).toBeFocused();
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Ein Band, viele Lichter']);
   });

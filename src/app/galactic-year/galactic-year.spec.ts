@@ -124,6 +124,91 @@ describe('GalacticYear', { timeout: 30_000 }, () => {
     expect(el.querySelector('.arc')).toBeNull();
   });
 
+  it('turns one station into the past when two fingers move together, and one towards today when they spread', async () => {
+    await render();
+    const frame = el.querySelector('.frame') as HTMLElement;
+    const touch = (type: string, ...xs: number[]) => {
+      const event = new Event(type, { bubbles: true, cancelable: true });
+      Object.defineProperty(event, 'touches', { value: xs.map((x) => ({ clientX: x, clientY: 100 })) });
+      frame.dispatchEvent(event);
+    };
+    expect(el.querySelector('.hint')?.textContent).toContain('Zwei Finger spreizen: Richtung heute.');
+    // Together: into the past, one station per gesture however far the fingers go.
+    touch('touchstart', 100, 300);
+    touch('touchmove', 150, 250);
+    touch('touchmove', 190, 210);
+    touch('touchend');
+    await stable();
+    expect(time()).toBe('vor 6 Mio. Jahren');
+    touch('touchstart', 100, 300);
+    touch('touchmove', 160, 240);
+    touch('touchend');
+    await stable();
+    expect(time()).toBe('vor 34 Mio. Jahren');
+    // Spread: back towards today.
+    touch('touchstart', 150, 250);
+    touch('touchmove', 100, 300);
+    touch('touchend');
+    await stable();
+    expect(time()).toBe('vor 6 Mio. Jahren');
+    // Too small to count.
+    touch('touchstart', 150, 250);
+    touch('touchmove', 145, 255);
+    touch('touchend');
+    await stable();
+    expect(time()).toBe('vor 6 Mio. Jahren');
+    // A trackpad pinch (Ctrl + wheel) spreads too.
+    frame.dispatchEvent(new WheelEvent('wheel', { deltaY: -60, ctrlKey: true, bubbles: true, cancelable: true }));
+    await stable();
+    expect(time()).toBe('heute');
+  });
+
+  it('removes the navigation hint once the past is reached through the picture, not with the slider', async () => {
+    await render();
+    const hint = () => el.querySelector('.hint');
+    // The slider and the keys leave it, so the slider never moves while it is used.
+    await slide(3);
+    await press('ArrowRight');
+    expect(hint()).not.toBeNull();
+    await press('Home');
+    // A pinch on the picture back to today does not count either ...
+    const frame = el.querySelector('.frame') as HTMLElement;
+    const pinch = (from: number, to: number) => {
+      for (const [type, d] of [['touchstart', from], ['touchmove', to], ['touchend', 0]] as const) {
+        const event = new Event(type, { bubbles: true, cancelable: true });
+        Object.defineProperty(event, 'touches', { value: d ? [{ clientX: 200 - d / 2, clientY: 100 }, { clientX: 200 + d / 2, clientY: 100 }] : [] });
+        frame.dispatchEvent(event);
+      }
+    };
+    pinch(100, 200);
+    await stable();
+    expect(hint()).not.toBeNull();
+    // ... but one into the past removes it, without leaving a gap, and it does not come back.
+    pinch(200, 100);
+    await stable();
+    expect(time()).toBe('vor 6 Mio. Jahren');
+    expect(hint()).toBeNull();
+    await press('Home');
+    expect(hint()).toBeNull();
+  });
+
+  it('removes the navigation hint when the Sun is dragged into the past', async () => {
+    await render();
+    const view = el.querySelector('app-galaxy-view') as HTMLElement;
+    const picture = view.querySelector('.picture') as HTMLElement;
+    picture.getBoundingClientRect = () => ({ left: 0, top: 0, width: 100, height: 100, right: 100, bottom: 100, x: 0, y: 0, toJSON: () => ({}) });
+    const handle = view.querySelector('.handle') as HTMLElement;
+    const pointer = (type: string, x: number, y: number) =>
+      handle.dispatchEvent(Object.assign(new Event(type, { bubbles: true, cancelable: true }), { clientX: x, clientY: y, pointerId: 1 }));
+    pointer('pointerdown', 50, 69);
+    pointer('pointermove', 80, 50);
+    pointer('pointermove', 70, 25);
+    pointer('pointerup', 70, 25);
+    await stable();
+    expect(time()).not.toBe('heute');
+    expect(el.querySelector('.hint')).toBeNull();
+  });
+
   it('steps through all stations with the arrows, main stations with the page keys, and pulses only at full rounds', async () => {
     await render();
     await press('ArrowRight');

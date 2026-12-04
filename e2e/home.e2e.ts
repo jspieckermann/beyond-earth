@@ -15,7 +15,7 @@ test.describe('home screen', () => {
   test('is the German start page', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
-    await expect(page).toHaveTitle('Die Milchstrasse erleben');
+    await expect(page).toHaveTitle('Beyond Earth');
     await expect(page.getByRole('heading', { level: 1, name: 'Die Milchstrasse erleben' })).toBeAttached();
     await expect(page.getByText('„Du stehst inmitten der Milchstraße.“')).toBeVisible();
   });
@@ -107,7 +107,7 @@ test.describe('home screen', () => {
     await star(page, 'Reisen mit Lichtgeschwindigkeit').click();
     await preview(page).getByRole('link', { name: 'Eintauchen' }).click();
     await expect(page).toHaveURL(/\/module\/lichtgeschwindigkeit$/);
-    await expect(page).toHaveTitle('Reisen mit Lichtgeschwindigkeit · Die Milchstrasse erleben');
+    await expect(page).toHaveTitle('Reisen mit Lichtgeschwindigkeit · Beyond Earth');
     await expect(page.getByText('Bald verfügbar')).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 1, name: 'Reisen mit Lichtgeschwindigkeit' })).toBeFocused();
   });
@@ -117,7 +117,7 @@ test.describe('home screen', () => {
     await star(page, 'Das galaktische Jahr').click();
     await preview(page).getByRole('link', { name: 'Eintauchen' }).click();
     await expect(page).toHaveURL(/\/module\/galaktisches-jahr$/);
-    await expect(page).toHaveTitle('Das galaktische Jahr · Die Milchstrasse erleben');
+    await expect(page).toHaveTitle('Das galaktische Jahr · Beyond Earth');
     await expect(page.getByText('Bald verfügbar')).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 1, name: 'Das galaktische Jahr' })).toBeFocused();
   });
@@ -127,7 +127,7 @@ test.describe('home screen', () => {
     await star(page, 'Licht als Zeitmaschine').click();
     await preview(page).getByRole('link', { name: 'Eintauchen' }).click();
     await expect(page).toHaveURL(/\/module\/zeitmaschine$/);
-    await expect(page).toHaveTitle('Licht als Zeitmaschine · Die Milchstrasse erleben');
+    await expect(page).toHaveTitle('Licht als Zeitmaschine · Beyond Earth');
     await expect(page.getByText('Bald verfügbar')).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 1, name: 'Licht als Zeitmaschine' })).toBeFocused();
   });
@@ -137,7 +137,7 @@ test.describe('home screen', () => {
     await star(page, 'Die Reise nach draussen').click();
     await preview(page).getByRole('link', { name: 'Eintauchen' }).click();
     await expect(page).toHaveURL(/\/module\/reise-nach-draussen$/);
-    await expect(page).toHaveTitle('Die Reise nach draussen · Die Milchstrasse erleben');
+    await expect(page).toHaveTitle('Die Reise nach draussen · Beyond Earth');
     await expect(page.getByText('Bald verfügbar')).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 2, name: 'Die Erde' })).toBeVisible();
   });

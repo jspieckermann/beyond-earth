@@ -27,7 +27,7 @@ test.describe('Modul C: Das galaktische Jahr', () => {
 
   test('shows one round and turning back on one page', async ({ page }) => {
     await open(page);
-    await expect(page).toHaveTitle('Das galaktische Jahr · Die Milchstrasse erleben');
+    await expect(page).toHaveTitle('Das galaktische Jahr · Beyond Earth');
     await expect(page.getByRole('heading', { level: 2 })).toHaveText([
       'Eine Runde',
       'Zurückdrehen',
@@ -169,19 +169,25 @@ test.describe('Modul C: Das galaktische Jahr', () => {
     expect(picture).toBeLessThan(zurueck);
   });
 
-  test('fits a small phone and keeps the picture in view while turning back', async ({ page }) => {
+  test('fits a small phone, with the picture scrolling along and never covering the text', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await open(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       320,
     );
+    await page.locator('.hint').scrollIntoViewIfNeeded();
+    await expect(page.locator('.hint')).toBeInViewport({ ratio: 0.98 });
+    await expect(page.locator('.hint')).toContainText('Zwei Finger spreizen');
     await slider(page).focus();
     await page.keyboard.press('ArrowRight');
+    // The slider leaves the hint in place, so nothing moves while it is used.
+    await expect(page.locator('.hint')).toBeVisible();
     for (const target of [time(page), slider(page)]) {
       await target.scrollIntoViewIfNeeded();
       await expect(target).toBeInViewport({ ratio: 0.98 });
-      await expect(page.locator('app-galaxy-view')).toBeInViewport({ ratio: 0.98 });
-      await expect(page.locator('app-earth-globe')).toBeInViewport({ ratio: 0.98 });
+      const picture = await page.locator('app-galaxy-view').boundingBox();
+      const box = await target.boundingBox();
+      expect(picture && box && picture.y + picture.height <= box.y).toBe(true);
     }
   });
 

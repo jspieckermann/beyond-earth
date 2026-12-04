@@ -27,7 +27,7 @@ test.describe('Die Reise', () => {
     await page.goto('/');
     await page.getByRole('link', { name: 'Die Reise', exact: true }).click();
     await expect(page).toHaveURL(/\/reise$/);
-    await expect(page).toHaveTitle('Die Reise · Die Milchstrasse erleben');
+    await expect(page).toHaveTitle('Die Reise · Beyond Earth');
     await expect(heading(page)).toHaveText(FIRST);
     await expect(page.locator('.pictures img')).toHaveCount(3);
     await page.getByRole('link', { name: 'Weiter' }).click();

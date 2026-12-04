@@ -74,7 +74,7 @@ export class ZoomState {
   readonly ahaVisible = computed(() => this.resting() !== null);
   /** True once "Und jetzt zurück. Nach Hause." may be offered. */
   readonly homeVisible = this.homeOffered.asReadonly();
-  /** False until the user zooms for the first time (drives the start hint). */
+  /** False until the view first rests at a stage other than the Earth (drives the start hint). */
   readonly moved = this.hasMoved.asReadonly();
   readonly settled = this.settleState.asReadonly();
   readonly reducedMotion = this.reducedState.asReadonly();
@@ -128,7 +128,6 @@ export class ZoomState {
     const z = this.zState();
     const from = this.resting() ?? (direction > 0 ? Math.floor(z) : Math.ceil(z));
     this.lastDirection = direction;
-    this.markMoved();
     this.flyTo(from + direction);
   }
 
@@ -149,9 +148,6 @@ export class ZoomState {
   settleAt(stage: number): void {
     this.stop();
     const target = clampZ(Math.round(stage));
-    if (target !== 0) {
-      this.markMoved();
-    }
     this.zState.set(target);
     this.settle(target);
   }
@@ -173,14 +169,12 @@ export class ZoomState {
     if (next !== previous) {
       this.lastDirection = Math.sign(next - previous);
     }
-    this.markMoved();
     this.zState.set(next);
     this.unsettle();
   }
 
   private start(target: number, pace: FlightPace, kind: 'flight' | 'return'): void {
     this.stop();
-    this.markMoved();
     const from = this.zState();
     if (Math.abs(target - from) < 1e-6) {
       this.zState.set(target);
@@ -227,6 +221,9 @@ export class ZoomState {
 
   private settle(stage: number): void {
     this.clearTimers();
+    if (stage !== 0) {
+      this.markMoved();
+    }
     this.resting.set(stage);
     this.homeOffered.set(false);
     this.settleState.update((s) => ({ stage, seq: s.seq + 1 }));

@@ -65,7 +65,7 @@ The zoom SHALL be stepless and logarithmic, so that each factor of distance take
 - **THEN** the view moves to "Erde und Mond"
 
 ### Requirement: Texts at stages only
-Each stage SHALL have a title, a poetic line, an Aha comparison and a fact sheet. When the view rests at a stage, the title, the poetic line and the Aha comparison SHALL appear together and without delay, directly in the picture, without boxes; this includes "Das ganze Universum". Below them a "Wie genau weiss man das?" control SHALL be offered. While the view is moving between stages, all stage texts SHALL be hidden, and only the current distance SHALL be shown, large and centred. At the start, a prominent hint SHALL explain how to zoom out, naming the pinch (spreading two fingers), the upward swipe, scrolling and the ↑ key. It SHALL disappear after the first zoom. The texts SHALL be those of the concept:
+Each stage SHALL have a title, a poetic line, an Aha comparison and a fact sheet. When the view rests at a stage, the title, the poetic line and the Aha comparison SHALL appear together and without delay, directly in the picture, without boxes; this includes "Das ganze Universum". Below them a "Wie genau weiss man das?" control SHALL be offered. While the view is moving between stages, all stage texts SHALL be hidden, and only the current distance SHALL be shown, large and centred. At the start, a prominent hint SHALL explain how to zoom out, naming the pinch (spreading two fingers), the upward swipe, scrolling and the ↑ key. It SHALL stay while the view is at "Die Erde", also after small movements that return there, and SHALL disappear once the view has rested at another stage. A trackpad pinch SHALL count like a two-finger pinch. The texts SHALL be those of the concept:
 
 | Stage | Poetic line | Aha comparison |
 | --- | --- | --- |
@@ -92,7 +92,8 @@ Each stage SHALL have a title, a poetic line, an Aha comparison and a fact sheet
 #### Scenario: Start hint
 - **WHEN** the module opens
 - **THEN** a hint explains how to zoom out
-- **AND** after the first zoom movement the hint is no longer shown
+- **AND** the hint stays while the view returns to "Die Erde" after a small movement
+- **AND** once the view has rested at another stage the hint is no longer shown
 
 ### Requirement: Fact sheet
 "Wie genau weiss man das?" SHALL open the facts of the current stage on a translucent sheet over the picture, with the picture staying visible above it. The sheet SHALL list the stage's facts from the concept and name the image source. Where a picture is drawn larger than to scale or as a time-lapse, the facts SHALL say so. It SHALL close with its close control, with Escape, or when the user zooms. Focus SHALL move into the sheet when it opens and back to its opener when it closes.

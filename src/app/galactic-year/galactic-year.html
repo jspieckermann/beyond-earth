@@ -26,16 +26,24 @@
     </section>
 
     <div class="stage">
-      <app-galaxy-view
-        [rounds]="rounds()"
-        [limit]="stations()[stations().length - 1].rounds"
-        [alt]="pictureAlt()"
-        [sunLabel]="sunLabel()"
-        [large]="layout() === 'desktop'"
-        (dragged)="drag($event)"
-        (released)="dragEnd()"
-      />
-      <app-earth-globe class="globe" [state]="earth()" [label]="globeLabel()" />
+      <div class="frame" appPinchStep (pinchStep)="pinch($event)">
+        <app-galaxy-view
+          [rounds]="rounds()"
+          [limit]="stations()[stations().length - 1].rounds"
+          [alt]="pictureAlt()"
+          [sunLabel]="sunLabel()"
+          [large]="layout() === 'desktop'"
+          (dragged)="drag($event)"
+          (released)="dragEnd()"
+        />
+        <app-earth-globe class="globe" [state]="earth()" [label]="globeLabel()" />
+      </div>
+      @if (hintVisible()) {
+        <p class="hint">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10l6-6M15 4h5v5M10 14l-6 6M4 15v5h5" /></svg>
+          {{ t().hint }}
+        </p>
+      }
     </div>
 
     <section aria-labelledby="part-zurueck">

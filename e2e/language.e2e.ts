@@ -22,7 +22,7 @@ test.describe('English', () => {
     const page = await context.newPage();
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page).toHaveTitle('Experience the Milky Way');
+    await expect(page).toHaveTitle('Beyond Earth');
     await expect(page.getByRole('heading', { level: 1, name: 'Experience the Milky Way' })).toBeVisible();
     await expect(page.getByText('Choose a star on the band to dive in.')).toBeAttached();
     await context.close();
@@ -33,7 +33,7 @@ test.describe('English', () => {
     const page = await context.newPage();
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
-    await expect(page).toHaveTitle('Die Milchstrasse erleben');
+    await expect(page).toHaveTitle('Beyond Earth');
     await context.close();
   });
 
@@ -56,7 +56,7 @@ test.describe('English', () => {
     await expect(english).toBeFocused();
     await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page).toHaveTitle('Settings · Experience the Milky Way');
+    await expect(page).toHaveTitle('Settings · Beyond Earth');
     await expectNoAxeViolations(page);
     await page.reload();
     await expect(page.getByRole('radio', { name: 'English' })).toBeChecked();
@@ -73,16 +73,19 @@ test.describe('English: the journey outwards', () => {
   async function stage(page: Page, name: string): Promise<void> {
     const nav = page.getByRole('navigation', { name: 'Scale' });
     const toggle = nav.getByRole('button', { name: 'Stages' });
-    if ((await toggle.count()) > 0 && (await toggle.getAttribute('aria-expanded')) !== 'true') {
-      await toggle.click();
-    }
-    await nav.getByRole('button', { name, exact: true }).click();
+    // Right after loading the scale bar may still choose its form (full or behind "Stages"): retry until the click lands.
+    await expect(async () => {
+      if ((await toggle.count()) > 0 && (await toggle.getAttribute('aria-expanded')) !== 'true') {
+        await toggle.click({ timeout: 2000 });
+      }
+      await nav.getByRole('button', { name, exact: true }).click({ timeout: 2000 });
+    }).toPass({ timeout: 30_000 });
   }
 
   test('goes through all stages in English, with English distances and no axe violations', async ({ page }) => {
     await inEnglish(page, '/module/reise-nach-draussen');
     await expect(page.getByRole('heading', { level: 1, name: 'The journey outwards' })).toBeVisible();
-    await expect(page).toHaveTitle('The journey outwards · Experience the Milky Way');
+    await expect(page).toHaveTitle('The journey outwards · Beyond Earth');
     await expect(stageTitle(page)).toHaveText('The Earth');
     await expect(page.locator('app-distance-readout .distance')).toHaveText('12,742 km');
     await expect(page.getByText('Light · 0.04 s')).toBeVisible();
@@ -103,7 +106,7 @@ test.describe('English: the journey outwards', () => {
     await expectNoAxeViolations(page);
   });
 
-  test('shows Mars up close with the age in English, and keeps it open when the language changes', async ({ page }) => {
+  test('shows Mars up close with the age in English, and keeps the module when the language changes', async ({ page }) => {
     await inEnglish(page, '/module/reise-nach-draussen');
     await stage(page, 'Solar system');
     await page.getByRole('button', { name: 'View Mars' }).click();
@@ -115,7 +118,9 @@ test.describe('English: the journey outwards', () => {
     await closeup.getByRole('button', { name: 'Work out my age' }).click();
     await expect(closeup).toContainText(/Here you would be 1[56] years old\./);
     await expectNoAxeViolations(page);
-    // Back to German in the settings: the close-up and the age stay.
+    // The settings are hidden while a close-up is open: close it first, then switch back to German there.
+    await closeup.locator('button.back').click();
+    await expect(closeup).toHaveCount(0);
     await page.getByRole('link', { name: 'Settings', exact: true }).click();
     await page.getByRole('radio', { name: 'Deutsch' }).click();
     await page.getByRole('link', { name: 'Zurück', exact: true }).click();
@@ -127,7 +132,7 @@ test.describe('English: the journey outwards', () => {
     await page.setViewportSize({ width: 320, height: 640 });
     await inEnglish(page, '/module/reise-nach-draussen');
     await stage(page, 'Milky Way');
-    await expect(page.locator('app-stage-text .aha')).toContainText('bottle cap', { timeout: 30_000 });
+    await expect(page.locator('app-stage-text .text .aha')).toContainText('bottle cap', { timeout: 30_000 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     const text = await page.locator('app-stage-text .text').boundingBox();
     const scale = await page.locator('app-scale-bar').boundingBox();
@@ -222,7 +227,7 @@ test.describe('English: tonight', () => {
   test('finds a town abroad by its English name and shows guides there, without axe violations', async ({ page }) => {
     await inEnglish(page, '/heute-nacht');
     await expect(page.getByRole('heading', { level: 1, name: 'Tonight' })).toBeVisible();
-    await expect(page).toHaveTitle('Tonight · Experience the Milky Way');
+    await expect(page).toHaveTitle('Tonight · Beyond Earth');
     const field = page.getByRole('combobox', { name: 'Search for a town or place' });
     await field.fill('Edinb');
     const option = page.getByRole('option', { name: /Edinburgh/ });
@@ -268,7 +273,7 @@ test.describe('English everywhere', () => {
       test.skip(info.project.name !== 'desktop', 'one project is enough');
       await inEnglish(page, url);
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-      await expect(page).toHaveTitle(/Experience the Milky Way$/);
+      await expect(page).toHaveTitle(/Beyond Earth$/);
       await page.waitForTimeout(500);
       const text = (await page.locator('body').innerText()).replace(/Boötes|Mandø|Møn|München|Zürich|Lüneburg/g, '');
       expect(text.match(GERMAN)?.[0] ?? null).toBeNull();
@@ -289,7 +294,7 @@ test.describe('English everywhere', () => {
     await expect(page).toHaveURL(/\/module\/lichtgeschwindigkeit\?ziel=sirius$/);
     await expect(page.locator('.goal-name')).toHaveText('Sirius');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await expect(page).toHaveTitle('Travelling at the speed of light · Experience the Milky Way');
+    await expect(page).toHaveTitle('Travelling at the speed of light · Beyond Earth');
     await page.reload();
     await expect(page.getByRole('heading', { level: 1, name: 'Travelling at the speed of light' })).toBeVisible();
   });
