@@ -26,7 +26,7 @@
     </section>
 
     <div class="stage">
-      <div class="frame" appPinchStep (pinchStep)="pinch($event)">
+      <div class="frame" appPinch (pinchBy)="pinchBy($event)" (pinchEnd)="pinchEnd()">
         <app-galaxy-view
           [rounds]="rounds()"
           [limit]="stations()[stations().length - 1].rounds"

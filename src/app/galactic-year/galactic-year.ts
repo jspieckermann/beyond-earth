@@ -13,10 +13,16 @@ import { isFullRound, stations } from './data/stations';
 import { earthAt } from './engine/earth';
 import { formatCompleted, formatRoundsBack, formatTimeBack } from './engine/galactic';
 import { SLIDER_STEPS, nearestStation, roundsAtSlider, ruler, sliderFraction, sliderValue } from './engine/orbit';
+
+/**
+ * How far the fingers of a pinch must move apart or together (CSS pixels) to turn the Sun across the whole slider,
+ * from today to the oldest station: about 3.5 cm on a phone.
+ */
+export const PINCH_SPAN_PX = 200;
 import { GALACTIC_TEXT } from './i18n';
 import { EarthGlobe } from './ui/earth-globe';
 import { GalaxyView } from './ui/galaxy-view';
-import { PinchStep } from '../core/pinch-step';
+import { Pinch } from '../core/pinch-step';
 
 
 /** How long the Sun glides to a station. */
@@ -28,7 +34,7 @@ export const GLIDE_MS = 450;
  */
 @Component({
   selector: 'app-galactic-year',
-  imports: [RouterLink, GalaxyView, EarthGlobe, FactSheet, PinchStep],
+  imports: [RouterLink, GalaxyView, EarthGlobe, FactSheet, Pinch],
   host: { '[attr.data-layout]': 'layout()' },
   templateUrl: './galactic-year.html',
   styleUrl: './galactic-year.css',
@@ -172,10 +178,27 @@ export class GalacticYear {
     return step > 0 ? stations.length - 1 : 0;
   }
 
-  /** A pinch on the picture: spreading the fingers goes one station towards today, pinching one station into the past. */
-  protected pinch(direction: 1 | -1): void {
-    const last = this.stations().length - 1;
-    this.settleFromPicture(Math.min(Math.max(this.settled() - direction, 0), last));
+  /** Where on the slider (0 today … 1 the oldest station) a pinch has turned the Sun to, or null outside a pinch. */
+  private pinchAt: number | null = null;
+
+  /**
+   * A pinch on the picture turns time like the slider, at once and stepless: fingers moving together go into the
+   * past, spreading them back towards today. The whole range takes about 3.5 cm.
+   */
+  protected pinchBy(pixels: number): void {
+    this.stopGlide();
+    const from = this.pinchAt ?? sliderFraction(this.rounds(), this.maxRounds());
+    this.pinchAt = Math.min(Math.max(from - pixels / PINCH_SPAN_PX, 0), 1);
+    this.turnTo(roundsAtSlider(this.pinchAt * SLIDER_STEPS, this.maxRounds()));
+  }
+
+  /** The pinch has ended: the Sun glides to the nearest station. */
+  protected pinchEnd(): void {
+    if (this.pinchAt === null) {
+      return;
+    }
+    this.pinchAt = null;
+    this.settleFromPicture(nearestStation(this.rounds(), this.stationRounds()));
   }
 
   protected drag(rounds: number): void {

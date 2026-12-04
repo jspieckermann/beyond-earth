@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ExplorationProgress } from '../core/exploration-progress';
 import { Haptics } from '../core/haptics';
 import { JourneyTestOptions, journeyTestProviders } from '../outward-journey/testing';
-import { GalacticYear } from './galactic-year';
+import { GalacticYear, PINCH_SPAN_PX } from './galactic-year';
 
 describe('GalacticYear', { timeout: 30_000 }, () => {
   let fixture: ComponentFixture<GalacticYear>;
@@ -124,43 +124,48 @@ describe('GalacticYear', { timeout: 30_000 }, () => {
     expect(el.querySelector('.arc')).toBeNull();
   });
 
-  it('turns one station into the past when two fingers move together, and one towards today when they spread', async () => {
-    await render();
+  /** Two fingers on the picture, their distance going through the given values, then lifted (unless `hold`). */
+  function pinch(distances: number[], hold = false) {
     const frame = el.querySelector('.frame') as HTMLElement;
-    const touch = (type: string, ...xs: number[]) => {
+    const send = (type: string, d: number | null) => {
       const event = new Event(type, { bubbles: true, cancelable: true });
-      Object.defineProperty(event, 'touches', { value: xs.map((x) => ({ clientX: x, clientY: 100 })) });
+      Object.defineProperty(event, 'touches', { value: d === null ? [] : [{ clientX: 200 - d / 2, clientY: 100 }, { clientX: 200 + d / 2, clientY: 100 }] });
       frame.dispatchEvent(event);
     };
+    send('touchstart', distances[0]);
+    for (const d of distances.slice(1)) send('touchmove', d);
+    if (!hold) send('touchend', null);
+  }
+
+  it('turns time with a pinch on the picture at once and stepless: the whole range in about 3.5 cm', async () => {
+    await render();
     expect(el.querySelector('.hint')?.textContent).toContain('Zwei Finger spreizen: Richtung heute.');
-    // Together: into the past, one station per gesture however far the fingers go.
-    touch('touchstart', 100, 300);
-    touch('touchmove', 150, 250);
-    touch('touchmove', 190, 210);
-    touch('touchend');
+    // Fingers moving together go into the past, following the fingers without letting go.
+    pinch([300, 290], true);
     await stable();
-    expect(time()).toBe('vor 6 Mio. Jahren');
-    touch('touchstart', 100, 300);
-    touch('touchmove', 160, 240);
-    touch('touchend');
+    const early = time();
+    expect(early).not.toBe('heute');
+    pinch([290, 270], true);
     await stable();
-    expect(time()).toBe('vor 34 Mio. Jahren');
-    // Spread: back towards today.
-    touch('touchstart', 150, 250);
-    touch('touchmove', 100, 300);
-    touch('touchend');
+    expect(time()).not.toBe(early);
+    // Letting go: the Sun settles at the nearest station.
+    pinch([270], false);
     await stable();
-    expect(time()).toBe('vor 6 Mio. Jahren');
-    // Too small to count.
-    touch('touchstart', 150, 250);
-    touch('touchmove', 145, 255);
-    touch('touchend');
+    expect(live()).not.toBe('');
+    // The whole slider is PINCH_SPAN_PX (about 3.5 cm): from today to the oldest station in one go ...
+    pinch([300, 300 - PINCH_SPAN_PX / 2, 300 - PINCH_SPAN_PX - 40]);
     await stable();
-    expect(time()).toBe('vor 6 Mio. Jahren');
-    // A trackpad pinch (Ctrl + wheel) spreads too.
-    frame.dispatchEvent(new WheelEvent('wheel', { deltaY: -60, ctrlKey: true, bubbles: true, cancelable: true }));
+    expect(time()).toBe('vor 4,6 Mrd. Jahren');
+    // ... and spreading the fingers by the same amount comes back to today.
+    pinch([100, 100 + PINCH_SPAN_PX]);
     await stable();
     expect(time()).toBe('heute');
+    // A trackpad pinch (Ctrl + wheel) turns time the same way and settles after a quiet moment.
+    const frame = el.querySelector('.frame') as HTMLElement;
+    frame.dispatchEvent(new WheelEvent('wheel', { deltaY: PINCH_SPAN_PX, ctrlKey: true, bubbles: true, cancelable: true }));
+    await new Promise((r) => setTimeout(r, 300));
+    await stable();
+    expect(time()).toBe('vor 4,6 Mrd. Jahren');
   });
 
   it('removes the navigation hint once the past is reached through the picture, not with the slider', async () => {
@@ -172,21 +177,13 @@ describe('GalacticYear', { timeout: 30_000 }, () => {
     expect(hint()).not.toBeNull();
     await press('Home');
     // A pinch on the picture back to today does not count either ...
-    const frame = el.querySelector('.frame') as HTMLElement;
-    const pinch = (from: number, to: number) => {
-      for (const [type, d] of [['touchstart', from], ['touchmove', to], ['touchend', 0]] as const) {
-        const event = new Event(type, { bubbles: true, cancelable: true });
-        Object.defineProperty(event, 'touches', { value: d ? [{ clientX: 200 - d / 2, clientY: 100 }, { clientX: 200 + d / 2, clientY: 100 }] : [] });
-        frame.dispatchEvent(event);
-      }
-    };
-    pinch(100, 200);
+    pinch([100, 200]);
     await stable();
     expect(hint()).not.toBeNull();
     // ... but one into the past removes it, without leaving a gap, and it does not come back.
-    pinch(200, 100);
+    pinch([200, 100]);
     await stable();
-    expect(time()).toBe('vor 6 Mio. Jahren');
+    expect(time()).not.toBe('heute');
     expect(hint()).toBeNull();
     await press('Home');
     expect(hint()).toBeNull();

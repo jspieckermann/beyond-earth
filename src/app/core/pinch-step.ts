@@ -51,24 +51,26 @@ export class WheelPinch {
 }
 
 /**
- * Turns a two-finger pinch on the element (touch screen or trackpad) into one step per gesture: +1 when the
- * fingers spread apart, −1 when they move together.
+ * Follows a two-finger pinch on the element (touch screen or trackpad) continuously: `pinchBy` reports how many
+ * CSS pixels the fingers moved apart (positive) or together (negative) since the last event, `pinchEnd` when the
+ * gesture ends. A trackpad pinch (Ctrl + wheel) reports its wheel delta the same way.
  *
  * One finger must scroll the page as freely as anywhere else. So the element only listens passively, outside
  * Angular's change detection, and takes over (blocking the page's scrolling and zooming) only while two fingers
  * are down.
  */
 @Directive({
-  selector: '[appPinchStep]',
+  selector: '[appPinch]',
   host: { style: 'touch-action: pan-y' },
 })
-export class PinchStep {
-  /** +1: the fingers spread apart; −1: they moved together. */
-  readonly pinchStep = output<1 | -1>();
+export class Pinch {
+  /** Change of the distance between the fingers since the last event, in CSS pixels (positive: apart). */
+  readonly pinchBy = output<number>();
+  /** The pinch has ended (fingers lifted, or the trackpad has been quiet for a moment). */
+  readonly pinchEnd = output<void>();
 
-  private readonly wheel = new WheelPinch((direction) => this.pinchStep.emit(direction));
-  private start = 0;
-  private stepped = false;
+  private last = 0;
+  private wheelTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
     const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -77,22 +79,30 @@ export class PinchStep {
     const onPinchMove = (event: TouchEvent) => this.onMove(event);
     const onStart = (event: TouchEvent) => {
       if (event.touches.length === 2) {
-        this.start = touchDistance(event.touches);
-        this.stepped = false;
+        this.last = touchDistance(event.touches);
         el.addEventListener('touchmove', onPinchMove, { passive: false });
       }
     };
     const onEnd = (event: TouchEvent) => {
-      if (event.touches.length < 2) {
-        this.start = 0;
+      if (event.touches.length < 2 && this.last > 0) {
+        this.last = 0;
         el.removeEventListener('touchmove', onPinchMove);
+        this.pinchEnd.emit();
       }
     };
-    const onWheel = (event: WheelEvent) => this.wheel.handle(event);
+    // Not passive: a trackpad pinch must not zoom the page. Plain wheel events are left alone.
+    const onWheel = (event: WheelEvent) => {
+      if (!event.ctrlKey) {
+        return;
+      }
+      event.preventDefault();
+      this.pinchBy.emit(-event.deltaY);
+      clearTimeout(this.wheelTimer);
+      this.wheelTimer = setTimeout(() => this.pinchEnd.emit(), WHEEL_PINCH_END_MS);
+    };
     el.addEventListener('touchstart', onStart, passive);
     el.addEventListener('touchend', onEnd, passive);
     el.addEventListener('touchcancel', onEnd, passive);
-    // Not passive: a trackpad pinch must not zoom the page. Plain wheel events are left alone.
     el.addEventListener('wheel', onWheel, { passive: false });
     inject(DestroyRef).onDestroy(() => {
       el.removeEventListener('touchstart', onStart);
@@ -100,27 +110,21 @@ export class PinchStep {
       el.removeEventListener('touchend', onEnd);
       el.removeEventListener('touchcancel', onEnd);
       el.removeEventListener('wheel', onWheel);
-      this.wheel.dispose();
+      clearTimeout(this.wheelTimer);
     });
   }
 
   private onMove(event: TouchEvent): void {
-    if (event.touches.length !== 2 || this.start <= 0) {
+    if (event.touches.length !== 2 || this.last <= 0) {
       return;
     }
     if (event.cancelable) {
       event.preventDefault();
     }
-    if (this.stepped) {
-      return;
-    }
-    const ratio = touchDistance(event.touches) / this.start;
-    if (ratio >= PINCH_STEP_RATIO) {
-      this.stepped = true;
-      this.pinchStep.emit(1);
-    } else if (ratio <= 1 / PINCH_STEP_RATIO) {
-      this.stepped = true;
-      this.pinchStep.emit(-1);
+    const distance = touchDistance(event.touches);
+    if (distance > 0 && distance !== this.last) {
+      this.pinchBy.emit(distance - this.last);
+      this.last = distance;
     }
   }
 }
