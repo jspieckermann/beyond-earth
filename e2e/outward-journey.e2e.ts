@@ -257,6 +257,7 @@ test.describe('Modul A: Die Reise nach draussen', () => {
 
   for (const size of [
     { width: 390, height: 844 },
+    { width: 384, height: 832 },
     { width: 320, height: 640 },
     { width: 1440, height: 900 },
   ]) {
@@ -304,6 +305,73 @@ test.describe('Modul A: Die Reise nach draussen', () => {
           expect(overlaps(d, o), JSON.stringify({ d, o })).toBe(false);
         }
       }
+    });
+
+    test(`draws the solar system's bodies large, with uncovered names, at ${size.width} × ${size.height}`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await open(page);
+      await bar(page, 'Sonnensystem').click();
+      await expect(stageTitle(page)).toHaveText('Das Sonnensystem', { timeout: 30_000 });
+      await expect(page.locator('app-stage-text .text .aha')).toBeVisible({ timeout: 10_000 });
+      const layer = page.locator('app-solar-system-layer');
+      const box = async (locator: ReturnType<Page['locator']>, what: string) => {
+        const b = await locator.boundingBox();
+        expect(b, what).toBeTruthy();
+        return b ?? { x: 0, y: 0, width: 0, height: 0 };
+      };
+      const button = (name: string) => page.getByRole('button', { name: `${name} ansehen`, exact: true });
+      // Jupiter (40 units across) against its orbit (2 × 120): a sixth of it (before: a twelfth).
+      const jupiterOrbit = await box(layer.locator('.orbit-ring:not(.belt)').nth(4), 'Jupiter orbit');
+      const jupiter = await box(button('Jupiter').locator('.body'), 'Jupiter');
+      expect(jupiter.width / jupiterOrbit.width).toBeGreaterThan(0.15);
+      expect(jupiter.width / jupiterOrbit.width).toBeLessThan(0.18);
+      // Mercury lies wholly outside the Sun.
+      const sun = await box(layer.locator('.sun'), 'Sun');
+      const mercury = await box(button('Merkur').locator('.body'), 'Mercury');
+      const centre = (b: typeof sun) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
+      const gap = Math.hypot(centre(sun).x - centre(mercury).x, centre(sun).y - centre(mercury).y) - sun.width / 2 - mercury.width / 2;
+      expect(gap).toBeGreaterThan(0);
+      // On screens 640–667 px high, Neptune's orbit is taller than the free space: Neptune and Uranus may reach
+      // under the distance readout and the stage texts there, as before (design decision 6).
+      const short = size.height <= 667;
+      const excused = (name: string) => short && /Neptun|Uranus/.test(name);
+      // Names keep their font size and are visible on top, not under any overlay.
+      const drawn = [sun, await box(layer.locator('.voyager'), 'Voyager 1')];
+      for (const label of await layer.locator('.lbl').all()) {
+        const name = (await label.textContent())?.trim() ?? '';
+        await expect(label).toHaveCSS('font-size', '10px');
+        if (excused(name)) continue;
+        const b = await box(label, name);
+        const hit = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('app-solar-system-layer') !== null, {
+          x: b.x + b.width / 2,
+          y: b.y + b.height / 2,
+        });
+        expect(hit, name).toBe(true);
+        drawn.push(b);
+      }
+      for (const planet of await layer.locator('button.planet:has(.body)').all()) {
+        const name = (await planet.getAttribute('aria-label')) ?? '';
+        if (!excused(name)) drawn.push(await box(planet.locator('.body'), name));
+      }
+      // No body or name reaches the header, the stage texts, the distance readout or the scale bar.
+      const overlaps = (a: { x: number; y: number; width: number; height: number }, b: typeof a) =>
+        a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+      const overlays = [
+        await box(page.locator('header.top'), 'header'),
+        await box(page.locator('app-stage-text .text'), 'texts'),
+        await box(page.locator('app-distance-readout .corner'), 'readout'),
+      ];
+      for (const b of await page.locator('app-scale-bar button:visible').all()) {
+        overlays.push(await box(b, 'scale bar'));
+      }
+      for (const d of drawn) {
+        for (const o of overlays) {
+          expect(overlaps(d, o), JSON.stringify({ d, o })).toBe(false);
+        }
+      }
+      // Jupiter's name, below the larger sphere, still selects Jupiter.
+      await layer.locator('.lbl', { hasText: 'Jupiter' }).click();
+      await expect(page.getByRole('dialog', { name: 'Jupiter' })).toBeVisible();
     });
   }
 

@@ -121,26 +121,74 @@ export class EarthMoonLayer {
   static readonly gapLength = MOON_DISTANCE - EARTH_R - 1737 / KM_PER_UNIT;
 }
 
-interface PlanetView extends Planet {
-  readonly selectable: boolean;
-  /** Where the Sun stands as seen from the planet, for its lit side. */
-  readonly sunSide: SunDirection;
+/** Where a planet is drawn in the solar system layer and where its name goes, relative to its selectable area. */
+export interface PlanetLayout {
+  /** Drawn diameter of the sphere. */
+  readonly size: number;
+  /** Side of the square selectable area, centred on the planet. */
+  readonly hit: number;
   /** Half the drawn width, with Saturn's rings; the name starts beyond it. */
   readonly halfWidth: number;
   readonly labelBelow: boolean;
+  /** Top left corner of the name, from the top left corner of the selectable area. */
+  readonly labelLeft: number;
+  readonly labelTop: number;
 }
 
+interface PlanetView extends Planet, PlanetLayout {
+  readonly selectable: boolean;
+  /** Where the Sun stands as seen from the planet, for its lit side. */
+  readonly sunSide: SunDirection;
+}
+
+/** The planets are drawn this many times their size in the data (the picture's original proportions). */
+export const PLANET_SCALE = 2;
 /** Width of Saturn's rings in planet diameters. */
-const SATURN_RINGS = 2.3;
+export const SATURN_RINGS = 2.3;
+/** Radius the Sun is drawn with: one and a half times the earlier 9, so it stays clear of Mercury. */
+export const SUN_R = 13.5;
+/** Side of the Sun's selectable area: a comfortable target, and never smaller than the sphere with a margin. */
+export const SUN_HIT = Math.max(24, 2 * SUN_R + 4);
+/** Smallest side of a selectable area. */
+const MIN_HIT = 28;
+
+/** Layout of a planet: sphere twice its size in the data, selectable area and name derived from it. */
+export function planetLayout(planet: Pick<Planet, 'id' | 'orbit'>): PlanetLayout {
+  const size = planet.orbit.size * PLANET_SCALE;
+  const hit = Math.max(MIN_HIT, size + 4);
+  const halfWidth = planet.id === 'saturn' ? (size * SATURN_RINGS) / 2 : size / 2;
+  // Beside these two, the name would run under the scale bar or the distance readout of phones.
+  const labelBelow = planet.id === 'jupiter' || planet.id === 'neptun';
+  return {
+    size,
+    hit,
+    halfWidth,
+    labelBelow,
+    labelLeft: labelBelow ? hit / 2 : hit / 2 + halfWidth + 3,
+    // Beside the planet the name keeps its height relative to the planet's centre.
+    labelTop: labelBelow ? hit / 2 + size / 2 : hit / 2 - 16,
+  };
+}
 
 /** Voyager 1 just outside Neptune's orbit, in base units from the Earth. */
 export const VOYAGER_POSITION = { x: -21, y: -267 } as const;
-/** Highest screen position (px) of Voyager 1 at rest: below the header, so it can always be selected. */
+/** Side of the picture of Voyager 1: twice the earlier 18. */
+export const VOYAGER_SIZE = 36;
+/** Side of Voyager's selectable area. */
+export const VOYAGER_HIT = Math.max(MIN_HIT, VOYAGER_SIZE + 4);
+/** Top of Voyager's name, from the top edge of its selectable area: centred below the picture, clear of the scale bar. */
+export const VOYAGER_LABEL_TOP = VOYAGER_HIT / 2 + VOYAGER_SIZE / 2;
+/**
+ * Highest screen position (px) of the centre of the earlier, 18 units large picture of Voyager 1 at rest: below the
+ * header, so it can always be selected. The larger picture keeps the earlier top edge.
+ */
 export const VOYAGER_SAFE_TOP = 84;
+const VOYAGER_EARLIER_SIZE = 18;
 
-/** Voyager's vertical position in base units: above Neptune's orbit, but never under the header. */
+/** Voyager's vertical position in base units: above Neptune's orbit, but its picture never under the header. */
 export function voyagerY(focusY: number, unit: number): number {
-  return Math.max(VOYAGER_POSITION.y, (VOYAGER_SAFE_TOP - focusY) / unit);
+  const highest = VOYAGER_SAFE_TOP + ((VOYAGER_SIZE - VOYAGER_EARLIER_SIZE) / 2) * unit;
+  return Math.max(VOYAGER_POSITION.y, (highest - focusY) / unit);
 }
 
 /** Stage 3: the Sun and the orbits of all eight planets; the Sun, the planets and Voyager 1 can be selected. */
@@ -155,41 +203,40 @@ export function voyagerY(focusY: number, unit: number): number {
     <div class="orbit-ring belt" aria-hidden="true" [style.left.px]="sun.x - belt" [style.top.px]="sun.y - belt"
       [style.width.px]="belt * 2" [style.height.px]="belt * 2"></div>
     <!-- The Sun as a glowing sphere with its real surface, like the planets around it. -->
-    <app-body-globe class="sun" aria-hidden="true" texture="sonne" [radius]="9" color="#ffb347" [emissive]="true" [loadFrom]="loadFrom"
-      [style.left.px]="sun.x - 9" [style.top.px]="sun.y - 9" />
-    <button type="button" class="planet sun-hit" [attr.aria-label]="ui.text().scene.view(ui.bodyName('sonne'))" (click)="ui.planet.set('sonne')"
-      [style.left.px]="sun.x" [style.top.px]="sun.y"></button>
+    <app-body-globe class="sun" aria-hidden="true" texture="sonne" [radius]="sunR" color="#ffb347" [emissive]="true" [loadFrom]="loadFrom"
+      [style.left.px]="sun.x - sunR" [style.top.px]="sun.y - sunR" />
+    <button type="button" class="planet" [attr.aria-label]="ui.text().scene.view(ui.bodyName('sonne'))" (click)="ui.planet.set('sonne')"
+      [style.left.px]="sun.x - sunHit / 2" [style.top.px]="sun.y - sunHit / 2" [style.width.px]="sunHit" [style.height.px]="sunHit"></button>
     @for (p of planets(); track p.id) {
       @if (p.selectable) {
         <button type="button" class="planet" [attr.aria-label]="ui.text().scene.view(p.name)" (click)="select(p)"
-          [style.left.px]="p.orbit.x" [style.top.px]="p.orbit.y">
+          [style.left.px]="p.orbit.x - p.hit / 2" [style.top.px]="p.orbit.y - p.hit / 2" [style.width.px]="p.hit" [style.height.px]="p.hit">
           <ng-container *ngTemplateOutlet="sphere; context: { $implicit: p }" />
           <!-- Beside the planet (and its rings); Jupiter's and Neptune's below it, clear of the scale bar and readout of phones. -->
-          <span class="lbl" [class.below]="p.labelBelow" aria-hidden="true"
-            [style.left.px]="p.labelBelow ? 14 : 14 + p.halfWidth + 3" [style.top.px]="p.labelBelow ? 14 + p.orbit.size / 2 : -2">{{ p.name }}</span>
+          <span class="lbl" [class.below]="p.labelBelow" aria-hidden="true" [style.left.px]="p.labelLeft" [style.top.px]="p.labelTop">{{ p.name }}</span>
         </button>
       } @else {
         <span class="placed" aria-hidden="true" [style.left.px]="p.orbit.x" [style.top.px]="p.orbit.y">
           <ng-container *ngTemplateOutlet="sphere; context: { $implicit: p }" />
         </span>
         <span class="lbl" [class.below]="p.labelBelow" aria-hidden="true"
-          [style.left.px]="p.labelBelow ? p.orbit.x : p.orbit.x + p.halfWidth + 3"
-          [style.top.px]="p.labelBelow ? p.orbit.y + p.orbit.size / 2 + 2 : p.orbit.y - 16">{{ p.name }}</span>
+          [style.left.px]="p.orbit.x - p.hit / 2 + p.labelLeft" [style.top.px]="p.orbit.y - p.hit / 2 + p.labelTop">{{ p.name }}</span>
       }
     }
     <!-- A planet as a sphere with its real surface, lit from the Sun; Saturn with its rings. -->
     <ng-template #sphere let-p>
-      <app-body-globe class="body" [texture]="p.id" [radius]="p.orbit.size / 2" [color]="p.orbit.color" [sun]="p.sunSide" [loadFrom]="loadFrom" />
+      <app-body-globe class="body" [texture]="p.id" [radius]="p.size / 2" [color]="p.orbit.color" [sun]="p.sunSide" [loadFrom]="loadFrom" />
       @if (p.id === 'saturn') {
-        <span class="rings" [style.width.px]="p.orbit.size * rings" [style.height.px]="p.orbit.size * 0.62"></span>
+        <span class="rings" [style.width.px]="p.size * rings" [style.height.px]="p.size * 0.62"></span>
       }
     </ng-template>
-    <div class="voyager" aria-hidden="true" [style.left.px]="voyager().x - 9" [style.top.px]="voyager().y - 9">
+    <div class="voyager" aria-hidden="true" [style.left.px]="voyager().x - voyagerSize / 2" [style.top.px]="voyager().y - voyagerSize / 2"
+      [style.width.px]="voyagerSize" [style.height.px]="voyagerSize">
       <img ngSrc="journey/img/voyager-120.webp" width="120" height="99" alt="" />
     </div>
     <button type="button" class="planet" [attr.aria-label]="ui.text().scene.view('Voyager 1')" (click)="ui.planet.set('voyager')"
-      [style.left.px]="voyager().x" [style.top.px]="voyager().y">
-      <span class="lbl" aria-hidden="true" style="left: 25px; top: 7px">Voyager 1</span>
+      [style.left.px]="voyager().x - voyagerHit / 2" [style.top.px]="voyager().y - voyagerHit / 2" [style.width.px]="voyagerHit" [style.height.px]="voyagerHit">
+      <span class="lbl below" aria-hidden="true" [style.left.px]="voyagerHit / 2" [style.top.px]="voyagerLabelTop">Voyager 1</span>
     </button>
   `,
   styles: `
@@ -199,9 +246,10 @@ export function voyagerY(focusY: number, unit: number): number {
     .orbit-ring.belt { border: 5px dotted rgb(200 190 170 / 0.16); }
     .voyager { position: absolute; border-radius: 50%; overflow: hidden; }
     .voyager img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .sun { position: absolute; border-radius: 50%; box-shadow: 0 0 22px 8px rgb(255 180 80 / 0.45); }
-    .planet { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; cursor: pointer; }
-    .planet { font-family: inherit; }
+    .sun { position: absolute; border-radius: 50%; box-shadow: 0 0 33px 12px rgb(255 180 80 / 0.45); }
+    .planet { position: absolute; padding: 0; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; cursor: pointer; }
+    /* One cell as large as the selectable area: Saturn's wider rings overflow it on both sides instead of pushing the planet off centre. */
+    .planet { font-family: inherit; grid-template: 100% / 100%; }
     .placed { position: absolute; width: 0; height: 0; display: grid; place-items: center; }
     .body { grid-area: 1 / 1; }
     .rings { grid-area: 1 / 1; box-sizing: border-box; border-radius: 50%; border: 1.5px solid rgb(230 214 170 / 0.7); transform: rotate(-18deg); pointer-events: none; }
@@ -210,8 +258,7 @@ export function voyagerY(focusY: number, unit: number): number {
     .lbl.below { transform: translateX(-50%); }
     .planet .lbl.below { padding: 4px 6px; margin: 0; }
     .planet:focus-visible { outline: 2px solid #f3d9a4; outline-offset: 1px; }
-    .sun-hit { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
-    .voyager { width: 18px; height: 18px; mix-blend-mode: screen; }
+    .voyager { mix-blend-mode: screen; }
     .lbl { position: absolute; font-size: 10px; color: #c3c6d6; white-space: nowrap; pointer-events: none; opacity: var(--lo, 1); }
   `,
 })
@@ -229,14 +276,17 @@ export class SolarSystemLayer {
   /** The planet textures load once the view leaves Erde und Mond towards the solar system. */
   protected readonly loadFrom = 1.3;
   protected readonly rings = SATURN_RINGS;
+  protected readonly sunR = SUN_R;
+  protected readonly sunHit = SUN_HIT;
+  protected readonly voyagerSize = VOYAGER_SIZE;
+  protected readonly voyagerHit = VOYAGER_HIT;
+  protected readonly voyagerLabelTop = VOYAGER_LABEL_TOP;
   protected readonly planets = computed<PlanetView[]>(() =>
     planets(this.ui.lang()).map((p) => ({
       ...p,
+      ...planetLayout(p),
       selectable: true,
       sunSide: sunFrom(SUN_OFFSET.x - p.orbit.x, SUN_OFFSET.y - p.orbit.y),
-      halfWidth: p.id === 'saturn' ? p.orbit.size * SATURN_RINGS / 2 : p.orbit.size / 2,
-      // Beside these two, the name would run under the scale bar or the distance readout of phones.
-      labelBelow: p.id === 'jupiter' || p.id === 'neptun',
     })),
   );
 

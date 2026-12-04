@@ -72,7 +72,7 @@ Kursiv stehen die Texte für die Nutzer.
 
 ### 3 · Das Sonnensystem
 
-- **Bild:** Beim Auszoomen taucht die Sonne auf, dann legen sich die Bahnen aller acht Planeten um sie. Sonne und Planeten sind Kugeln mit ihrer echten Oberfläche. Die Sonne glüht, jeder Planet ist auf der Seite zur Sonne hin hell, Saturn trägt seinen Ring. Die Planeten stehen auf ihren Bahnen und sind beschriftet, die Erde ebenfalls. Am Rand: die Sonde Voyager 1 als kleinstes Objekt.
+- **Bild:** Beim Auszoomen taucht die Sonne auf, dann legen sich die Bahnen aller acht Planeten um sie. Sonne und Planeten sind Kugeln mit ihrer echten Oberfläche. Die Sonne glüht, jeder Planet ist auf der Seite zur Sonne hin hell, Saturn trägt seinen Ring. Die Planeten stehen auf ihren Bahnen und sind beschriftet, die Erde ebenfalls. Am Rand, jenseits der Neptunbahn: die Sonde Voyager 1 als kleines Bild.
 - **Text:** *„Acht Welten. Und fast alles dazwischen ist leer.“*
 - **Aha:** Mit dem Auto bei 100 km/h ohne Pause wäre man 171 Jahre bis zur Sonne unterwegs.
 - **Faktenebene:** 1 Astronomische Einheit = 149,6 Mio. km, Lichtlaufzeit 8 min 20 s. Die Sonne hat den 109-fachen Erddurchmesser und enthält rund 99,86 % der Masse des Sonnensystems. Voyager 1 ist seit 1977 unterwegs und hat im November 2026 als erstes menschengemachtes Objekt einen Lichttag Entfernung erreicht. Sonne und Planeten sind viel grösser gezeichnet als im Massstab der Bahnen, sonst wären sie unsichtbar klein.
@@ -345,7 +345,7 @@ The texts for users are in italics.
 
 ### 3 · The solar system
 
-- **Picture:** while zooming out, the Sun appears, then the orbits of all eight planets lay themselves around it. The Sun and the planets are spheres with their real surfaces. The Sun glows, every planet is bright on the side facing the Sun, Saturn wears its ring. The planets stand on their orbits and are labelled, as is the Earth. At the edge: the probe Voyager 1 as the smallest object.
+- **Picture:** while zooming out, the Sun appears, then the orbits of all eight planets lay themselves around it. The Sun and the planets are spheres with their real surfaces. The Sun glows, every planet is bright on the side facing the Sun, Saturn wears its ring. The planets stand on their orbits and are labelled, as is the Earth. At the edge, beyond Neptune's orbit: the probe Voyager 1 as a small picture.
 - **Text:** *"Eight worlds. And almost everything in between is empty."*
 - **Aha:** By car at 100 km/h without a break, you would be on your way to the Sun for 171 years.
 - **Layer of facts:** 1 astronomical unit = 149.6 million km, light time 8 min 20 s. The Sun has 109 times the diameter of the Earth and holds about 99.86 % of the mass of the solar system. Voyager 1 has been travelling since 1977 and in November 2026 became the first human-made object to reach a distance of one light-day. The Sun and the planets are drawn much larger than the scale of the orbits, otherwise they would be invisibly small.

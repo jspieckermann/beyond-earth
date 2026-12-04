@@ -46,8 +46,11 @@ export interface Moon {
 
 /** The Sun in the solar-system layer, relative to the Earth (base units). */
 export const SUN_OFFSET = { x: -48, y: 0 } as const;
-/** Orbit radii in the solar-system layer (base units), Mercury to Neptune. */
-export const ORBIT_RADII = [18, 34, 48, 72, 120, 152, 184, 212] as const;
+/**
+ * Orbit radii in the solar-system layer (base units), Mercury to Neptune. Mercury's orbit is a little wider than
+ * the others' proportions suggest, so the enlarged Mercury stays clear of the enlarged Sun.
+ */
+export const ORBIT_RADII = [23, 34, 48, 72, 120, 152, 184, 212] as const;
 /** Radius of the asteroid belt in the solar-system layer. */
 export const BELT_RADIUS = 92;
 
@@ -62,7 +65,7 @@ export const PLANETS: readonly Planet[] = [
     aha: 'Bis 430 °C am Tag, bis −180 °C in der Nacht.',
     facts: { diameter: '4.879 km', day: '176 Erdtage', year: '88 Erdtage', temperature: '−180 bis 430 °C', light: '3 min' },
     period: 0.241,
-    orbit: { x: -64, y: -9, size: 7, color: '#b7aea4' },
+    orbit: { x: -68, y: -11.3, size: 7, color: '#b7aea4' },
     moons: [],
     credit: 'mercury',
     alt: 'Merkur, eine graue, von Kratern übersäte Kugel.',
@@ -122,7 +125,7 @@ export const PLANETS: readonly Planet[] = [
     aha: 'Über 1.300 Erden passen hinein. Er hat mehr als doppelt so viel Masse wie alle anderen Planeten zusammen.',
     facts: { diameter: '139.820 km', day: '9 h 56 min', year: '11,9 Erdjahre', temperature: '−110 °C an den Wolken', light: '43 min' },
     period: 11.86,
-    orbit: { x: 44, y: 77, size: 20, color: '#d8b48a' },
+    orbit: { x: 22.5, y: 97.1, size: 20, color: '#d8b48a' },
     moons: ['io', 'europa', 'ganymed', 'kallisto'],
     credit: 'jupiter',
     alt: 'Jupiter mit hellen und dunklen Wolkenbändern und dem Grossen Roten Fleck.',
