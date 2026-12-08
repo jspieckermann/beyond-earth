@@ -11,6 +11,8 @@ export const PICTURE_IDS = [
   'd-lichtleiste',
   'e-sichtbar',
   'e-nah-ir',
+  'f-start',
+  'f-klippen',
   'heute-nacht',
 ] as const;
 export type PictureId = (typeof PICTURE_IDS)[number];
@@ -28,13 +30,14 @@ export interface JourneyCard {
   readonly pictures: readonly PictureId[];
 }
 
-/** The six cards of "Die Reise", in their order: Modul A at `/reise`, the other modules at their own slugs, then the closing card. */
+/** The seven cards of "Die Reise", in their order: Modul A at `/reise`, the other modules at their own slugs, then the closing card. */
 export const CARDS: readonly JourneyCard[] = [
   { slug: '', kind: 'module', module: 'A', target: '/module/reise-nach-draussen', pictures: ['a-erde', 'a-sonnensystem', 'a-milchstrasse'] },
   { slug: 'lichtgeschwindigkeit', kind: 'module', module: 'B', target: '/module/lichtgeschwindigkeit', pictures: ['b-proxima'] },
   { slug: 'galaktisches-jahr', kind: 'module', module: 'C', target: '/module/galaktisches-jahr', pictures: ['c-runde'] },
   { slug: 'zeitmaschine', kind: 'module', module: 'D', target: '/module/zeitmaschine', pictures: ['d-geburtsstern', 'd-lichtleiste'] },
   { slug: 'das-unsichtbare', kind: 'module', module: 'E', target: '/module/das-unsichtbare', pictures: ['e-sichtbar', 'e-nah-ir'] },
+  { slug: 'augen-im-all', kind: 'module', module: 'F', target: '/module/augen-im-all', pictures: ['f-start', 'f-klippen'] },
   { slug: 'heute-nacht', kind: 'closing', target: '/heute-nacht', pictures: ['heute-nacht'] },
 ];
 

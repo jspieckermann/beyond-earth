@@ -20,8 +20,8 @@ export interface FactSheetContent {
 }
 
 /**
- * "Wie genau weiss man das?": facts on a translucent sheet. Shared by the modules; it takes focus when
- * it opens and closes with its button or Escape. The opener returns focus when it handles `closed`.
+ * "Wie genau weiss man das?": facts on a translucent sheet, followed by any projected content (a table, a share button).
+ * Shared by the modules; it takes focus when it opens and closes with its button or Escape. The opener returns focus when it handles `closed`.
  */
 @Component({
   selector: 'app-fact-sheet',
@@ -39,11 +39,14 @@ export interface FactSheetContent {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
         </button>
       </div>
-      <ul>
-        @for (fact of content().facts; track fact) {
-          <li>{{ fact }}</li>
-        }
-      </ul>
+      @if (content().facts.length) {
+        <ul>
+          @for (fact of content().facts; track fact) {
+            <li>{{ fact }}</li>
+          }
+        </ul>
+      }
+      <ng-content />
       @for (b of content().branches ?? []; track b.slug) {
         <a class="branch" [routerLink]="['/module', b.slug]" [queryParams]="b.queryParams">{{ b.label }} →</a>
       }

@@ -24,6 +24,7 @@ export const MODULE_TEXT: Readonly<Record<Lang, Readonly<Record<ModuleId, Module
     C: { title: 'Das galaktische Jahr', short: 'Das galaktische Jahr', line: 'Eine Runde um das Zentrum. Damals: die ersten Dinosaurier.' },
     D: { title: 'Licht als Zeitmaschine', short: 'Zeitmaschine', line: 'Dein Geburtsstern wartet auf dich.' },
     E: { title: 'Das Unsichtbare', short: 'Das Unsichtbare', line: 'Was hinter dem Staub liegt.' },
+    F: { title: 'Die Augen im All', short: 'Augen im All', line: 'Das All, so nah wie nie.' },
   },
   en: {
     A: { title: 'The journey outwards', short: 'Journey outwards', line: 'From your front door to the edge of the galaxy.' },
@@ -31,6 +32,7 @@ export const MODULE_TEXT: Readonly<Record<Lang, Readonly<Record<ModuleId, Module
     C: { title: 'The galactic year', short: 'The galactic year', line: 'One lap around the centre. Back then: the first dinosaurs.' },
     D: { title: 'Light as a time machine', short: 'Time machine', line: 'Your birth star is waiting for you.' },
     E: { title: 'The unseen', short: 'The unseen', line: 'What lies behind the dust.' },
+    F: { title: 'Eyes in space', short: 'Eyes in space', line: 'Space, closer than ever.' },
   },
 };
 
@@ -51,12 +53,13 @@ export interface SkyModule extends ModuleText {
 }
 
 /** On tablet and desktop the preview always opens here (normalized), in the empty sky below the band. */
-export const WIDE_PREVIEW_ANCHOR = { x: 0.6, y: 0.655 } as const;
+export const WIDE_PREVIEW_ANCHOR = { x: 0.6, y: 0.675 } as const;
 
 /**
- * The five modules along the Milky Way band, from lower left to upper right (A, B, C, D, E), spread evenly: the
- * places lie at equal distances along the band's path. On wide layouts the path starts a little further down the band and
- * ends a little lower, so that the label of B ends before the preview spot even on a 1024 px wide screen.
+ * The six modules along the Milky Way band, from lower left to upper right (A–F), spread evenly: the places lie at equal
+ * distances along the band's path (the polyline of the earlier five places, A and the top-right end kept). On wide layouts
+ * the path starts a little further down the band and ends a little lower, and its inner places bow slightly towards the
+ * upper left, so that the label of C ends above the preview spot even on a 1024 px wide screen.
  */
 const PLACES: readonly Omit<SkyModule, keyof ModuleText>[] = [
   {
@@ -70,30 +73,38 @@ const PLACES: readonly Omit<SkyModule, keyof ModuleText>[] = [
   {
     id: 'B',
     slug: 'lichtgeschwindigkeit',
-    x: 145,
-    y: 477,
+    x: 122,
+    y: 489,
     labelSide: 'right',
-    wide: { x: 0.212, y: 0.774 },
+    wide: { x: 0.16, y: 0.782 },
   },
   {
     id: 'C',
     slug: 'galaktisches-jahr',
-    x: 215,
-    y: 382,
+    x: 183,
+    y: 426,
     labelSide: 'right',
-    wide: { x: 0.376, y: 0.622 },
+    wide: { x: 0.28, y: 0.653 },
   },
   {
     id: 'D',
     slug: 'zeitmaschine',
-    x: 284,
-    y: 300,
+    x: 237,
+    y: 355,
     labelSide: 'left',
-    wide: { x: 0.515, y: 0.451 },
+    wide: { x: 0.4, y: 0.524 },
   },
   {
     id: 'E',
     slug: 'das-unsichtbare',
+    x: 293,
+    y: 285,
+    labelSide: 'left',
+    wide: { x: 0.528, y: 0.403 },
+  },
+  {
+    id: 'F',
+    slug: 'augen-im-all',
     x: 339,
     y: 209,
     labelSide: 'left',
@@ -101,7 +112,7 @@ const PLACES: readonly Omit<SkyModule, keyof ModuleText>[] = [
   },
 ];
 
-/** The five modules with their texts in a language. */
+/** The six modules with their texts in a language. */
 export const skyModules = perLanguage((lang): readonly SkyModule[] => PLACES.map((m) => ({ ...m, ...MODULE_TEXT[lang][m.id] })));
 
 /** The modules in German; for places that only need positions, ids and slugs. */

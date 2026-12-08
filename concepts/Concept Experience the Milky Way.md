@@ -2,7 +2,7 @@
 
 # Konzept: Die Milchstrasse erleben
 
-Nov 17, 2026 · @Joerg · aktualisiert am 1. Dez 2026
+Nov 17, 2026 · @Joerg · aktualisiert am 5. Dez 2026
 
 ## Vision
 
@@ -64,7 +64,7 @@ Der Startbildschirm ist der Einstieg. Von dort sind alle Module frei erkundbar.
 
 ## Erlebnismodule
 
-Fünf Module tragen das Erlebnis. Jedes macht eine Dimension mit einem eigenen Werkzeug greifbar.
+Sechs Module tragen das Erlebnis. Jedes macht eine Dimension mit einem eigenen Werkzeug greifbar.
 
 ### A) Die Reise nach draussen
 
@@ -134,6 +134,17 @@ Staub verdeckt einen grossen Teil unserer Galaxie, und unser Auge sieht nur eine
 
 Das Modul „Sterne zählen“ ist entfallen (1. Dez 2026), ebenso die Abschnitte „Der Weg ins Zentrum“ und „Was gar nicht leuchtet“ (2. Dez 2026). Details stehen im Konzept zu Modul E.
 
+### F) Die Augen im All
+
+Zwei Teleskope haben uns gezeigt, wie das All wirklich aussieht: Hubble und James Webb. Das Modul ist eine Galerie ihrer eindrucksvollsten Bilder. **Die Bilder sind alles:** Jedes Bild füllt den ganzen Bildschirm, jeder Text liegt auf dem Bild oder im schwarzen Rand daneben.
+
+- **Der Anfang:** Beide Teleskope stehen zusammen auf einer Seite, ohne Wahl zwischen ihnen: ein kurzer Text über beide, ihre Fotos nebeneinander und eine Tabelle, die sie vergleicht. Ihre Geschichten, Hubbles unscharfer Spiegel und die Reparaturen durch Astronauten, Webbs gefalteter Start und sein Platz 1,5 Millionen Kilometer von uns entfernt, stehen in der Faktenebene.
+- **Die Galerie:** 20 Bilder, je zehn von jedem Teleskop, gemischt von nah nach fern wie in der Reise nach draussen (A), von Jupiter und dem Pferdekopfnebel bis zu den tiefsten Feldern. Zu jedem Bild stehen Name, ein bis zwei Sätze und eine leise Zeile mit Teleskop, Entfernung und Jahr. Antippen blendet alles aus, Zoomen führt in die Details.
+- **Zwei Augen, ein Ort:** Die Säulen der Schöpfung und den Krebsnebel gibt es von beiden Teleskopen. Ein Schieberegler legt beide Bilder übereinander und zeigt, was Infrarot sieht.
+- **Bildnachweis:** Jedes Bild trägt sichtbar den Nachweis seiner offiziellen Quelle, Logos von NASA und ESA werden nicht gezeigt.
+
+Details, die Bilder der Galerie und die Bildrechte stehen im Konzept zu Modul F.
+
 ## Brücke in die reale Welt
 
 Die Begeisterung soll nicht in der App enden, sondern unter dem echten Himmel weitergehen.
@@ -169,6 +180,7 @@ Die Anwendung ist frei verfügbar. Deshalb zählen eine niedrige Einstiegshürde
 - [x] Dauer der Reise: ca. 2–3 Minuten als Tutorial durch die Module (2. Dez 2026)
 - [x] Rolle der Erzählstimme klären: gar nicht. Die Anwendung hat keinen Ton.
 - [ ] Fachliche Prüfung aller Zahlen durch eine Astronomin oder einen Astronomen
+- [ ] Die Augen im All (F): Bildauswahl, Entfernungen und Bildnachweise prüfen (siehe Konzept Modul F)
 - [ ] Heute Nacht: Fotos mit blossem Auge, Karte der Lichtverschmutzung, dunklere Orte in der Nähe, Sternwarten, Wetter und andere Regionen (siehe Konzept „Heute Nacht“)
 
 ---
@@ -177,7 +189,7 @@ Die Anwendung ist frei verfügbar. Deshalb zählen eine niedrige Einstiegshürde
 
 # Concept: Experience the Milky Way
 
-17 Nov 2026 · @Joerg · updated on 1 Dec 2026
+17 Nov 2026 · @Joerg · updated on 5 Dec 2026
 
 ## Vision
 
@@ -239,7 +251,7 @@ The home screen is the way in. From there, all modules can be explored freely.
 
 ## Experience modules
 
-Five modules carry the experience. Each makes one dimension tangible with a tool of its own.
+Six modules carry the experience. Each makes one dimension tangible with a tool of its own.
 
 ### A) The journey outwards
 
@@ -309,6 +321,17 @@ Dust hides a large part of our galaxy, and our eye sees only a narrow slice of t
 
 The module "Counting stars" has been dropped (1 Dec 2026), as have the sections "The way to the centre" and "What does not shine at all" (2 Dec 2026). Details are in the concept for Module E.
 
+### F) Eyes in space
+
+Two telescopes have shown us what space really looks like: Hubble and James Webb. The module is a gallery of their most impressive pictures. **The pictures are everything:** every picture fills the whole screen, and all text lies on the picture or in the black margin beside it.
+
+- **The start:** both telescopes stand together on one page, with no choice between them: a short text about both, their photos side by side and a table that compares them. Their stories, Hubble's blurred mirror and the repairs by astronauts, Webb's folded launch and its place 1.5 million kilometres away from us, are in the fact layer.
+- **The gallery:** 20 pictures, ten of each telescope, mixed from near to far as in the journey outwards (A), from Jupiter and the Horsehead Nebula to the deepest fields. Each picture shows its name, one or two sentences and a quiet line with the telescope, the distance and the year. A tap hides everything; zooming leads into the details.
+- **Two eyes, one place:** the Pillars of Creation and the Crab Nebula exist from both telescopes. A slider lays both pictures on top of each other and shows what infrared sees.
+- **Image credit:** every picture visibly carries the credit of its official source; the NASA and ESA logos are not shown.
+
+Details, the pictures of the gallery and the image rights are in the concept for Module F.
+
 ## Bridge into the real world
 
 The enthusiasm should not end in the app, but continue under the real sky.
@@ -344,4 +367,5 @@ The application is freely available. That is why a low barrier to entry and a wi
 - [x] Length of the journey: about 2–3 minutes as a tutorial through the modules (2 Dec 2026)
 - [x] Clarify the role of the narrator: none at all. The application has no sound.
 - [ ] Subject review of all numbers by an astronomer
+- [ ] Eyes in space (F): check the picture selection, distances and image credits (see the concept for Module F)
 - [ ] Tonight: naked-eye photos, map of light pollution, darker places nearby, observatories, weather and other regions (see the concept "Tonight")

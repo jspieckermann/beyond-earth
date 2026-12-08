@@ -8,7 +8,7 @@ Nov 27, 2026 · @Joerg · Verfeinerung von Modul D aus „Concept Experience the
 
 Modul A zeigt, wie weit alles entfernt ist, Modul B, wie lange wir dorthin bräuchten. Modul D dreht die Richtung um: Nicht wir reisen, das Licht reist zu uns. Und weil es unterwegs Zeit braucht, ist jeder Blick nach oben ein Blick in die Vergangenheit. Die Nutzer finden ihren eigenen Geburtsstern und sehen dann auf einer Leiste, wann das Licht der Dinge am Himmel losgeflogen ist und was zu dieser Zeit auf der Erde geschah.
 
-- **Platz in der Reise:** Karte 4 von 6 im Tutorial durch die Module, mit kurzer Beschreibung, Bildern aus dem Modul und „Eintauchen“ (siehe Konzept „Die Reise“).
+- **Platz in der Reise:** Karte 4 von 7 im Tutorial durch die Module, mit kurzer Beschreibung, Bildern aus dem Modul und „Eintauchen“ (siehe Konzept „Die Reise“).
 - **Platz auf dem Startbildschirm:** der vierte Stern am Band, zwischen „Das galaktische Jahr“ und „Das Unsichtbare“. Seine Zeile in der Vorschau lautet: *„Dein Geburtsstern wartet auf dich.“*
 - **Eigenständig:** Das Modul wird nur über den Startbildschirm und die Reise (das Tutorial) erreicht. Es gibt keine Links aus anderen Modulen hierher und keine Links von hier zu anderen Modulen.
 - **Lernziel:** Nach dem Modul können Nutzer einen Satz wiedergeben wie: „Das Licht von Arktur ist 37 Jahre zu uns unterwegs. Wenn ich ihn heute sehe, sehe ich ihn so, wie er war, als die Mauer fiel.“
@@ -260,7 +260,7 @@ Das Modul gilt als erkundet, sobald der Geburtsstern gezeigt wurde oder die Leis
 
 Module A shows how far away everything is, Module B how long we would need to get there. Module D turns the direction around: we do not travel, the light travels to us. And because it takes time on the way, every look up is a look into the past. Users find their own birth star and then see on a ladder when the light of the things in the sky set off and what happened on Earth at that time.
 
-- **Place in the journey:** card 4 of 6 in the tutorial through the modules, with a short description, pictures from the module and "Eintauchen" (see the concept "The journey").
+- **Place in the journey:** card 4 of 7 in the tutorial through the modules, with a short description, pictures from the module and "Eintauchen" (see the concept "The journey").
 - **Place on the home screen:** the fourth star along the band, between "The galactic year" and "The unseen". Its line in the preview reads: *"Your birth star is waiting for you."*
 - **On its own:** the module is only reached via the home screen and the journey (the tutorial). There are no links from other modules to here and no links from here to other modules.
 - **Learning goal:** after the module, users can repeat a sentence like: "The light of Arcturus takes 37 years to reach us. When I see it today, I see it as it was when the Berlin Wall fell."

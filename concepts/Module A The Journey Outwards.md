@@ -8,7 +8,7 @@ Nov 20, 2026 · @Joerg · aktualisiert am 23. Nov 2026 auf den Stand der Anwendu
 
 Modul A ist die erste Bewegung der Reise: ein einziger, durchgehender Blick, der bei der Erde beginnt und sich Stufe um Stufe bis zum ganzen Universum weitet. Die Nutzer sollen spüren, dass jeder Schritt nach draussen alles Bisherige winzig macht, dass zwischen den Sternen fast nur Leere liegt und dass Galaxien im Vergleich dazu fast dicht beieinander stehen.
 
-- **Platz in der Reise:** Karte 1 von 6 im Tutorial durch die Module, mit kurzer Beschreibung, Bildern aus dem Modul und „Eintauchen“ (siehe Konzept „Die Reise“). Mit ihr beginnt die Reise.
+- **Platz in der Reise:** Karte 1 von 7 im Tutorial durch die Module, mit kurzer Beschreibung, Bildern aus dem Modul und „Eintauchen“ (siehe Konzept „Die Reise“). Mit ihr beginnt die Reise.
 - **Lernziel:** Nach dem Modul können Nutzer einen Satz wiedergeben wie: „Wäre die Milchstrasse so gross wie Europa, wäre unser ganzes Sonnensystem ein Kronkorken.“
 - **Gefühl am Ende:** Ehrfurcht vor der Grösse, und die kleine leuchtende Erde ist trotzdem nie verloren gegangen.
 - **Didaktischer Kern:** Massstabskette, nie mehr als ein Sprung auf einmal. Jede Stufe enthält die vorherige, nur kleiner.
@@ -281,7 +281,7 @@ Modul A braucht keinen Standort und keine persönlichen Daten. Der persönliche 
 
 Module A is the first movement of the journey: one single, continuous view that begins at the Earth and widens stage by stage to the whole universe. Users should feel that every step outwards makes everything before it tiny, that there is almost only emptiness between the stars, and that galaxies, by comparison, stand almost close together.
 
-- **Place in the journey:** card 1 of 6 in the tutorial through the modules, with a short description, pictures from the module and "Eintauchen" (see the concept "The journey"). The journey starts with it.
+- **Place in the journey:** card 1 of 7 in the tutorial through the modules, with a short description, pictures from the module and "Eintauchen" (see the concept "The journey"). The journey starts with it.
 - **Learning goal:** after the module, users can repeat a sentence like: "If the Milky Way were as large as Europe, our whole solar system would be a bottle cap."
 - **Feeling at the end:** awe at the size, and yet the small glowing Earth was never lost.
 - **Teaching core:** a chain of scale, never more than one jump at a time. Every stage contains the previous one, only smaller.

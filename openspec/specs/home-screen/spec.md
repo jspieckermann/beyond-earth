@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The home screen is the calm, night-sky start page for returning users of "Die Milchstrasse erleben". From here they freely explore the five experience modules, take the short tutorial "Die Reise" through them, see what the real sky offers tonight, and reach their saved personal moments.
+The home screen is the calm, night-sky start page for returning users of "Die Milchstrasse erleben". From here they freely explore the six experience modules, take the short tutorial "Die Reise" through them, see what the real sky offers tonight, and reach their saved personal moments.
 
 ## Requirements
 
@@ -60,7 +60,7 @@ The home screen SHALL offer a settings control in the top-right corner that is l
 - **THEN** the settings destination is shown
 
 ### Requirement: Exploration is shown by brightness only
-A module the user has explored in depth SHALL be shown as a brighter, larger star with a brighter label; a module not yet explored SHALL be shown fainter. The home screen SHALL NOT show points, percentages, badges or other scores. The explored state SHALL persist on the user's device across visits without an account. Explored states stored under earlier letters SHALL be carried over once to the same modules under the current letters (C "Das galaktische Jahr", D "Licht als Zeitmaschine", E "Das Unsichtbare"), and explored states of the removed modules "Die Sandkorn-Welt" and "Sterne zählen" SHALL be dropped.
+A module the user has explored in depth SHALL be shown as a brighter, larger star with a brighter label; a module not yet explored SHALL be shown fainter. The home screen SHALL NOT show points, percentages, badges or other scores. The explored state SHALL persist on the user's device across visits without an account. Explored states stored under earlier letters SHALL be carried over once to the same modules under the current letters (C "Das galaktische Jahr", D "Licht als Zeitmaschine", E "Das Unsichtbare"), and explored states of the removed modules "Die Sandkorn-Welt" and "Sterne zählen" SHALL be dropped. A letter F stored under earlier letters (when F was "Das Unsichtbare") SHALL never mark the new Modul F "Die Augen im All" as explored.
 
 #### Scenario: Explored module appears brighter
 - **WHEN** the user has explored "Reisen mit Lichtgeschwindigkeit" and returns to the home screen
@@ -78,6 +78,11 @@ A module the user has explored in depth SHALL be shown as a brighter, larger sta
 #### Scenario: Stored progress survives the removal of "Sterne zählen"
 - **WHEN** the device stored "Licht als Zeitmaschine", "Sterne zählen" and "Das Unsichtbare" as explored under the letters D, E and F
 - **THEN** "Licht als Zeitmaschine" and "Das Unsichtbare" are shown explored, and no other module is
+- **AND** "Die Augen im All" is not shown explored
+
+#### Scenario: New module starts unexplored
+- **WHEN** the device stored modules A to E as explored under the current letters and the home screen is displayed
+- **THEN** "Die Augen im All" is shown in the faint style
 
 #### Scenario: No scores
 - **WHEN** the home screen is displayed
@@ -88,12 +93,16 @@ A module the user has explored in depth SHALL be shown as a brighter, larger sta
 - **THEN** the home screen still renders, with all modules shown as not yet explored
 
 ### Requirement: Module preview
-Selecting a module star SHALL mark it as selected (a visible ring) and open a preview next to it showing its exploration status ("Schon vertieft" or "Noch nicht vertieft"), the full module title, one poetic line, and an "Eintauchen" button. The title and the poetic line SHALL always be shown in full: the preview SHALL be large enough for a two-line title and the whole line, SHALL grow with its text (for example with larger system text) instead of cutting it off, and long words SHALL break instead of running out of the preview. At most one module SHALL be selected at a time. The preview SHALL stay within the screen and SHALL NOT cover the selected star. On the phone layout the preview opens next to the selected star. On tablet and desktop layouts the preview SHALL always open at the same place in the empty sky below the band, SHALL be connected to the selected star by a thin decorative line, and SHALL NOT cover any module star. Activating "Eintauchen" SHALL open that module's destination.
+Selecting a module star SHALL mark it as selected (a visible ring) and open a preview next to it showing its exploration status ("Schon vertieft" or "Noch nicht vertieft"), the full module title, one poetic line, and an "Eintauchen" button. The poetic line of "Die Augen im All" SHALL be „Das All, so nah wie nie.“ ("Space, closer than ever."). The title and the poetic line SHALL always be shown in full: the preview SHALL be large enough for a two-line title and the whole line, SHALL grow with its text (for example with larger system text) instead of cutting it off, and long words SHALL break instead of running out of the preview. At most one module SHALL be selected at a time. The preview SHALL stay within the screen and SHALL NOT cover the selected star. On the phone layout the preview opens next to the selected star. On tablet and desktop layouts the preview SHALL always open at the same place in the empty sky below the band, SHALL be connected to the selected star by a thin decorative line, and SHALL NOT cover any module star. Activating "Eintauchen" SHALL open that module's destination.
 
 #### Scenario: Select a star
 - **WHEN** no star is selected and the user activates the "Das Unsichtbare" star
 - **THEN** the star is shown as selected
 - **AND** a preview shows "Noch nicht vertieft" or "Schon vertieft", "Das Unsichtbare", its poetic line „Was hinter dem Staub liegt.“ and an "Eintauchen" button
+
+#### Scenario: Preview of Modul F
+- **WHEN** the user activates the "Die Augen im All" star
+- **THEN** a preview shows "Die Augen im All", „Das All, so nah wie nie.“ and an "Eintauchen" button
 
 #### Scenario: Switch selection
 - **WHEN** "Licht als Zeitmaschine" is selected and the user activates the "Das Unsichtbare" star
@@ -109,17 +118,17 @@ Selecting a module star SHALL mark it as selected (a visible ring) and open a pr
 - **THEN** the "Das Unsichtbare" module is shown
 
 #### Scenario: Preview near the screen edge
-- **WHEN** the user selects the star nearest the top-right edge ("Das Unsichtbare") on a 320 px wide screen
+- **WHEN** the user selects the star nearest the top-right edge ("Die Augen im All") on a 320 px wide screen
 - **THEN** the preview is fully visible and does not overlap the selected star
 
 #### Scenario: Nothing cut off
-- **WHEN** the user selects any of the five module stars on a 320 × 640 or 390 × 844 phone, a 768 × 1024 or 834 × 1194 tablet, or a 1024 × 768 or 1440 × 900 screen
+- **WHEN** the user selects any of the six module stars on a 320 × 640 or 390 × 844 phone, a 768 × 1024 or 834 × 1194 tablet, or a 1024 × 768 or 1440 × 900 screen
 - **THEN** the status, the full title, the whole poetic line and "Eintauchen" are visible inside the preview
 
 #### Scenario: Preview on large screens
 - **WHEN** the user selects any module star on a 1440 × 900 desktop or an 834 × 1194 tablet
 - **THEN** the preview appears at the same place below the band, connected to the star by a line
-- **AND** it covers none of the five module stars, and every other star can still be selected directly
+- **AND** it covers none of the six module stars, and every other star can still be selected directly
 
 ### Requirement: Heute-Nacht card
 The home screen SHALL show a "Heute Nacht" card above the bottom actions. When a place is known, the card SHALL show, computed with the same rules as the Heute-Nacht page: the place name in the kicker („HEUTE NACHT · HAMBURG“), when it is dark enough tonight („ab 18:15 Uhr“, or that it does not get fully dark), the darkness level the user chose as a filled count on a five-point scale (with an accessible text equivalent such as "Dunkelheit 2 von 5"), a moon line, and the highlight of the night with its direction and the number of objects visible at the preselected moment („7 Dinge mit blossem Auge, zum Beispiel Saturn im Süden.“). The highlight SHALL be the Milky Way when it is visible at some moment tonight, otherwise the brightest planet visible at the preselected moment, otherwise the brightest planet visible at another moment, otherwise the first visible object other than the Moon. When the Milky Way is not visible tonight, the card SHALL name its next good night when there is one within 30 nights („Die Milchstrasse: wieder am Samstag.“). When no place is known, the card SHALL instead invite the user to choose a place ("Wo stehst du heute Nacht?") without requesting device location automatically. The card SHALL end with a visible prompt into the page: „Ort wählen ›“ without a place, „Was du heute siehst ›“ with one. Activating the card SHALL open the Heute-Nacht page.
@@ -145,6 +154,7 @@ The home screen SHALL show a "Heute Nacht" card above the bottom actions. When a
 #### Scenario: Open Heute Nacht
 - **WHEN** the user activates the card
 - **THEN** the Heute-Nacht page is shown
+
 ### Requirement: Journey entry
 The home screen SHALL offer a "Die Reise" action that leads to the first card of the tutorial "Die Reise" (see the the-journey capability). The action SHALL always carry this name and look like the other actions. The home screen SHALL stay the start page: the tutorial SHALL NOT open by itself, also not on the first visit.
 
@@ -169,7 +179,7 @@ The home screen SHALL show a "Meine Sterne" action with the number of saved mome
 - **THEN** "Meine Sterne" is not shown and "Die Reise" spans the action row
 
 ### Requirement: Placeholder destinations
-Until the linked features exist, every destination reachable from the home screen (Meine Sterne) SHALL show a calm placeholder page naming the destination and offering a way back to the home screen. A destination whose feature exists SHALL open that feature instead. All five modules (Modul A "Die Reise nach draussen", Modul B "Reisen mit Lichtgeschwindigkeit", Modul C "Das galaktische Jahr", Modul D "Licht als Zeitmaschine", Modul E "Das Unsichtbare") , "Heute Nacht" and the tutorial "Die Reise" SHALL open their experiences, and the settings control SHALL open the settings page with the switches for night mode and vibration. The addresses of the removed modules "Die Sandkorn-Welt" and "Sterne zählen" SHALL lead back to the home screen like any unknown module address.
+Until the linked features exist, every destination reachable from the home screen (Meine Sterne) SHALL show a calm placeholder page naming the destination and offering a way back to the home screen. A destination whose feature exists SHALL open that feature instead. All six modules (Modul A "Die Reise nach draussen", Modul B "Reisen mit Lichtgeschwindigkeit", Modul C "Das galaktische Jahr", Modul D "Licht als Zeitmaschine", Modul E "Das Unsichtbare", Modul F "Die Augen im All"), "Heute Nacht" and the tutorial "Die Reise" SHALL open their experiences, and the settings control SHALL open the settings page with the switches for night mode and vibration. The addresses of the removed modules "Die Sandkorn-Welt" and "Sterne zählen" SHALL lead back to the home screen like any unknown module address.
 
 #### Scenario: Visit a placeholder and return
 - **WHEN** the user opens the "Meine Sterne" destination
@@ -195,6 +205,10 @@ Until the linked features exist, every destination reachable from the home scree
 #### Scenario: The unseen is no longer a placeholder
 - **WHEN** the user activates "Eintauchen" for "Das Unsichtbare"
 - **THEN** the Modul E experience opens instead of a placeholder page
+
+#### Scenario: Eyes in space opens its gallery
+- **WHEN** the user activates "Eintauchen" for "Die Augen im All"
+- **THEN** the Modul F experience opens with its start at `/module/augen-im-all`
 
 #### Scenario: Heute Nacht is no longer a placeholder
 - **WHEN** the user activates the Heute-Nacht card
@@ -225,7 +239,7 @@ The home screen SHALL meet WCAG 2.1 AA and report zero automated accessibility (
 
 #### Scenario: Keyboard only
 - **WHEN** a keyboard-only user tabs through the home screen
-- **THEN** focus moves through settings, the five stars in the order along the band (A, B, C, D, E), the Heute-Nacht card and the bottom actions, each with a visible focus indicator
+- **THEN** focus moves through settings, the six stars in the order along the band (A, B, C, D, E, F), the Heute-Nacht card and the bottom actions, each with a visible focus indicator
 
 #### Scenario: Keyboard only in night mode
 - **WHEN** night mode is on and a keyboard-only user tabs through the home screen
@@ -260,12 +274,12 @@ The home screen SHALL work without an account or sign-in and SHALL NOT load reso
 - **WHEN** the home screen loads
 - **THEN** all requested resources come from the application's own origin
 
-### Requirement: Module stars along the band
-The home screen SHALL show the five experience modules as five selectable stars, spread evenly along the Milky Way band, from lower left to upper right: A "Die Reise nach draussen", B "Reisen mit Lichtgeschwindigkeit", C "Das galaktische Jahr", D "Licht als Zeitmaschine", E "Das Unsichtbare". Each star SHALL carry a short visible label and an accessible name equal to the module's full title. No module SHALL be locked. On tablet and desktop layouts the labels SHALL stay visible while their star is selected. A star and its visible label SHALL form one control: activating the label SHALL have exactly the same effect as activating the star, hovering the label SHALL indicate that it is clickable, and star and label together SHALL be a single keyboard stop whose focus indicator encloses both.
+### Requirement: Module stars in band order
+The home screen SHALL show the six experience modules as six selectable stars, spread evenly along the Milky Way band, from lower left to upper right: A "Die Reise nach draussen", B "Reisen mit Lichtgeschwindigkeit", C "Das galaktische Jahr", D "Licht als Zeitmaschine", E "Das Unsichtbare", F "Die Augen im All" (short label „Augen im All“, in English "Eyes in space" with the short label "Eyes in space"). Each star SHALL carry a short visible label and an accessible name equal to the module's full title. No module SHALL be locked. On tablet and desktop layouts the labels SHALL stay visible while their star is selected. A star and its visible label SHALL form one control: activating the label SHALL have exactly the same effect as activating the star, hovering the label SHALL indicate that it is clickable, and star and label together SHALL be a single keyboard stop whose focus indicator encloses both.
 
-#### Scenario: All five modules present
+#### Scenario: All modules present
 - **WHEN** the home screen is displayed
-- **THEN** five module stars are shown in the order A, B, C, D, E along the band
+- **THEN** six module stars are shown in the order A, B, C, D, E, F along the band, with "Die Augen im All" last
 - **AND** each star has a visible short label and an accessible name with the full module title
 - **AND** no star for "Sterne zählen" or "Die Sandkorn-Welt" is shown
 

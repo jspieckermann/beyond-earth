@@ -33,7 +33,7 @@ test.describe('home screen quality', () => {
     await page.goto('/');
     await page.locator('button.star').first().waitFor();
     const order: string[] = [];
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < 10; i++) {
       await page.keyboard.press('Tab');
       order.push(
         await page.evaluate(() => {
@@ -49,6 +49,7 @@ test.describe('home screen quality', () => {
       'Das galaktische Jahr',
       'Licht als Zeitmaschine',
       'Das Unsichtbare',
+      'Die Augen im All',
       'Heute Nacht Wo stehst du',
       'Die Reise',
       'Meine Sterne 2 gespeicher',

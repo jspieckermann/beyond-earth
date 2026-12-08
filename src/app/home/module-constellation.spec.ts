@@ -27,14 +27,14 @@ describe('ModuleConstellation', () => {
     localStorage.clear();
   });
 
-  it('renders five stars in journey order with full-title accessible names and short labels', async () => {
+  it('renders six stars in journey order with full-title accessible names and short labels', async () => {
     await render();
     const buttons = [...el.querySelectorAll('button.star')];
-    expect(buttons.map((b) => b.getAttribute('data-module'))).toEqual(['A', 'B', 'C', 'D', 'E']);
+    expect(buttons.map((b) => b.getAttribute('data-module'))).toEqual(['A', 'B', 'C', 'D', 'E', 'F']);
     expect(star('B')?.getAttribute('aria-label')).toBe('Reisen mit Lichtgeschwindigkeit');
     const labels = [...el.querySelectorAll('.label')].map((l) => l.textContent?.trim());
     expect(labels).toContain('Lichtgeschwindigkeit');
-    expect(labels).toHaveLength(5);
+    expect(labels).toHaveLength(6);
   });
 
   describe('clickable labels', () => {
@@ -42,7 +42,7 @@ describe('ModuleConstellation', () => {
 
     it('puts each label inside its star control, keeping one control per module', async () => {
       await render();
-      expect(el.querySelectorAll('button.star')).toHaveLength(5);
+      expect(el.querySelectorAll('button.star')).toHaveLength(6);
       expect(label('B')?.textContent?.trim()).toBe('Lichtgeschwindigkeit');
       expect(star('B')?.getAttribute('aria-label')).toBe('Reisen mit Lichtgeschwindigkeit');
     });
@@ -68,10 +68,10 @@ describe('ModuleConstellation', () => {
 
     it('anchors left-side labels from the right so the star stays in place', async () => {
       await render();
-      expect(star('E')?.classList).toContain('left');
-      // E (Das Unsichtbare) sits at x = 339 of 390: anchored 100 % − 86.92 % from the right.
-      expect(parseFloat((star('E')?.style.right ?? '').replace('calc(', ''))).toBeCloseTo(100 - (339 / 390) * 100, 2);
-      expect(star('E')?.style.left).toBe('');
+      expect(star('F')?.classList).toContain('left');
+      // F (Die Augen im All) sits at x = 339 of 390: anchored 100 % − 86.92 % from the right.
+      expect(parseFloat((star('F')?.style.right ?? '').replace('calc(', ''))).toBeCloseTo(100 - (339 / 390) * 100, 2);
+      expect(star('F')?.style.left).toBe('');
       expect(parseFloat(star('A')?.style.left ?? '')).toBeCloseTo((43 / 390) * 100, 2);
     });
 
@@ -160,8 +160,8 @@ describe('ModuleConstellation', () => {
       expect(el.querySelectorAll('.band .layer')).toHaveLength(4);
       expect(el.querySelectorAll('.cloud circle').length).toBeGreaterThan(100);
       expect(parseFloat(star('A')?.style.left ?? '')).toBeCloseTo(4, 6);
-      expect(parseFloat(star('E')?.style.top ?? '')).toBeCloseTo(30.3, 6);
-      expect(parseFloat(star('C')?.style.top ?? '')).toBeCloseTo(62.2, 6);
+      expect(parseFloat(star('F')?.style.top ?? '')).toBeCloseTo(30.3, 6);
+      expect(parseFloat(star('C')?.style.top ?? '')).toBeCloseTo(65.3, 6);
     });
 
     it('keeps the label of the selected star visible', async () => {
@@ -178,13 +178,14 @@ describe('ModuleConstellation', () => {
       const preview = el.querySelector<HTMLElement>('app-module-preview');
       expect(preview?.classList).toContain('wide');
       expect(preview?.style.left).toBe('570px');
-      expect(preview?.style.top).toBe('589.5px');
+      expect(preview?.style.top).toBe('607.5px');
       const line = el.querySelector('.connector line');
       expect(line?.getAttribute('x2')).toBe('570');
 
-      await click('E');
+      // F lies right of the preview spot, so the line meets the preview at the middle of its top edge.
+      await click('F');
       expect(el.querySelector<HTMLElement>('app-module-preview')?.style.left).toBe('570px');
-      expect(el.querySelector('.connector line')?.getAttribute('y2')).toBe('589.5');
+      expect(el.querySelector('.connector line')?.getAttribute('y2')).toBe('607.5');
     });
 
     it('shows no connector without a selection', async () => {

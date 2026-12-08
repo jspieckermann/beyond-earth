@@ -55,13 +55,14 @@ export class TheJourneyPage {
   protected readonly index = computed(() => Math.max(cardIndex(this.card()), 0));
   protected readonly current = computed<JourneyCard>(() => CARDS[this.index()]);
   protected readonly number = computed(() => this.index() + 1);
+  protected readonly total = CARDS.length;
   protected readonly previous = computed(() => (this.index() > 0 ? cardLink(CARDS[this.index() - 1]) : null));
   protected readonly next = computed(() => (this.index() < CARDS.length - 1 ? cardLink(CARDS[this.index() + 1]) : null));
 
   /** The title of each card, for the dots and the announcement. */
   protected readonly titles = computed(() => CARDS.map((c) => this.titleOf(c)));
   protected readonly dots = computed(() =>
-    CARDS.map((c, i) => ({ link: cardLink(c), label: this.t().card(i + 1, this.titles()[i]), current: i === this.index() })),
+    CARDS.map((c, i) => ({ link: cardLink(c), label: this.t().card(i + 1, CARDS.length, this.titles()[i]), current: i === this.index() })),
   );
 
   /** The module of a module card, with its title, line and whether it counts as explored. */
@@ -96,7 +97,7 @@ export class TheJourneyPage {
 
   /** Which way the new card slides in. */
   protected readonly direction = signal<'forward' | 'back'>('forward');
-  /** „Karte 3 von 6: …“, written once per card change (not on the first load). */
+  /** „Karte 3 von 7: …“, written once per card change (not on the first load). */
   protected readonly announcement = signal('');
 
   private lastIndex = -1;
@@ -132,7 +133,7 @@ export class TheJourneyPage {
     if (first) {
       return;
     }
-    this.announcement.set(this.t().card(index + 1, this.titles()[index]));
+    this.announcement.set(this.t().card(index + 1, CARDS.length, this.titles()[index]));
     afterNextRender(() => this.heading()?.nativeElement.focus(), { injector: this.injector });
   }
 

@@ -71,6 +71,22 @@
     "width": 480,
     "height": 1039
   },
+  "de/f-klippen-desktop.webp": {
+    "width": 1280,
+    "height": 800
+  },
+  "de/f-klippen-phone.webp": {
+    "width": 480,
+    "height": 1039
+  },
+  "de/f-start-desktop.webp": {
+    "width": 1280,
+    "height": 800
+  },
+  "de/f-start-phone.webp": {
+    "width": 480,
+    "height": 1039
+  },
   "de/heute-nacht-desktop.webp": {
     "width": 1280,
     "height": 800
@@ -148,6 +164,22 @@
     "height": 800
   },
   "en/e-sichtbar-phone.webp": {
+    "width": 480,
+    "height": 1039
+  },
+  "en/f-klippen-desktop.webp": {
+    "width": 1280,
+    "height": 800
+  },
+  "en/f-klippen-phone.webp": {
+    "width": 480,
+    "height": 1039
+  },
+  "en/f-start-desktop.webp": {
+    "width": 1280,
+    "height": 800
+  },
+  "en/f-start-phone.webp": {
     "width": 480,
     "height": 1039
   },

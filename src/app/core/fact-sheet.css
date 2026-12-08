@@ -20,7 +20,7 @@
   background: color-mix(in srgb, var(--color-night-800) 86%, transparent);
   backdrop-filter: blur(20px);
   border: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
-  max-height: 70vh;
+  max-height: var(--fact-sheet-max-height, 70vh);
   overflow: auto;
 }
 

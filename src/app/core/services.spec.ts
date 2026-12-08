@@ -12,9 +12,9 @@ function blockedStorage(): Storage {
 }
 
 describe('isModuleId', () => {
-  it('accepts the five module letters only', () => {
-    expect(['A', 'B', 'C', 'D', 'E'].every(isModuleId)).toBe(true);
-    expect(isModuleId('F')).toBe(false);
+  it('accepts the six module letters only', () => {
+    expect(['A', 'B', 'C', 'D', 'E', 'F'].every(isModuleId)).toBe(true);
+    expect(isModuleId('G')).toBe(false);
     expect(isModuleId(1)).toBe(false);
   });
 });
@@ -41,7 +41,7 @@ describe('ExplorationProgress', () => {
   });
 
   it('ignores unknown or malformed stored values', () => {
-    localStorage.setItem('be.explored.v4', '["B","X","F",3]');
+    localStorage.setItem('be.explored.v4', '["B","X","G",3]');
     expect([...TestBed.inject(ExplorationProgress).exploredIds()]).toEqual(['B']);
     TestBed.resetTestingModule();
     localStorage.setItem('be.explored.v4', '{"B":true}');
@@ -55,6 +55,24 @@ describe('ExplorationProgress', () => {
     expect([...progress.exploredIds()].sort()).toEqual(['D', 'E']);
     expect(localStorage.getItem('be.explored.v3')).toBeNull();
     expect(stored()).toEqual(['D', 'E']);
+  });
+
+  it('never marks "Die Augen im All" explored from an F stored under the v3 letters', () => {
+    localStorage.setItem('be.explored.v3', '["F"]');
+    const progress = TestBed.inject(ExplorationProgress);
+    expect(progress.isExplored('E')).toBe(true);
+    expect(progress.isExplored('F')).toBe(false);
+  });
+
+  it('leaves "Die Augen im All" unexplored when A to E are stored under the current letters', () => {
+    localStorage.setItem('be.explored.v4', '["A","B","C","D","E"]');
+    expect(TestBed.inject(ExplorationProgress).isExplored('F')).toBe(false);
+  });
+
+  it('keeps "Die Augen im All" explored once it is stored under the current letters', () => {
+    TestBed.inject(ExplorationProgress).markExplored('F');
+    TestBed.resetTestingModule();
+    expect(TestBed.inject(ExplorationProgress).isExplored('F')).toBe(true);
   });
 
   it('moves "Das galaktische Jahr" to C and "Licht als Zeitmaschine" to D from v2, dropping "Sterne zählen"', () => {

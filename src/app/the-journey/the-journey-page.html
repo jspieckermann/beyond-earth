@@ -22,7 +22,7 @@
           @case ('module') {
             @if (module(); as m) {
               <p class="kicker">
-                {{ t().moduleLabel(m.id, number()) }}
+                {{ t().moduleLabel(m.id, number(), total) }}
                 @if (m.explored) {
                   <span class="explored">{{ t().explored }}</span>
                 }
@@ -34,7 +34,7 @@
             }
           }
           @case ('closing') {
-            <p class="kicker">{{ t().closingLabel(number()) }}</p>
+            <p class="kicker">{{ t().closingLabel(number(), total) }}</p>
             <h1 #heading tabindex="-1">{{ t().closing.title }}</h1>
             <p class="line">{{ t().closing.line }}</p>
             <p class="text">{{ t().closing.text }}</p>

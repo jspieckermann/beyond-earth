@@ -1,0 +1,166 @@
+{
+  "$comment": "Sources of the pictures of Modul F, read by scripts/build-eyes-assets.mjs. Checked on 6 Dec 2026, see openspec/changes/add-eyes-in-space/credits-review.md. Crops are fractions of the original (left, top, width, height).",
+  "widths": [
+    640,
+    1280,
+    1920,
+    2560
+  ],
+  "panoramaWidth": 5120,
+  "pictures": {
+    "hubble-teleskop": {
+      "telescope": "hubble",
+      "page": "https://images.nasa.gov/details/sts061-57-021",
+      "url": "https://images-assets.nasa.gov/image/sts061-57-021/sts061-57-021~orig.jpg"
+    },
+    "hubble-pferdekopfnebel": {
+      "telescope": "hubble",
+      "page": "https://esahubble.org/images/heic1307a/",
+      "url": "https://cdn.esahubble.org/archives/images/large/heic1307a.jpg"
+    },
+    "hubble-katzenaugennebel": {
+      "telescope": "hubble",
+      "page": "https://esahubble.org/images/heic0414a/",
+      "url": "https://cdn.esahubble.org/archives/images/large/heic0414a.jpg"
+    },
+    "hubble-krebsnebel": {
+      "telescope": "hubble",
+      "page": "https://esahubble.org/images/heic0515a/",
+      "url": "https://cdn.esahubble.org/archives/images/large/heic0515a.jpg"
+    },
+    "hubble-saeulen-der-schoepfung": {
+      "telescope": "hubble",
+      "page": "https://esahubble.org/images/heic1501a/",
+      "url": "https://cdn.esahubble.org/archives/images/large/heic1501a.jpg"
+    },
+    "hubble-mystic-mountain": {
+      "telescope": "hubble",
+      "page": "https://esahubble.org/images/heic1007a/",
+      "url": "https://cdn.esahubble.org/archives/images/large/heic1007a.jpg"
+    },
+    "hubble-v838-monocerotis": {
+      "telescope": "hubble",
+      "page": "https://esahubble.org/images/heic0405a/",
+      "url": "https://cdn.esahubble.org/archives/images/large/heic0405a.jpg"
+    },
+    "hubble-whirlpool-galaxie": {
+      "telescope": "hubble",
+      "page": "https://esahubble.org/images/heic0506a/",
+      "url": "https://cdn.esahubble.org/archives/images/large/heic0506a.jpg"
+    },
+    "hubble-antennengalaxien": {
+      "telescope": "hubble",
+      "page": "https://esahubble.org/images/heic0615a/",
+      "url": "https://cdn.esahubble.org/archives/images/large/heic0615a.jpg"
+    },
+    "hubble-ultra-deep-field": {
+      "telescope": "hubble",
+      "page": "https://esahubble.org/images/heic0406a/",
+      "url": "https://cdn.esahubble.org/archives/images/large/heic0406a.jpg"
+    },
+    "webb-teleskop": {
+      "telescope": "webb",
+      "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000079",
+      "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000079/GSFC_20171208_Archive_e000079~orig.jpg"
+    },
+    "webb-jupiter": {
+      "telescope": "webb",
+      "page": "https://esawebb.org/images/jupiter-auroras2/",
+      "url": "https://cdn.esawebb.org/archives/images/large/jupiter-auroras2.jpg"
+    },
+    "webb-rho-ophiuchi": {
+      "telescope": "webb",
+      "page": "https://esawebb.org/images/weic2316a/",
+      "url": "https://cdn.esawebb.org/archives/images/large/weic2316a.jpg"
+    },
+    "webb-suedlicher-ringnebel": {
+      "telescope": "webb",
+      "page": "https://esawebb.org/images/weic2207b/",
+      "url": "https://cdn.esawebb.org/archives/images/large/weic2207b.jpg"
+    },
+    "webb-saeulen-der-schoepfung": {
+      "telescope": "webb",
+      "page": "https://esawebb.org/images/weic2216b/",
+      "url": "https://cdn.esawebb.org/archives/images/large/weic2216b.jpg",
+      "crop": {
+        "left": 0,
+        "top": 0.13,
+        "width": 1,
+        "height": 0.72
+      }
+    },
+    "webb-krebsnebel": {
+      "telescope": "webb",
+      "page": "https://esawebb.org/images/weic2326a/",
+      "url": "https://cdn.esawebb.org/archives/images/large/weic2326a.jpg"
+    },
+    "webb-kosmische-klippen": {
+      "telescope": "webb",
+      "page": "https://esawebb.org/images/weic2205a/",
+      "url": "https://cdn.esawebb.org/archives/images/large/weic2205a.jpg"
+    },
+    "webb-cassiopeia-a": {
+      "telescope": "webb",
+      "page": "https://esawebb.org/images/weic2330a/",
+      "url": "https://cdn.esawebb.org/archives/images/large/weic2330a.jpg"
+    },
+    "webb-stephans-quintett": {
+      "telescope": "webb",
+      "page": "https://esawebb.org/images/weic2208a/",
+      "url": "https://cdn.esawebb.org/archives/images/large/weic2208a.jpg"
+    },
+    "webb-erstes-tiefes-feld": {
+      "telescope": "webb",
+      "page": "https://esawebb.org/images/weic2209a/",
+      "url": "https://cdn.esawebb.org/archives/images/large/weic2209a.jpg"
+    },
+    "hubble-blasennebel": {
+      "telescope": "hubble",
+      "page": "https://esahubble.org/images/heic1608a/",
+      "url": "https://cdn.esahubble.org/archives/images/large/heic1608a.jpg"
+    },
+    "webb-wagenradgalaxie": {
+      "telescope": "webb",
+      "page": "https://esawebb.org/images/weic2211a/",
+      "url": "https://cdn.esawebb.org/archives/images/large/weic2211a.jpg"
+    }
+  },
+  "pairs": {
+    "saeulen-der-schoepfung": {
+      "hubble": {
+        "page": "https://esawebb.org/images/weic2216f/",
+        "url": "https://cdn.esawebb.org/archives/images/large/weic2216f.jpg"
+      },
+      "webb": {
+        "page": "https://esawebb.org/images/weic2216e/",
+        "url": "https://cdn.esawebb.org/archives/images/large/weic2216e.jpg",
+        "blackout": [
+          [[0.5071, 0], [1, 0], [1, 0.6153]],
+          [[0, 0.828], [0, 1], [0.1378, 1]]
+        ]
+      },
+      "transform": {
+        "rotation": 0,
+        "scale": 1,
+        "dx": 0,
+        "dy": 0
+      }
+    },
+    "krebsnebel": {
+      "hubble": {
+        "page": "https://esawebb.org/images/weic2326d/",
+        "url": "https://cdn.esawebb.org/archives/images/large/weic2326d.jpg"
+      },
+      "webb": {
+        "page": "https://esawebb.org/images/weic2326e/",
+        "url": "https://cdn.esawebb.org/archives/images/large/weic2326e.jpg"
+      },
+      "transform": {
+        "rotation": 0,
+        "scale": 1,
+        "dx": 0,
+        "dy": 0
+      }
+    }
+  }
+}

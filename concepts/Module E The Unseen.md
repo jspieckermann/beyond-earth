@@ -8,8 +8,8 @@ Dec 1, 2026 · @Joerg · Verfeinerung von Modul E aus „Concept Experience the 
 
 Modul A zeigt, wie gross die Milchstrasse ist, Modul B, wie weit der Weg dorthin wäre. Modul E zeigt, wie wenig davon wir sehen. Staub verdeckt das Zentrum, und unser Auge kennt nur einen schmalen Ausschnitt des Lichts. Mit anderen Augen verwandelt sich das vertraute Band in etwas völlig anderes.
 
-- **Platz in der Reise:** Karte 5 von 6 im Tutorial durch die Module, mit kurzer Beschreibung, Bildern aus dem Modul und „Eintauchen“ (siehe Konzept „Die Reise“).
-- **Platz auf dem Startbildschirm:** der fünfte und letzte Stern am Band, nach „Zeitmaschine“. Seine Zeile in der Vorschau lautet: *„Was hinter dem Staub liegt.“*
+- **Platz in der Reise:** Karte 5 von 7 im Tutorial durch die Module, mit kurzer Beschreibung, Bildern aus dem Modul und „Eintauchen“ (siehe Konzept „Die Reise“).
+- **Platz auf dem Startbildschirm:** der fünfte Stern am Band, nach „Zeitmaschine“. Seine Zeile in der Vorschau lautet: *„Was hinter dem Staub liegt.“*
 - **Einstiege aus anderen Modulen:** aus Modul A, Stufe „Die ganze Milchstrasse“, über „Was verbirgt der Staub?“ (öffnet den Abschnitt „Ein Band, viele Lichter“). Von hier führen keine Links in andere Module.
 - **Lernziel:** Nach dem Modul können Nutzer einen Satz wiedergeben wie: „Mein Auge sieht nur einen kleinen Teil des Lichts. Im Infrarot sieht man durch den Staub bis ins Zentrum.“
 - **Gefühl am Ende:** Demut vor dem eigenen Sehen. Der Himmel, den wir kennen, ist nur eine von vielen Ansichten.
@@ -135,8 +135,8 @@ Modul E bietet nichts zum Teilen an. Die frühere Bildkarte *„Was mein Auge ni
 
 Module A shows how large the Milky Way is, Module B how long the way there would be. Module E shows how little of it we see. Dust hides the centre, and our eye knows only a narrow slice of the light. With other eyes the familiar band turns into something completely different.
 
-- **Place in the journey:** card 5 of 6 in the tutorial through the modules, with a short description, pictures from the module and "Eintauchen" (see the concept "The journey").
-- **Place on the home screen:** the fifth and last star along the band, after "Time machine". Its line in the preview reads: *"What lies behind the dust."*
+- **Place in the journey:** card 5 of 7 in the tutorial through the modules, with a short description, pictures from the module and "Eintauchen" (see the concept "The journey").
+- **Place on the home screen:** the fifth star along the band, after "Time machine". Its line in the preview reads: *"What lies behind the dust."*
 - **Entries from other modules:** from Module A, stage "The whole Milky Way", via "What does the dust hide?" (opens the section "One band, many lights"). No links lead from here to other modules.
 - **Learning goal:** after the module, users can repeat a sentence like: "My eye sees only a small part of the light. In infrared you can see through the dust to the centre."
 - **Feeling at the end:** humility about our own seeing. The sky we know is only one of many views.

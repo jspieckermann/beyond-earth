@@ -15,7 +15,7 @@ Die Reise zeigt in wenigen Minuten, was die Anwendung bietet. Sie stellt jedes M
 
 ## Aufbau: eine Karte pro Modul
 
-Die Reise ist eine Folge von sechs Karten, eine nach der anderen. Jede Karte füllt den Bildschirm. Sie beginnt direkt mit Modul A; eine Willkommenskarte davor gibt es nicht (entschieden am 2. Dez 2026).
+Die Reise ist eine Folge von sieben Karten, eine nach der anderen. Jede Karte füllt den Bildschirm. Sie beginnt direkt mit Modul A; eine Willkommenskarte davor gibt es nicht (entschieden am 2. Dez 2026).
 
 | Nr. | Karte | Inhalt |
 | --- | --- | --- |
@@ -24,13 +24,14 @@ Die Reise ist eine Folge von sechs Karten, eine nach der anderen. Jede Karte fü
 | 3 | Modul C: Das galaktische Jahr | Beschreibung und Bilder des Moduls |
 | 4 | Modul D: Licht als Zeitmaschine | Beschreibung und Bilder des Moduls |
 | 5 | Modul E: Das Unsichtbare | Beschreibung und Bilder des Moduls |
-| 6 | Und jetzt: raus | Hinweis auf „Heute Nacht“ und den Weg zurück zum Startbildschirm |
+| 6 | Modul F: Die Augen im All | Beschreibung und Bilder des Moduls |
+| 7 | Und jetzt: raus | Hinweis auf „Heute Nacht“ und den Weg zurück zum Startbildschirm |
 
-Die Reihenfolge der Module folgt dem Band auf dem Startbildschirm, A bis E.
+Die Reihenfolge der Module folgt dem Band auf dem Startbildschirm, A bis F.
 
 ## Eine Modulkarte
 
-- **Name des Moduls** als Überschrift, darüber klein *„1 von 6“*.
+- **Name des Moduls** als Überschrift, darüber klein *„1 von 7“*.
 - **Die Zeile des Moduls** aus dem Startbildschirm, etwa *„Was hinter dem Staub liegt.“*
 - **Beschreibung:** zwei bis drei kurze Sätze, was man im Modul tut, nicht was man lernt. Beispiel Modul B: *„Such dir ein Ziel und ein Tempo. Dann siehst du, wie lange die Reise dauert und wer ankommt: du, deine Urenkel oder niemand, den du je kennen wirst.“*
 - **Bilder:** ein bis drei Bilder aus dem Modul selbst (siehe Bilder). Immer ein Bild zur Zeit, zentriert: auf dem Handy unter dem Text, etwa 40 % der Bildschirmhöhe hoch, auf breiten Bildschirmen rechts neben dem Text. Hat eine Karte mehrere Bilder, blättert man mit Pfeilen oder durch Wischen über dem Bild durch (Karussell); nach dem letzten Bild wechselt das Wischen die Karte.
@@ -54,6 +55,7 @@ Die Bilder zeigen das echte Modul, so wie es aussieht, wenn man es benutzt: Bild
 | C | die Milchstrasse von oben mit der Bahn der Sonne und einer Erdkugel aus der Vergangenheit |
 | D | der Geburtsstern in seinem Sternbild, ein Ausschnitt der Lichtleiste |
 | E | dasselbe Band im sichtbaren Licht und im nahen Infrarot |
+| F | Hubble und Webb zusammen auf der ersten Seite, die Kosmischen Klippen aus der Galerie mit ihrem Text |
 
 - **Alternativtexte** in beiden Sprachen, die sagen, was das Bild aus dem Modul zeigt.
 - **Nachtmodus:** Die Bilder werden wie alle Bilder rot getönt und gedimmt.
@@ -61,13 +63,13 @@ Die Bilder zeigen das echte Modul, so wie es aussieht, wenn man es benutzt: Bild
 ## Führung
 
 - **Nichts geht von selbst weiter.** Kein Zeitgeber, kein automatisches Blättern.
-- **Fortschritt:** sechs kleine Punkte zeigen, wo man ist. Ein Tipp auf einen Punkt springt zu dieser Karte.
+- **Fortschritt:** sieben kleine Punkte zeigen, wo man ist. Ein Tipp auf einen Punkt springt zu dieser Karte.
 - **Verlassen:** „Zurück zum Himmel“ oben links führt jederzeit auf den Startbildschirm. Die Reise merkt sich nichts; sie beginnt immer bei der ersten Karte.
 - **Startbildschirm:** Die Aktion heisst immer „Die Reise“. Sie wird nicht hervorgehoben und öffnet sich nicht von selbst.
 
 ## Barrierefreiheit
 
-- Jede Karte hat eine Überschrift; beim Wechsel springt der Fokus dorthin. Screenreader hören *„Karte 2 von 6: Reisen mit Lichtgeschwindigkeit“*.
+- Jede Karte hat eine Überschrift; beim Wechsel springt der Fokus dorthin. Screenreader hören *„Karte 2 von 7: Reisen mit Lichtgeschwindigkeit“*.
 - „Weiter“, „Zurück“ und „Eintauchen“ sind echte Knöpfe bzw. Links, mindestens 44 × 44 Pixel. Wischen ist nur eine zusätzliche Möglichkeit.
 - Die Pfeiltasten links und rechts blättern, wenn kein Eingabefeld den Fokus hat.
 - Reduzierte Bewegung: Die Karten wechseln ohne Schieben oder Überblenden.
@@ -110,7 +112,7 @@ In a few minutes, the journey shows what the application offers. It introduces e
 
 ## Structure: one card per module
 
-The journey is a sequence of six cards, one after the other. Each card fills the screen. It starts directly with Module A; there is no welcome card before it (decided on 2 Dec 2026).
+The journey is a sequence of seven cards, one after the other. Each card fills the screen. It starts directly with Module A; there is no welcome card before it (decided on 2 Dec 2026).
 
 | No. | Card | Content |
 | --- | --- | --- |
@@ -119,13 +121,14 @@ The journey is a sequence of six cards, one after the other. Each card fills the
 | 3 | Module C: The galactic year | description and pictures of the module |
 | 4 | Module D: Light as a time machine | description and pictures of the module |
 | 5 | Module E: The unseen | description and pictures of the module |
-| 6 | And now: outside | a pointer to "Tonight" and the way back to the home screen |
+| 6 | Module F: Eyes in space | description and pictures of the module |
+| 7 | And now: outside | a pointer to "Tonight" and the way back to the home screen |
 
-The order of the modules follows the band on the home screen, A to E.
+The order of the modules follows the band on the home screen, A to F.
 
 ## A module card
 
-- **The module's name** as heading, above it in small type *"1 of 6"*.
+- **The module's name** as heading, above it in small type *"1 of 7"*.
 - **The module's line** from the home screen, for example *"What lies behind the dust."*
 - **Description:** two or three short sentences on what one does in the module, not what one learns. Example for Module B: *"Choose a destination and a speed. Then you see how long the journey takes and who arrives: you, your great-grandchildren or no one you will ever know."*
 - **Pictures:** one to three pictures from the module itself (see Pictures). Always one picture at a time, centred: on phones below the text, about 40 % of the screen height, on wide screens right of the text. Where a card has several pictures, arrows or a swipe on the picture step through them (a carousel); after the last picture the swipe turns the card.
@@ -149,6 +152,7 @@ The pictures show the real module as it looks when used: screenshots of the appl
 | C | the Milky Way from above with the Sun's orbit and an Earth globe from the past |
 | D | the birth star in its constellation, a part of the light ladder |
 | E | the same band in visible light and in near infrared |
+| F | Hubble and Webb together on the first page, the Cosmic Cliffs from the gallery with their text |
 
 - **Alternative texts** in both languages, saying what the picture shows from the module.
 - **Night mode:** like all pictures, the pictures are tinted red and dimmed.
@@ -156,13 +160,13 @@ The pictures show the real module as it looks when used: screenshots of the appl
 ## Guidance
 
 - **Nothing moves on by itself.** No timer, no automatic paging.
-- **Progress:** six small dots show where you are. Tapping a dot jumps to that card.
+- **Progress:** seven small dots show where you are. Tapping a dot jumps to that card.
 - **Leaving:** "Back to the sky" at the top left leads to the home screen at any time. The journey remembers nothing; it always starts at the first card.
 - **Home screen:** the action is always called "Die Reise". It is not highlighted and does not open by itself.
 
 ## Accessibility
 
-- Every card has a heading; on changing cards, focus moves to it. Screen readers hear *"Card 2 of 6: Travelling at the speed of light"*.
+- Every card has a heading; on changing cards, focus moves to it. Screen readers hear *"Card 2 of 7: Travelling at the speed of light"*.
 - "Continue", "Back" and "Eintauchen" are real buttons or links, at least 44 × 44 pixels. Swiping is only an additional way.
 - The left and right arrow keys page through the cards when no input field has focus.
 - Reduced motion: the cards change without sliding or fading.

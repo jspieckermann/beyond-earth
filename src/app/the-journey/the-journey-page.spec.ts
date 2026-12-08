@@ -73,7 +73,7 @@ describe('TheJourneyPage', { timeout: 30_000 }, () => {
   it('starts with the card of Modul A at /reise', async () => {
     await open('/reise');
     expect(TestBed.inject(Title).getTitle()).toBe('Die Reise · Beyond Earth');
-    expect(el().querySelector('.kicker')?.textContent?.trim()).toBe('Modul A · 1 von 6');
+    expect(el().querySelector('.kicker')?.textContent?.trim()).toBe('Modul A · 1 von 7');
     expect(h1()?.textContent).toBe('Die Reise nach draussen');
     expect(link('Eintauchen')?.getAttribute('href')).toBe('/module/reise-nach-draussen');
     expect(link('Weiter')?.getAttribute('href')).toBe('/reise/lichtgeschwindigkeit');
@@ -84,7 +84,7 @@ describe('TheJourneyPage', { timeout: 30_000 }, () => {
 
   it('shows a module card with label, title, line, description, picture and „Eintauchen“', async () => {
     await open('/reise/lichtgeschwindigkeit');
-    expect(el().querySelector('.kicker')?.textContent?.trim()).toBe('Modul B · 2 von 6');
+    expect(el().querySelector('.kicker')?.textContent?.trim()).toBe('Modul B · 2 von 7');
     expect(h1()?.textContent).toBe('Reisen mit Lichtgeschwindigkeit');
     expect(el().querySelector('.line')?.textContent).toBe('„Acht Minuten bis zur Sonne. Dann weiter.“');
     expect(text()).toContain('Such dir ein Ziel und ein Tempo.');
@@ -115,6 +115,23 @@ describe('TheJourneyPage', { timeout: 30_000 }, () => {
     expect(link('Weiter')).toBeUndefined();
   });
 
+  it('shows card 6 for Modul F, diving into the start with both telescopes', async () => {
+    await open('/reise/augen-im-all');
+    expect(el().querySelector('.kicker')?.textContent?.trim()).toBe('Modul F · 6 von 7');
+    expect(h1()?.textContent).toBe('Die Augen im All');
+    expect(text()).toContain('Blättere durch die schönsten Bilder von Hubble und Webb');
+    expect(link('Eintauchen')?.getAttribute('href')).toBe('/module/augen-im-all');
+    expect(link('Weiter')?.getAttribute('href')).toBe('/reise/heute-nacht');
+    expect(imgs().map((img) => img.getAttribute('alt'))[0]).toContain('Hubble');
+  });
+
+  it('announces card 2 of 7 after turning from card 1', async () => {
+    await open('/reise');
+    el().querySelector('h1')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await settle();
+    expect(live()).toBe('Karte 2 von 7: Reisen mit Lichtgeschwindigkeit');
+  });
+
   it('sends an unknown card to card 1', async () => {
     await open('/reise/irgendwas');
     expect(url()).toBe('/reise');
@@ -123,9 +140,9 @@ describe('TheJourneyPage', { timeout: 30_000 }, () => {
   it('marks the current dot and jumps with a dot', async () => {
     await open('/reise/galaktisches-jahr');
     const dots = [...el().querySelectorAll('.dots a')];
-    expect(dots).toHaveLength(6);
+    expect(dots).toHaveLength(7);
     expect(dots[2].getAttribute('aria-current')).toBe('step');
-    expect(dots[4].getAttribute('aria-label')).toBe('Karte 5 von 6: Das Unsichtbare');
+    expect(dots[4].getAttribute('aria-label')).toBe('Karte 5 von 7: Das Unsichtbare');
     expect(dots[4].getAttribute('href')).toBe('/reise/das-unsichtbare');
     expect(dots[0].getAttribute('href')).toBe('/reise');
   });
@@ -136,7 +153,7 @@ describe('TheJourneyPage', { timeout: 30_000 }, () => {
     await settle();
     expect(url()).toBe('/reise/galaktisches-jahr');
     expect(document.activeElement?.textContent).toBe('Das galaktische Jahr');
-    expect(live()).toBe('Karte 3 von 6: Das galaktische Jahr');
+    expect(live()).toBe('Karte 3 von 7: Das galaktische Jahr');
     expect(el().querySelector('.card')?.classList).not.toContain('back');
     el().querySelector('h1')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
     await settle();
@@ -174,7 +191,7 @@ describe('TheJourneyPage', { timeout: 30_000 }, () => {
 
   it('speaks English and shows the English pictures', async () => {
     await open('/reise/das-unsichtbare', { lang: 'en' });
-    expect(el().querySelector('.kicker')?.textContent?.trim()).toBe('Module E · 5 of 6');
+    expect(el().querySelector('.kicker')?.textContent?.trim()).toBe('Module E · 5 of 7');
     expect(h1()?.textContent).toBe('The unseen');
     expect(el().querySelector('.line')?.textContent).toBe('“What lies behind the dust.”');
     expect(link('Dive in')?.getAttribute('href')).toBe('/module/das-unsichtbare');

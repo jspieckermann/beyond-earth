@@ -20,8 +20,9 @@ test.describe('home screen', () => {
     await expect(page.getByText('„Du stehst inmitten der Milchstraße.“')).toBeVisible();
   });
 
-  test('shows the five module stars in journey order, without the Sandkorn-Welt or Sterne zählen', async ({ page }) => {
+  test('shows the six module stars in journey order, without the Sandkorn-Welt or Sterne zählen', async ({ page }) => {
     await page.goto('/');
+    await expect(page.locator('button.star')).toHaveCount(6);
     const names = await page.locator('button.star').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
     expect(names).toEqual([
       'Die Reise nach draussen',
@@ -29,6 +30,7 @@ test.describe('home screen', () => {
       'Das galaktische Jahr',
       'Licht als Zeitmaschine',
       'Das Unsichtbare',
+      'Die Augen im All',
     ]);
     await expect(page.getByText('Sandkorn-Welt')).toHaveCount(0);
     await expect(page.getByText('Sterne zählen')).toHaveCount(0);
@@ -93,13 +95,13 @@ test.describe('home screen', () => {
     await expect(page.getByText('Bald verfügbar')).toHaveCount(0);
     await page.getByRole('link', { name: 'Zurück zum Himmel' }).click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.locator('button.star')).toHaveCount(5);
+    await expect(page.locator('button.star')).toHaveCount(6);
   });
 
   test('sends the address of the removed module "Sterne zählen" home', async ({ page }) => {
     await page.goto('/module/sterne-zaehlen');
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.locator('button.star')).toHaveCount(5);
+    await expect(page.locator('button.star')).toHaveCount(6);
   });
 
   test('opens the Modul B travel planner instead of a placeholder', async ({ page }) => {
@@ -145,9 +147,9 @@ test.describe('home screen', () => {
   test('keeps the preview on screen and off its star at the top-right edge', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto('/');
-    await star(page, 'Das Unsichtbare').click();
+    await star(page, 'Die Augen im All').click();
     const box = await preview(page).boundingBox();
-    const dot = await star(page, 'Das Unsichtbare').locator('.dot').boundingBox();
+    const dot = await star(page, 'Die Augen im All').locator('.dot').boundingBox();
     expect(box && dot).toBeTruthy();
     if (!box || !dot) return;
     expect(box.x).toBeGreaterThanOrEqual(0);

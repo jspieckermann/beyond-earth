@@ -4,7 +4,7 @@ import { APP_NAME as APP_NAMES } from './i18n';
 import { Lang } from './language';
 import { SHARE_TEXT } from './share-i18n';
 
-export type CardKind = 'kronkorken' | 'muenze' | 'alter' | 'reise' | 'geburtsstern';
+export type CardKind = 'kronkorken' | 'muenze' | 'alter' | 'reise' | 'geburtsstern' | 'teleskopbild';
 
 /** Width and height of a card image (portrait, fits most social feeds). */
 export const CARD_WIDTH = 1080;
@@ -20,6 +20,13 @@ export interface CardData {
   readonly journey?: JourneyCard;
   /** For the birth-star card: the star and how its light relates to the birth (never the year or the age). */
   readonly birthStar?: BirthStarCard;
+  /** For the telescope picture card: the picture's name and its sentence (Modul F). */
+  readonly telescopePicture?: TelescopePictureCard;
+}
+
+export interface TelescopePictureCard {
+  readonly name: string;
+  readonly sentence: string;
 }
 
 export interface BirthStarCard {
@@ -88,9 +95,13 @@ function journeyText(j: JourneyCard, lang: Lang): string {
   return `${t.journey(j.destination, j.percent, min, j.duration)}${PARAGRAPH}${generations}`;
 }
 
-/** A file name from a name: lower case, umlauts written out, other characters as dashes ("Sagittarius A*" → "sagittarius-a.png"). */
+/**
+ * A file name from a name: lower case, umlauts written out, apostrophes dropped, other characters as dashes
+ * ("Sagittarius A*" → "sagittarius-a.png", "Stephan's Quintet" → "stephans-quintet.png").
+ */
 export function cardFileName(name: string, lang: Lang = 'de'): string {
   const slug = lowerCase(lang, name)
+    .replace(/['’]/g, '')
     .replaceAll('ä', 'ae')
     .replaceAll('ö', 'oe')
     .replaceAll('ü', 'ue')
@@ -114,6 +125,8 @@ export function cardText(kind: CardKind, data: CardData = {}, lang: Lang = 'de')
       return data.journey ? journeyText(data.journey, lang) : t.journeyTitle;
     case 'geburtsstern':
       return data.birthStar ? `${t.birthStar(data.birthStar.name)}${PARAGRAPH}${data.birthStar.sentence}` : t.birthStarTitle;
+    case 'teleskopbild':
+      return data.telescopePicture ? `${data.telescopePicture.name}${PARAGRAPH}${data.telescopePicture.sentence}` : t.telescopePictureTitle;
   }
 }
 

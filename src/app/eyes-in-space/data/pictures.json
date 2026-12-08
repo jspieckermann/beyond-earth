@@ -1,0 +1,673 @@
+{
+  "hubble-teleskop": {
+    "width": 2400,
+    "height": 1558,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 415
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 831
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1246
+      },
+      {
+        "size": 2400,
+        "width": 2400,
+        "height": 1558
+      }
+    ]
+  },
+  "hubble-pferdekopfnebel": {
+    "width": 2449,
+    "height": 2560,
+    "files": [
+      {
+        "size": 640,
+        "width": 612,
+        "height": 640
+      },
+      {
+        "size": 1280,
+        "width": 1225,
+        "height": 1280
+      },
+      {
+        "size": 1920,
+        "width": 1837,
+        "height": 1920
+      },
+      {
+        "size": 2560,
+        "width": 2449,
+        "height": 2560
+      }
+    ]
+  },
+  "hubble-katzenaugennebel": {
+    "width": 1417,
+    "height": 1417,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 640
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 1280
+      },
+      {
+        "size": 1417,
+        "width": 1417,
+        "height": 1417
+      }
+    ]
+  },
+  "hubble-krebsnebel": {
+    "width": 2560,
+    "height": 2560,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 640
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 1280
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "size": 2560,
+        "width": 2560,
+        "height": 2560
+      }
+    ]
+  },
+  "hubble-saeulen-der-schoepfung": {
+    "width": 2455,
+    "height": 2560,
+    "files": [
+      {
+        "size": 640,
+        "width": 614,
+        "height": 640
+      },
+      {
+        "size": 1280,
+        "width": 1228,
+        "height": 1280
+      },
+      {
+        "size": 1920,
+        "width": 1841,
+        "height": 1920
+      },
+      {
+        "size": 2560,
+        "width": 2455,
+        "height": 2560
+      }
+    ]
+  },
+  "hubble-mystic-mountain": {
+    "width": 2104,
+    "height": 1937,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 589
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 1178
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1768
+      },
+      {
+        "size": 2104,
+        "width": 2104,
+        "height": 1937
+      }
+    ]
+  },
+  "hubble-v838-monocerotis": {
+    "width": 2238,
+    "height": 2448,
+    "files": [
+      {
+        "size": 640,
+        "width": 585,
+        "height": 640
+      },
+      {
+        "size": 1280,
+        "width": 1170,
+        "height": 1280
+      },
+      {
+        "size": 1920,
+        "width": 1755,
+        "height": 1920
+      },
+      {
+        "size": 2448,
+        "width": 2238,
+        "height": 2448
+      }
+    ]
+  },
+  "hubble-whirlpool-galaxie": {
+    "width": 2560,
+    "height": 1777,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 444
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 889
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1333
+      },
+      {
+        "size": 2560,
+        "width": 2560,
+        "height": 1777
+      }
+    ]
+  },
+  "hubble-antennengalaxien": {
+    "width": 2560,
+    "height": 2540,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 635
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 1270
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1905
+      },
+      {
+        "size": 2560,
+        "width": 2560,
+        "height": 2540
+      }
+    ]
+  },
+  "hubble-ultra-deep-field": {
+    "width": 2560,
+    "height": 2560,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 640
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 1280
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1920
+      },
+      {
+        "size": 2560,
+        "width": 2560,
+        "height": 2560
+      }
+    ]
+  },
+  "webb-teleskop": {
+    "width": 2560,
+    "height": 1600,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 400
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1200
+      },
+      {
+        "size": 2560,
+        "width": 2560,
+        "height": 1600
+      }
+    ]
+  },
+  "webb-jupiter": {
+    "width": 2560,
+    "height": 2206,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 552
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 1103
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1655
+      },
+      {
+        "size": 2560,
+        "width": 2560,
+        "height": 2206
+      }
+    ]
+  },
+  "webb-rho-ophiuchi": {
+    "width": 2560,
+    "height": 2398,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 600
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 1199
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1799
+      },
+      {
+        "size": 2560,
+        "width": 2560,
+        "height": 2398
+      }
+    ]
+  },
+  "webb-suedlicher-ringnebel": {
+    "width": 2560,
+    "height": 2384,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 596
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 1192
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1788
+      },
+      {
+        "size": 2560,
+        "width": 2560,
+        "height": 2384
+      }
+    ]
+  },
+  "webb-saeulen-der-schoepfung": {
+    "width": 2053,
+    "height": 2560,
+    "files": [
+      {
+        "size": 640,
+        "width": 513,
+        "height": 640
+      },
+      {
+        "size": 1280,
+        "width": 1027,
+        "height": 1280
+      },
+      {
+        "size": 1920,
+        "width": 1540,
+        "height": 1920
+      },
+      {
+        "size": 2560,
+        "width": 2053,
+        "height": 2560
+      }
+    ]
+  },
+  "webb-krebsnebel": {
+    "width": 2560,
+    "height": 2229,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 557
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 1115
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1672
+      },
+      {
+        "size": 2560,
+        "width": 2560,
+        "height": 2229
+      }
+    ]
+  },
+  "webb-kosmische-klippen": {
+    "width": 2560,
+    "height": 1483,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 371
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 742
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1112
+      },
+      {
+        "size": 2560,
+        "width": 2560,
+        "height": 1483
+      }
+    ]
+  },
+  "webb-cassiopeia-a": {
+    "width": 2235,
+    "height": 2560,
+    "files": [
+      {
+        "size": 640,
+        "width": 559,
+        "height": 640
+      },
+      {
+        "size": 1280,
+        "width": 1118,
+        "height": 1280
+      },
+      {
+        "size": 1920,
+        "width": 1676,
+        "height": 1920
+      },
+      {
+        "size": 2560,
+        "width": 2235,
+        "height": 2560
+      }
+    ]
+  },
+  "webb-stephans-quintett": {
+    "width": 2560,
+    "height": 2454,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 614
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 1227
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1841
+      },
+      {
+        "size": 2560,
+        "width": 2560,
+        "height": 2454
+      }
+    ]
+  },
+  "webb-erstes-tiefes-feld": {
+    "width": 2509,
+    "height": 2560,
+    "files": [
+      {
+        "size": 640,
+        "width": 627,
+        "height": 640
+      },
+      {
+        "size": 1280,
+        "width": 1255,
+        "height": 1280
+      },
+      {
+        "size": 1920,
+        "width": 1882,
+        "height": 1920
+      },
+      {
+        "size": 2560,
+        "width": 2509,
+        "height": 2560
+      }
+    ]
+  },
+  "hubble-blasennebel": {
+    "width": 2560,
+    "height": 2431,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 608
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 1216
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1823
+      },
+      {
+        "size": 2560,
+        "width": 2560,
+        "height": 2431
+      }
+    ]
+  },
+  "webb-wagenradgalaxie": {
+    "width": 2560,
+    "height": 2356,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 589
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 1178
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1767
+      },
+      {
+        "size": 2560,
+        "width": 2560,
+        "height": 2356
+      }
+    ]
+  },
+  "cmp-saeulen-der-schoepfung-hubble": {
+    "width": 2455,
+    "height": 2560,
+    "files": [
+      {
+        "size": 640,
+        "width": 614,
+        "height": 640
+      },
+      {
+        "size": 1280,
+        "width": 1228,
+        "height": 1280
+      },
+      {
+        "size": 1920,
+        "width": 1841,
+        "height": 1920
+      },
+      {
+        "size": 2560,
+        "width": 2455,
+        "height": 2560
+      }
+    ]
+  },
+  "cmp-saeulen-der-schoepfung-webb": {
+    "width": 2455,
+    "height": 2560,
+    "files": [
+      {
+        "size": 640,
+        "width": 614,
+        "height": 640
+      },
+      {
+        "size": 1280,
+        "width": 1228,
+        "height": 1280
+      },
+      {
+        "size": 1920,
+        "width": 1841,
+        "height": 1920
+      },
+      {
+        "size": 2560,
+        "width": 2455,
+        "height": 2560
+      }
+    ]
+  },
+  "cmp-krebsnebel-hubble": {
+    "width": 2560,
+    "height": 2229,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 557
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 1115
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1672
+      },
+      {
+        "size": 2560,
+        "width": 2560,
+        "height": 2229
+      }
+    ]
+  },
+  "cmp-krebsnebel-webb": {
+    "width": 2560,
+    "height": 2229,
+    "files": [
+      {
+        "size": 640,
+        "width": 640,
+        "height": 557
+      },
+      {
+        "size": 1280,
+        "width": 1280,
+        "height": 1115
+      },
+      {
+        "size": 1920,
+        "width": 1920,
+        "height": 1672
+      },
+      {
+        "size": 2560,
+        "width": 2560,
+        "height": 2229
+      }
+    ]
+  }
+}

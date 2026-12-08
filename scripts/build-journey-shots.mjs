@@ -100,6 +100,8 @@ const RECIPES = {
     },
     wait: 2000,
   },
+  'f-start': { url: '/module/augen-im-all', wait: 2500 },
+  'f-klippen': { url: '/module/augen-im-all/12', wait: 2500 },
   'heute-nacht': {
     url: '/heute-nacht',
     async act(page) {

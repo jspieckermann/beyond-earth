@@ -8,8 +8,8 @@ import shots from './shots.json';
 const sizes = shots as Record<string, { width: number; height: number }>;
 
 describe('Die Reise: cards and pictures', () => {
-  it('has six cards: the modules A to E in order, starting at `/reise`, and the closing card', () => {
-    expect(CARDS.map((c) => c.kind)).toEqual(['module', 'module', 'module', 'module', 'module', 'closing']);
+  it('has seven cards: the modules A to F in order, starting at `/reise`, and the closing card', () => {
+    expect(CARDS.map((c) => c.kind)).toEqual(['module', 'module', 'module', 'module', 'module', 'module', 'closing']);
     expect(CARDS.filter((c) => c.module).map((c) => c.module)).toEqual([...MODULE_IDS]);
     expect(CARDS.map(cardLink)).toEqual([
       '/reise',
@@ -17,6 +17,7 @@ describe('Die Reise: cards and pictures', () => {
       '/reise/galaktisches-jahr',
       '/reise/zeitmaschine',
       '/reise/das-unsichtbare',
+      '/reise/augen-im-all',
       '/reise/heute-nacht',
     ]);
   });
@@ -27,7 +28,9 @@ describe('Die Reise: cards and pictures', () => {
       expect(card.slug).toBe(card.module === 'A' ? '' : module?.slug);
       expect(card.target).toBe(`/module/${module?.slug}`);
     }
-    expect(CARDS[5].target).toBe('/heute-nacht');
+    expect(CARDS[5].target).toBe('/module/augen-im-all');
+    expect(CARDS[5].pictures).toEqual(['f-start', 'f-klippen']);
+    expect(CARDS[6].target).toBe('/heute-nacht');
   });
 
   it('finds cards by their address part', () => {

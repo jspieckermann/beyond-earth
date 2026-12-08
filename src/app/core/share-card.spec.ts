@@ -366,3 +366,80 @@ describe('picture cards in English', () => {
     expect(el.querySelector('.status')?.textContent).toBe('The picture has been saved.');
   });
 });
+
+describe('telescope picture card', () => {
+  beforeEach(() => {
+    URL.createObjectURL = vi.fn(() => 'blob:card');
+    URL.revokeObjectURL = vi.fn();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    localStorage.clear();
+  });
+
+  const pillars = {
+    name: 'Säulen der Schöpfung',
+    sentence: 'Drei Säulen aus Gas und Staub im Adlernebel, die grösste vier Lichtjahre hoch. In ihrem Inneren entstehen neue Sterne.',
+  };
+
+  it('has the name and the sentence as two paragraphs, and a title without a picture', () => {
+    expect(cardText('teleskopbild', { telescopePicture: pillars })).toBe(`${pillars.name}${PARAGRAPH}${pillars.sentence}`);
+    expect(cardText('teleskopbild')).toBe('Teleskopbild');
+    expect(cardText('teleskopbild', {}, 'en')).toBe('Telescope picture');
+  });
+
+  it('names the file after the picture, also with an apostrophe', () => {
+    expect(cardFileName('Säulen der Schöpfung')).toBe('saeulen-der-schoepfung.png');
+    expect(cardFileName('Stephan’s Quintet', 'en')).toBe('stephans-quintet.png');
+    expect(cardFileName("Stephan's Quintet", 'en')).toBe('stephans-quintet.png');
+  });
+
+  it('draws the whole picture, the name, the sentence and the credit, without any request', () => {
+    const fetch = vi.spyOn(globalThis, 'fetch');
+    const ctx = fakeCanvas();
+    const image = {} as CanvasImageSource;
+    const credit = 'Bild: NASA, ESA/Hubble and the Hubble Heritage Team · CC BY 4.0';
+    const picture = { image, width: 1228, height: 1280, round: false, name: pillars.name, credit };
+    TestBed.inject(ShareCard).draw(ctx as unknown as CanvasRenderingContext2D, cardText('teleskopbild', { telescopePicture: pillars }), picture);
+    const [, , , width, height] = (ctx.drawImage as ReturnType<typeof vi.fn>).mock.calls[0] as number[];
+    expect(width / height).toBeCloseTo(1228 / 1280);
+    // The credit is wrapped over lines, word for word.
+    expect(ctx.texts.join(' ')).toContain(credit);
+    expect(ctx.texts.join(' ')).toContain('Säulen der Schöpfung');
+    expect(ctx.texts.join(' ')).toContain('In ihrem Inneren entstehen neue Sterne.');
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  async function render(lang: 'de' | 'en', card: { name: string; sentence: string }) {
+    const blob = new Blob(['png'], { type: 'image/png' });
+    TestBed.configureTestingModule({ providers: journeyTestProviders() });
+    TestBed.inject(Language).set(lang);
+    const cards = TestBed.inject(ShareCard);
+    vi.spyOn(cards, 'render').mockResolvedValue(blob);
+    const download = vi.spyOn(cards, 'download').mockReturnValue('downloaded');
+    const fixture = TestBed.createComponent(ShareCardDialog);
+    fixture.componentRef.setInput('kinds', ['teleskopbild']);
+    fixture.componentRef.setInput('telescopePicture', card);
+    fixture.componentRef.setInput('picture', { image: {} as CanvasImageSource, width: 10, height: 10, round: false, name: card.name, credit: 'Bild: NASA' });
+    await fixture.whenStable();
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const label = lang === 'de' ? 'Herunterladen' : 'Download';
+    ([...el.querySelectorAll('button')].find((b) => b.textContent === label) as HTMLButtonElement).click();
+    await fixture.whenStable();
+    return { el, download };
+  }
+
+  it('previews the card of the pillars and downloads saeulen-der-schoepfung.png', async () => {
+    const { el, download } = await render('de', pillars);
+    expect(el.querySelector('img')?.getAttribute('alt')).toMatch(/^Bildkarte mit einem Bild von Säulen der Schöpfung: Säulen der Schöpfung Drei Säulen/);
+    expect(download).toHaveBeenCalledWith(expect.any(Blob), 'saeulen-der-schoepfung.png');
+  });
+
+  it('names the English card after the picture in English', async () => {
+    const { el, download } = await render('en', { name: 'Stephan’s Quintet', sentence: 'Five galaxies, four of them dancing.' });
+    expect(el.querySelector('img')?.getAttribute('alt')).toContain('Experience the Milky Way');
+    expect(download).toHaveBeenCalledWith(expect.any(Blob), 'stephans-quintet.png');
+  });
+});

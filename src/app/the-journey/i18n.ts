@@ -9,6 +9,7 @@ const de = {
     C: 'Dreh die Sonne auf ihrer Bahn um das Zentrum zurück, Runde um Runde. Eine kleine Erde zeigt, wie unser Planet zu jeder Zeit aussah, bis zu seiner Entstehung.',
     D: 'Gib dein Geburtsjahr ein und finde den Stern, dessen Licht damals losgeflogen ist. Dann scroll die Lichtleiste hinunter, vom Mond bis zum ältesten Licht des Universums.',
     E: 'Schalte das Band der Milchstrasse zwischen fünf Arten von Licht um, vom sichtbaren Licht bis zu Gammastrahlen. Jede zeigt etwas, das dein Auge nie sehen wird.',
+    F: 'Blättere durch die schönsten Bilder von Hubble und Webb, vom Nächsten bis zum Fernsten. Zoom hinein in die Details, und leg an zwei Orten die Bilder beider Teleskope übereinander.',
   } as Readonly<Record<ModuleId, string>>,
   closing: {
     title: 'Und jetzt: raus',
@@ -17,8 +18,8 @@ const de = {
     open: 'Heute Nacht öffnen',
     toSky: 'Zum Himmel',
   },
-  moduleLabel: (letter: string, n: number) => `Modul ${letter} · ${n} von 6`,
-  closingLabel: (n: number) => `${n} von 6`,
+  moduleLabel: (letter: string, n: number, total: number) => `Modul ${letter} · ${n} von ${total}`,
+  closingLabel: (n: number, total: number) => `${n} von ${total}`,
   quote: (text: string) => `„${text}“`,
   dive: 'Eintauchen',
   explored: 'Schon vertieft',
@@ -29,7 +30,7 @@ const de = {
   nextPicture: 'Nächstes Bild',
   pictureOf: (n: number, total: number) => `Bild ${n} von ${total}`,
   cards: 'Karten der Reise',
-  card: (n: number, title: string) => `Karte ${n} von 6: ${title}`,
+  card: (n: number, total: number, title: string) => `Karte ${n} von ${total}: ${title}`,
   alt: {
     'a-erde': 'Modul A zu Beginn: die ganze Erde mit Tag- und Nachtseite.',
     'a-sonnensystem': 'Modul A: das Sonnensystem mit allen Planeten und ihren Bahnen.',
@@ -40,6 +41,8 @@ const de = {
     'd-lichtleiste': 'Modul D: ein Teil der Lichtleiste mit ihren Stationen.',
     'e-sichtbar': 'Modul E: das Band der Milchstrasse im sichtbaren Licht, mit dunklen Staubwolken.',
     'e-nah-ir': 'Modul E: dasselbe Band im nahen Infrarot, der Staub ist fast verschwunden.',
+    'f-start': 'Modul F zu Beginn: Hubble und James Webb auf einer Seite, mit ihren Fotos und einer Tabelle, die beide vergleicht.',
+    'f-klippen': 'Modul F: Webbs Bild der Kosmischen Klippen im Carinanebel, mit Name, Satz, Teleskop und Entfernung.',
     'heute-nacht': 'Heute Nacht für Hamburg: die Bedingungen der Nacht und was mit blossem Auge zu sehen ist.',
   } as Readonly<Record<PictureId, string>>,
 };
@@ -53,6 +56,7 @@ const en: JourneyTexts = {
     C: 'Turn the Sun back on its orbit around the centre, round by round. A small Earth shows what our planet looked like at each time, back to its birth.',
     D: 'Enter your birth year and find the star whose light set off back then. Then scroll down the light ladder, from the Moon to the oldest light in the universe.',
     E: 'Switch the band of the Milky Way between five kinds of light, from visible light to gamma rays. Each shows something your eye will never see.',
+    F: 'Page through the most beautiful pictures of Hubble and Webb, from the nearest to the most distant. Zoom into the details, and at two places lay the pictures of both telescopes on top of each other.',
   },
   closing: {
     title: 'And now: outside',
@@ -61,8 +65,8 @@ const en: JourneyTexts = {
     open: 'Open Tonight',
     toSky: 'To the sky',
   },
-  moduleLabel: (letter: string, n: number) => `Module ${letter} · ${n} of 6`,
-  closingLabel: (n: number) => `${n} of 6`,
+  moduleLabel: (letter: string, n: number, total: number) => `Module ${letter} · ${n} of ${total}`,
+  closingLabel: (n: number, total: number) => `${n} of ${total}`,
   quote: (text: string) => `“${text}”`,
   dive: 'Dive in',
   explored: 'Explored',
@@ -73,7 +77,7 @@ const en: JourneyTexts = {
   nextPicture: 'Next picture',
   pictureOf: (n: number, total: number) => `Picture ${n} of ${total}`,
   cards: 'Cards of the journey',
-  card: (n: number, title: string) => `Card ${n} of 6: ${title}`,
+  card: (n: number, total: number, title: string) => `Card ${n} of ${total}: ${title}`,
   alt: {
     'a-erde': 'Module A at the start: the whole Earth with its day and night side.',
     'a-sonnensystem': 'Module A: the solar system with all planets and their orbits.',
@@ -84,6 +88,8 @@ const en: JourneyTexts = {
     'd-lichtleiste': 'Module D: a part of the light ladder with its stations.',
     'e-sichtbar': 'Module E: the band of the Milky Way in visible light, with dark clouds of dust.',
     'e-nah-ir': 'Module E: the same band in near infrared; the dust has almost vanished.',
+    'f-start': 'Module F at the start: Hubble and James Webb on one page, with their photos and a table that compares them.',
+    'f-klippen': 'Module F: Webb’s picture of the Cosmic Cliffs in the Carina Nebula, with its name, sentence, telescope and distance.',
     'heute-nacht': 'Tonight for Hamburg: the conditions of the night and what can be seen with the naked eye.',
   },
 };

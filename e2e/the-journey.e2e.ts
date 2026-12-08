@@ -57,12 +57,15 @@ test.describe('Die Reise', () => {
 
   test('turns cards with dots, arrow keys and the buttons', async ({ page }) => {
     await page.goto('/reise/lichtgeschwindigkeit');
-    await cards(page).getByRole('link', { name: 'Karte 5 von 6: Das Unsichtbare' }).click();
+    await cards(page).getByRole('link', { name: 'Karte 5 von 7: Das Unsichtbare' }).click();
     await expect(page).toHaveURL(/\/reise\/das-unsichtbare$/);
     await heading(page).focus();
     await page.keyboard.press('ArrowLeft');
     await expect(page).toHaveURL(/\/reise\/zeitmaschine$/);
     await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    await expect(page).toHaveURL(/\/reise\/augen-im-all$/);
+    await expect(heading(page)).toHaveText('Die Augen im All');
     await page.keyboard.press('ArrowRight');
     await expect(page).toHaveURL(/\/reise\/heute-nacht$/);
     await page.getByRole('link', { name: 'Heute Nacht öffnen' }).click();
@@ -81,6 +84,18 @@ test.describe('Die Reise', () => {
     await expect(page.locator('.pictures img').first()).toHaveAttribute('src', /\/en\/e-sichtbar-/);
     await expect(page.locator('.pictures img').first()).toHaveJSProperty('complete', true);
     expect(await page.locator('.pictures img').first().evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  });
+
+  test('shows the start and the Cosmic Cliffs of Modul F on card 6', async ({ page }) => {
+    await page.goto('/reise/augen-im-all');
+    await expect(heading(page)).toHaveText('Die Augen im All');
+    await expect(page.locator('.pictures img').first()).toHaveAttribute('src', /\/de\/f-start-/);
+    await expect(page.locator('.pictures img').first()).toHaveJSProperty('complete', true);
+    expect(await page.locator('.pictures img').first().evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await page.getByRole('button', { name: 'Nächstes Bild' }).click();
+    await expect(page.locator('.pictures img').first()).toHaveAttribute('src', /\/de\/f-klippen-/);
+    await page.getByRole('link', { name: 'Eintauchen' }).click();
+    await expect(page).toHaveURL(/\/module\/augen-im-all$/);
   });
 
   test('marks an explored module', async ({ page }) => {
@@ -105,7 +120,7 @@ test.describe('Die Reise', () => {
     const before = await page.evaluate(() => Object.keys(localStorage).sort());
     await page.clock.runFor(120_000);
     await expect(page).toHaveURL(/\/reise$/);
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
       await page.getByRole('link', { name: 'Weiter' }).click();
     }
     await expect(page).toHaveURL(/\/reise\/heute-nacht$/);
@@ -113,8 +128,8 @@ test.describe('Die Reise', () => {
     expect(foreign).toEqual([]);
   });
 
-  test('has no axe violations on cards 1, 2 and 6, by day and night, in English', async ({ page }) => {
-    for (const url of ['/reise', '/reise/lichtgeschwindigkeit', '/reise/heute-nacht']) {
+  test('has no axe violations on cards 1, 2, 6 and 7, by day and night, in English', async ({ page }) => {
+    for (const url of ['/reise', '/reise/lichtgeschwindigkeit', '/reise/augen-im-all', '/reise/heute-nacht']) {
       await page.goto(url);
       await heading(page).waitFor();
       expect(await axe(page), url).toEqual([]);

@@ -1,0 +1,118 @@
+<!--
+  The picture, the controls and the text lie on one surface, so that two fingers zoom wherever they touch it. The text has
+  one place per screen, the same for every picture (see galleryLayout).
+-->
+<div class="surface" appZoomSurface [box]="fit().box" [(zoom)]="zoom" (swipe)="swipe($event)">
+  <div class="stage">
+    @for (p of [picture()]; track p.stem) {
+      <div
+        class="frame"
+        [style.left.px]="fit().box.x"
+        [style.top.px]="fit().box.y"
+        [style.width.px]="fit().box.width"
+        [style.height.px]="fit().box.height"
+      >
+        <div class="zoom" [style.transform]="transform()">
+          <img [ngSrc]="p.stem" [ngSrcset]="srcset" [sizes]="sizes()" fill priority [alt]="text().alt" />
+          @if (largeWanted()) {
+            <img
+              class="large"
+              [class.loaded]="largeLoaded()"
+              [ngSrc]="p.stem"
+              [loaderParams]="{ size: largest() }"
+              disableOptimizedSrcset
+              fill
+              loading="eager"
+              alt=""
+              (load)="largeLoaded.set(true)"
+            />
+          }
+        </div>
+      </div>
+    }
+    @if (next(); as p) {
+      @for (q of [p]; track q.stem) {
+        <div class="preload" aria-hidden="true">
+          <img [ngSrc]="q.stem" [ngSrcset]="srcset" [sizes]="sizesOf(q.stem)" fill loading="eager" alt="" />
+        </div>
+      }
+    }
+  </div>
+
+  <h1 class="sr-only" tabindex="-1">{{ t().title }}</h1>
+
+  <div class="chrome" [class.hidden]="controlsHidden()" [inert]="controlsHidden()">
+    <div class="top" data-no-tap>
+      <app-eyes-back class="back" />
+    </div>
+
+    <div
+      class="caption"
+      data-no-tap
+      [style.left.px]="layout().text.x"
+      [style.top.px]="layout().text.y"
+      [style.width.px]="layout().text.width"
+      [style.height.px]="layout().text.height"
+      [style.touch-action]="textScrolls() ? 'pan-y' : 'none'"
+    >
+      <div class="body">
+        <app-eyes-picture-text
+          class="text"
+          [name]="text().name"
+          [sentence]="text().sentence"
+          [line]="text().line"
+          [factsLabel]="t().gallery.howDoWeKnow"
+          [compare]="compare()"
+          (facts)="openFacts($event)"
+        />
+        <p class="credit">{{ credit() }}</p>
+      </div>
+    </div>
+
+    <div class="bottom" data-no-tap>
+      <button type="button" class="edge previous" [attr.aria-label]="previousLabel()" (click)="goPrevious('control')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <span class="count">{{ t().gallery.progress(picture().n) }}</span>
+      @if (next()) {
+        <button type="button" class="edge next" [attr.aria-label]="t().gallery.next" (click)="goNext('control')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      }
+      <div class="bar" aria-hidden="true"><div class="fill" [style.width.%]="(picture().n / total) * 100"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- The texts of all pictures, invisible and on top of each other: the tallest one sets the band below the picture. -->
+<div #measure class="measure" aria-hidden="true" inert [style.width.px]="layout().text.width">
+  @for (m of allTexts(); track m.stem) {
+    <div class="body">
+      <app-eyes-picture-text class="text" [name]="m.name" [sentence]="m.sentence" [line]="m.line" [factsLabel]="t().gallery.howDoWeKnow" [compare]="m.compare" />
+      <p class="credit">{{ m.credit }}</p>
+    </div>
+  }
+</div>
+
+<p class="sr-only" aria-live="polite">{{ announcement() }}</p>
+
+@if (factsOpen()) {
+  <div class="facts-layer">
+    <app-fact-sheet [content]="factsContent()" (closed)="closeFacts()">
+      <dl class="picture-facts">
+        @for (f of pictureFacts(); track f.label) {
+          <div class="row">
+            <dt>{{ f.label }}</dt>
+            <dd>{{ f.value }}</dd>
+          </div>
+        }
+      </dl>
+      <button type="button" class="share" (click)="openShare()">{{ t().facts.share }}</button>
+      <p class="sheet-credit">{{ credit() }}</p>
+    </app-fact-sheet>
+  </div>
+}
+
+@if (shareOpen()) {
+  <app-share-card-dialog [kinds]="shareKinds" [telescopePicture]="shareCard()" [picture]="sharePicture()" (closed)="shareOpen.set(false)" />
+}

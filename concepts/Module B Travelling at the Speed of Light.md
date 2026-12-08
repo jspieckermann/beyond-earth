@@ -8,7 +8,7 @@ Nov 23, 2026 · @Joerg · Verfeinerung von Modul B aus „Concept Experience the
 
 Modul A zeigt, wie weit alles ist. Modul B macht daraus eine Reise, die man selbst plant und deren Dauer man an einem Menschenleben messen kann. Die Nutzer merken: Schon der nächste Stern ist mit allem, was Menschen je gebaut haben, unerreichbar. Und selbst mit fast Lichtgeschwindigkeit bleibt die Galaxie eine Sache von Generationen, auf der Erde jedenfalls.
 
-- **Platz in der Reise:** Karte 2 von 6 im Tutorial durch die Module, mit kurzer Beschreibung, Bildern aus dem Modul und „Eintauchen“ (siehe Konzept „Die Reise“).
+- **Platz in der Reise:** Karte 2 von 7 im Tutorial durch die Module, mit kurzer Beschreibung, Bildern aus dem Modul und „Eintauchen“ (siehe Konzept „Die Reise“).
 - **Einstieg aus Modul A:** In jeder Nahansicht von Modul A steht „Wie lange bräuchte ich dorthin?“. Es öffnet Modul B mit diesem Ziel.
 - **Lernziel:** Nach dem Modul können Nutzer einen Satz wiedergeben wie: „Mit der schnellsten Sonde, die wir haben, wären wir 75.000 Jahre zum nächsten Stern unterwegs, das sind rund 3.000 Generationen.“
 - **Gefühl am Ende:** Demut vor den Entfernungen. Und Staunen darüber, dass die Zeit selbst langsamer wird, je schneller man reist.
@@ -220,7 +220,7 @@ Gerechnet nach den Regeln oben (Lj = Lichtjahre, J = Jahre).
 
 Module A shows how far away everything is. Module B turns that into a journey you plan yourself and whose length you can measure against a human life. Users notice: even the nearest star is out of reach with everything people have ever built. And even at almost the speed of light, the galaxy remains a matter of generations, on Earth at least.
 
-- **Place in the journey:** card 2 of 6 in the tutorial through the modules, with a short description, pictures from the module and "Eintauchen" (see the concept "The journey").
+- **Place in the journey:** card 2 of 7 in the tutorial through the modules, with a short description, pictures from the module and "Eintauchen" (see the concept "The journey").
 - **Entry from Module A:** every close-up in Module A offers "How long would it take me to get there?". It opens Module B with this destination.
 - **Learning goal:** after the module, users can repeat a sentence like: "With the fastest probe we have, we would be on our way to the nearest star for 75,000 years, about 3,000 generations."
 - **Feeling at the end:** humility before the distances. And wonder that time itself slows down the faster you travel.

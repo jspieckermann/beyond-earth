@@ -2,7 +2,7 @@
 
 ## About the project
 
-Beyond Earth is a web app that lets laypeople feel the scale of our galaxy instead of just looking at it, from a zoom out to the edge of the universe and journeys at light speed and the history of the Earth told in rounds around the galaxy to their own birth star, whose light set off the year they were born, and then sends them outside: Heute Nacht shows what they can see tonight from their own place with the naked eye. Above all, the project evaluates the AI-assisted interplay of vision, rough concept, detailed concept and spec-driven design.
+Beyond Earth is a web app that lets laypeople feel the scale of our galaxy instead of just looking at it, from a zoom out to the edge of the universe and journeys at light speed and the history of the Earth told in rounds around the galaxy to their own birth star, whose light set off the year they were born, and the most impressive pictures of Hubble and James Webb, and then sends them outside: Heute Nacht shows what they can see tonight from their own place with the naked eye. Above all, the project evaluates the AI-assisted interplay of vision, rough concept, detailed concept and spec-driven design.
 
 ### Languages
 
@@ -19,6 +19,7 @@ Each concept is written in German and English in the same file: the German text 
 - [Module C: The galactic year](concepts/Module%20C%20The%20Galactic%20Year.md): detailed concept of the Sun's journey around the galactic centre and the Earth of the past
 - [Module D: Light as a time machine](concepts/Module%20D%20Light%20as%20a%20Time%20Machine.md): detailed concept of the birth star and the light ladder from the Moon to the oldest light
 - [Module E: The unseen](concepts/Module%20E%20The%20Unseen.md): detailed concept of the Milky Way in five kinds of light
+- [Module F: Eyes in space](concepts/Module%20F%20Eyes%20in%20Space.md): detailed concept of the gallery of Hubble and Webb pictures
 - [Tonight](concepts/Tonight.md): detailed concept of what can be seen tonight with the naked eye, and how to find it
 - [The journey](concepts/The%20Journey.md): detailed concept of the tutorial through the modules
 
@@ -40,13 +41,13 @@ The modules are stars along the band of the Milky Way. Selecting a star opens a 
 
 ### Die Reise
 
-"Die Reise" on the home screen is a short tutorial through the modules, at `/reise`. Six cards, each at its own address, starting directly with Modul A: one card per module with its line, two or three sentences on what you do in it, screenshots of the module, one at a time (a carousel where a card has several), and „Eintauchen“, and a last card that points to Heute Nacht. „Weiter“ and „Zurück“, the dots at the top, swiping and the arrow keys turn the cards; the browser's back button returns from a module to its card. Nothing moves on by itself and nothing is stored.
+"Die Reise" on the home screen is a short tutorial through the modules, at `/reise`. Seven cards, each at its own address, starting directly with Modul A: one card per module with its line, two or three sentences on what you do in it, screenshots of the module, one at a time (a carousel where a card has several), and „Eintauchen“, and a last card that points to Heute Nacht. „Weiter“ and „Zurück“, the dots at the top, swiping and the arrow keys turn the cards; the browser's back button returns from a module to its card. Nothing moves on by itself and nothing is stored.
 
 The screenshots are real pictures of the app in German and English, for phones and wide screens, and the cards show the set of the current language. They are made with fixed example data by `scripts/build-journey-shots.mjs` against a running dev server (`node scripts/build-journey-shots.mjs --url http://localhost:4200`, or `--only <ids>` for single pictures) and committed under `public/the-journey/img`. Run it again after a visible change of a module.
 
 | Card 1 on a phone, second picture | Card 4 on a desktop |
 | --- | --- |
-| ![The card of "Die Reise nach draussen": label „Modul A · 1 von 6“, the line, the description, „Eintauchen“ and below one screenshot of the solar system, centred between two arrows, with three dots and „Bild 2 von 3“](docs/screenshots/reise-karte-phone.jpg) | ![The card of "Licht als Zeitmaschine" on a desktop: the text on the left, on the right one screenshot of the birth star and the light bar between two arrows, with „Bild 1 von 2“](docs/screenshots/reise-karte-desktop.jpg) |
+| ![The card of "Die Reise nach draussen": label „Modul A · 1 von 7“, seven dots at the top, the line, the description, „Eintauchen“ and below one screenshot of the solar system, centred between two arrows, with three dots and „Bild 2 von 3“](docs/screenshots/reise-karte-phone.jpg) | ![The card of "Licht als Zeitmaschine" on a desktop: the text on the left, on the right one screenshot of the birth star and the light bar between two arrows, with „Bild 1 von 2“; above, the fourth of seven dots](docs/screenshots/reise-karte-desktop.jpg) |
 
 ### Modul A: Die Reise nach draussen
 
@@ -130,6 +131,20 @@ Your eye sees only one colour of the sky. One quiet page shows the others. The b
 | --- |
 | ![The view "Gamma": two huge bubbles above and below the disc, with its sentence](docs/screenshots/e-gamma-phone.jpg) |
 
+### Modul F: Die Augen im All
+
+Modules A to E make sizes, times and invisible light graspable; Modul F shows what space really looks like. It is a gallery of the most impressive pictures of Hubble and James Webb, and the picture is the module. It opens with both telescopes on one page: a short text about both, a photo of each, a table that compares them and draws every value (the year, both mirrors to scale beside a person, the light each sees on one spectrum, the way from the Earth past the Moon to Webb), and „Mehr über die beiden“ for their stories. „Zu den 20 Bildern“ leads into the gallery: ten pictures of each telescope, mixed and ordered from near to far. Every picture fills the screen on black and is never cropped. Its name, one or two sentences, a quiet line such as „Hubble · ca. 6.500 Lichtjahre · 2014“ and the credit stay in one fixed place: below the picture on upright screens, in a column left of it on wide ones. The text always stays; it steps aside only while the picture is zoomed. Pinch, double tap, the wheel and the plus and minus keys zoom up to four times; swiping, the edge arrows and the arrow keys page through the gallery, with a fine progress bar „4 / 20“. Every picture has its own address (`/module/augen-im-all/<n>`), so the back button and shared links land on exactly that picture. For the Säulen der Schöpfung and the Krebsnebel, „Mit Webb vergleichen“ / „Mit Hubble vergleichen“ lays both pictures exactly on top of each other under a slider. „Bild teilen“ shares the picture with its name, sentence and credit, and „Wie genau weiss man das?“ names the instrument and what the colours mean.
+
+The pictures come only from the official pages of NASA, STScI, ESA/Hubble and ESA/Webb. `scripts/build-eyes-assets.mjs` builds them once into `public/eyes/img` in several widths (up to 2560 px, more for panoramas), aligns the comparison pairs, and the outputs are committed; the app loads nothing from third-party servers. `node scripts/build-eyes-assets.mjs --check` verifies that every file of the manifest exists.
+
+| Desktop: Webb's Säulen der Schöpfung, picture 9 of 20 |
+| --- |
+| ![Modul F on a desktop: Webb's Säulen der Schöpfung on black, on the left its name, sentence, the line "Webb · ca. 6.500 Lichtjahre · 2022", "Wie genau weiss man das?", "Mit Hubble vergleichen" and the credit; "9 / 20" at the bottom](docs/screenshots/f-desktop.jpg) |
+
+| The start: both telescopes compared (phone) | A picture with its text (phone) | Hubble and Webb compared (phone) |
+| --- | --- | --- |
+| ![The start on a phone: photos of Hubble and James Webb side by side, and below them the drawn comparison: 1990 and 2021, the round Hubble mirror and Webb's 18 golden hexagons beside a person, and the button "Zu den 20 Bildern"](docs/screenshots/f-start-phone.jpg) | ![Hubble's Pferdekopfnebel im Infrarot on a phone, below it the name, the sentence, the line "Hubble · ca. 1.500 Lichtjahre · 2013", "Wie genau weiss man das?" and the credit, with "3 / 20" at the bottom](docs/screenshots/f-bild-phone.jpg) | ![The Krebsnebel split by a slider: Hubble in visible light on the left, Webb in infrared on the right, with the sentence "Wo Hubble glühendes Gas sieht, zeigt Webb die Fäden aus Staub darin."](docs/screenshots/f-vergleich-phone.jpg) |
+
 ### Heute Nacht
 
 What can I see tonight from here with the naked eye, and how do I find it? Everything is on one page: the place and how dark it is there on top, below it the conditions of the night, three moments (Abends, Mitternacht, Morgens) and the objects visible at the chosen moment, from the Moon and the planets to bright stars, constellations and, on good nights, the Milky Way. Each object shows where it stands (compass direction and height in fists), a dark night photo as the eye sees it with the object marked, a sentence on what the eye really sees and three or four steps to find it. Below follows what is not visible tonight and why, and the next good night for the Milky Way. Sun, Moon, planets and stars are calculated on the device with [astronomy-engine](https://github.com/cosinekitty/astronomy); the place list (towns worldwide, graded by size, with their German and English names, and the dark-sky places of Europe, built from GeoNames by `scripts/build-places.mjs`) ships with the app and loads in the background, so no place ever leaves the device. The guides to each object hold for places between 45° and 56° North.
@@ -150,7 +165,7 @@ Night mode turns the whole app red on black so that the phone does not spoil dar
 
 ![Home screen with the Heute-Nacht card for Hamburg: 7 Dinge mit blossem Auge, zum Beispiel Saturn im Süden](docs/screenshots/hn-home-desktop.jpg)
 
-Sources and licences of the pictures shown in the screenshots are listed in the app under "Bildnachweise"; for Licht als Zeitmaschine and Heute Nacht they are credited below each picture and in the fact sheet „Wie genau weiss man das?“.
+Sources and licences of the pictures shown in the screenshots are listed in the app under "Bildnachweise"; for Licht als Zeitmaschine, Die Augen im All and Heute Nacht they are credited below each picture and in the fact sheet „Wie genau weiss man das?“.
 
 ---
 

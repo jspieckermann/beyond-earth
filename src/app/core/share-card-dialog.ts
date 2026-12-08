@@ -5,7 +5,19 @@ import { BirthYear } from './birth-year';
 import { CLOCK } from './clock';
 import { APP_NAME, COMMON } from './i18n';
 import { Language, localized } from './language';
-import { BirthStarCard, CardKind, CardPicture, JourneyCard, ShareCard, ShareResult, birthStarFileName, cardFileName, cardText, defaultFileName } from './share-card';
+import {
+  BirthStarCard,
+  CardKind,
+  CardPicture,
+  JourneyCard,
+  ShareCard,
+  ShareResult,
+  TelescopePictureCard,
+  birthStarFileName,
+  cardFileName,
+  cardText,
+  defaultFileName,
+} from './share-card';
 import { SHARE_TEXT } from './share-i18n';
 
 /** Preview of a picture card with "Teilen" (share sheet) or "Herunterladen". */
@@ -57,6 +69,8 @@ export class ShareCardDialog {
   readonly journey = input<JourneyCard | null>(null);
   /** The birth star of the birth-star card. */
   readonly birthStar = input<BirthStarCard | null>(null);
+  /** The name and sentence of the telescope picture card (Modul F). */
+  readonly telescopePicture = input<TelescopePictureCard | null>(null);
   /** A picture above the sentence (travel card: the destination). */
   readonly picture = input<CardPicture | null>(null);
   readonly closed = output<void>();
@@ -78,6 +92,9 @@ export class ShareCardDialog {
     if (kind === 'geburtsstern') {
       return cardText('geburtsstern', { birthStar: this.birthStar() ?? undefined }, this.lang());
     }
+    if (kind === 'teleskopbild') {
+      return cardText('teleskopbild', { telescopePicture: this.telescopePicture() ?? undefined }, this.lang());
+    }
     if (kind !== 'alter') {
       return cardText(kind, {}, this.lang());
     }
@@ -95,7 +112,11 @@ export class ShareCardDialog {
     return `${head}${this.text().replaceAll('\n', ' ').replace(/ +/g, ' ')} ${APP_NAME[this.lang()]}.`;
   });
 
-  /** The travel card is named after its destination ("proxima-centauri.png"), the birth-star card after its star ("geburtsstern-arktur.png"), the others "milchstrasse.png". */
+  /**
+   * The travel card is named after its destination ("proxima-centauri.png"), the birth-star card after its star
+   * ("geburtsstern-arktur.png"), the telescope picture card after its picture ("saeulen-der-schoepfung.png"), the others
+   * "milchstrasse.png".
+   */
   protected readonly fileName = computed(() => {
     const journey = this.journey();
     const kind = this.kind();
@@ -105,6 +126,10 @@ export class ShareCardDialog {
     const birthStar = this.birthStar();
     if (kind === 'geburtsstern' && birthStar) {
       return birthStarFileName(birthStar.name, this.lang());
+    }
+    const telescopePicture = this.telescopePicture();
+    if (kind === 'teleskopbild' && telescopePicture) {
+      return cardFileName(telescopePicture.name, this.lang());
     }
     return defaultFileName(this.lang());
   });

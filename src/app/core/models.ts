@@ -1,5 +1,5 @@
-/** The five experience modules of the concept, by their letter (A Reise nach draussen, B Lichtgeschwindigkeit, C galaktisches Jahr, D Zeitmaschine, E das Unsichtbare). */
-export const MODULE_IDS = ['A', 'B', 'C', 'D', 'E'] as const;
+/** The six experience modules of the concept, by their letter (A Reise nach draussen, B Lichtgeschwindigkeit, C galaktisches Jahr, D Zeitmaschine, E das Unsichtbare, F Augen im All). */
+export const MODULE_IDS = ['A', 'B', 'C', 'D', 'E', 'F'] as const;
 export type ModuleId = (typeof MODULE_IDS)[number];
 
 export function isModuleId(value: unknown): value is ModuleId {

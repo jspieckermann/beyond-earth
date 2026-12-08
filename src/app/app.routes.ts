@@ -31,6 +31,21 @@ export function journeyMatcher(segments: UrlSegment[]): UrlMatchResult | null {
   return { consumed: segments, posParams: segments[1] ? { card: segments[1] } : {} };
 }
 
+/**
+ * Matches `/module/augen-im-all` and its parts `/<n>` and `/<n>/vergleich` with one route, so that Modul F's page stays
+ * while its pictures change. The parts are bound to the page's inputs; the page sends parts it does not know to the start.
+ */
+export function eyesMatcher(segments: UrlSegment[]): UrlMatchResult | null {
+  if (segments[0]?.path !== 'module' || segments[1]?.path !== 'augen-im-all' || segments.length > 4) {
+    return null;
+  }
+  const [n, compare] = segments.slice(2);
+  const posParams: Record<string, UrlSegment> = {};
+  if (n) posParams['n'] = n;
+  if (compare) posParams['compare'] = compare;
+  return { consumed: segments, posParams };
+}
+
 function placeholderRoute(path: string, pageName: PageName) {
   return { path, data: { pageName }, loadComponent: loadPlaceholder };
 }
@@ -61,6 +76,11 @@ export const routes: Routes = [
     path: 'module/das-unsichtbare',
     data: { pageName: moduleTitle('E') },
     loadComponent: () => import('./the-unseen/the-unseen-page').then((m) => m.TheUnseenPage),
+  },
+  {
+    matcher: eyesMatcher,
+    data: { pageName: moduleTitle('F') },
+    loadComponent: () => import('./eyes-in-space/eyes-in-space-page').then((m) => m.EyesInSpacePage),
   },
   {
     path: 'module/:slug',
