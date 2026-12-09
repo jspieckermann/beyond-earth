@@ -34,5 +34,5 @@
 }
 
 @if (ui.share(); as share) {
-  <app-share-card-dialog [kinds]="share.kinds" [planet]="share.planet ?? null" (closed)="ui.share.set(null)" />
+  <app-share-card-dialog [kinds]="share.kinds" [planet]="share.planet ?? null" [picture]="share.picture ?? null" (closed)="ui.share.set(null)" />
 }

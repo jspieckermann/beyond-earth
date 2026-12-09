@@ -1,6 +1,6 @@
 import { Service } from '@angular/core';
 import { formatNumber, lowerCase } from './format';
-import { APP_NAME as APP_NAMES } from './i18n';
+import { TAB_TITLE } from './i18n';
 import { Lang } from './language';
 import { SHARE_TEXT } from './share-i18n';
 
@@ -9,8 +9,8 @@ export type CardKind = 'kronkorken' | 'muenze' | 'alter' | 'reise' | 'geburtsste
 /** Width and height of a card image (portrait, fits most social feeds). */
 export const CARD_WIDTH = 1080;
 export const CARD_HEIGHT = 1350;
-/** The app name on German cards. */
-export const APP_NAME = APP_NAMES.de;
+/** The name printed at the foot of every card, the same in every language. */
+export const CARD_BRAND = TAB_TITLE;
 
 export interface CardData {
   /** For the age card: the planet in dative form ("dem Mars") and the age ("16"). */
@@ -227,7 +227,7 @@ export class ShareCard {
     });
     ctx.fillStyle = '#f3d9a4';
     ctx.font = '600 30px Inter, system-ui, sans-serif';
-    ctx.fillText(APP_NAMES[lang].toUpperCase(), 100, CARD_HEIGHT - 140);
+    ctx.fillText(CARD_BRAND.toUpperCase(), 100, CARD_HEIGHT - 140);
   }
 
   /** The picture, fitted into its box: spheres centred, photos with rounded corners. */

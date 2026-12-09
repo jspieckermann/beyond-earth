@@ -113,7 +113,9 @@ describe('PlanetCloseup', () => {
     TestBed.inject(BirthYear).set(1996);
     await fixture.whenStable();
     el.querySelector<HTMLButtonElement>('app-birth-year-form .icon')?.click();
-    expect(ui.share()).toEqual({ kinds: ['alter'], planet: 'jupiter' });
+    // The planet's picture is loaded first (jsdom draws no canvas, so the card has none here).
+    await vi.waitFor(() => expect(ui.share()).toMatchObject({ kinds: ['alter'], planet: 'jupiter' }));
+    expect(ui.share()).toHaveProperty('picture');
   });
 
   it('shows the Moon without an age and returns to Erde und Mond', async () => {

@@ -14,7 +14,7 @@ import { MODULE_TEXT } from '../home/data/modules';
 import { BodyId } from '../outward-journey/data/planets';
 import { STAGES } from '../outward-journey/data/stages';
 import { DEFAULT_DESTINATION_ID, Destination, findDestination } from './data/destinations';
-import { loadDestinationPicture } from './data/destination-picture';
+import { loadBodyPicture } from '../outward-journey/data/body-picture';
 import { formatDuration, formatPercent } from './engine/format';
 import { TravelResult, travel } from './engine/travel';
 import { LIGHT_SPEED_TEXT } from './i18n';
@@ -139,7 +139,7 @@ export class LightSpeedJourney {
 
   /** "Bild teilen": loads the destination's picture first, so the preview shows the finished card at once. */
   protected async openShare(): Promise<void> {
-    this.sharePicture.set(await loadDestinationPicture(this.destination().id, this.lang()));
+    this.sharePicture.set(await loadBodyPicture(this.destination().id, this.lang()));
     this.shareOpen.set(true);
   }
 

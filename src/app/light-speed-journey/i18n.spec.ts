@@ -3,7 +3,7 @@ import { catalogProblems } from '../core/catalog-check';
 import { Language } from '../core/language';
 import { journeyTestProviders } from '../outward-journey/testing';
 import { destinationGroups, findDestination, searchDestinations } from './data/destinations';
-import { pictureCredit } from './data/destination-picture';
+import { pictureCredit } from '../outward-journey/data/body-picture';
 import { formatCount, formatDistance, formatDuration, formatKms, formatPercent } from './engine/format';
 import { TRAVEL_RULES, historyAnchor, travel } from './engine/travel';
 import { LIGHT_SPEED_TEXT } from './i18n';

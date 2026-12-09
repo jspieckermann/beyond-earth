@@ -3,13 +3,14 @@ import { formatAge, planetAge } from '../outward-journey/engine/age';
 import { PlanetId, findPlanet } from '../outward-journey/data/planets';
 import { BirthYear } from './birth-year';
 import { CLOCK } from './clock';
-import { APP_NAME, COMMON } from './i18n';
+import { COMMON } from './i18n';
 import { Language, localized } from './language';
 import {
   BirthStarCard,
   CardKind,
   CardPicture,
   JourneyCard,
+  CARD_BRAND,
   ShareCard,
   ShareResult,
   TelescopePictureCard,
@@ -109,7 +110,7 @@ export class ShareCardDialog {
     const picture = this.picture();
     const d = this.t().dialog;
     const head = picture ? d.altWith(picture.name) : d.alt;
-    return `${head}${this.text().replaceAll('\n', ' ').replace(/ +/g, ' ')} ${APP_NAME[this.lang()]}.`;
+    return `${head}${this.text().replaceAll('\n', ' ').replace(/ +/g, ' ')} ${CARD_BRAND}.`;
   });
 
   /**

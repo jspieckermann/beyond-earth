@@ -105,7 +105,7 @@ describe('ShareCard', () => {
     const ctx = fakeCanvas();
     TestBed.inject(ShareCard).draw(ctx as unknown as CanvasRenderingContext2D, cardText('kronkorken'));
     expect(ctx.texts.join(' ')).toContain('Kronkorken.');
-    expect(ctx.texts.at(-1)).toBe('DIE MILCHSTRASSE ERLEBEN');
+    expect(ctx.texts.at(-1)).toBe('BEYOND EARTH');
     expect(ctx.fillRect).toHaveBeenCalledWith(0, 0, CARD_WIDTH, CARD_HEIGHT);
   });
 
@@ -118,7 +118,7 @@ describe('ShareCard', () => {
     expect(ctx.drawImage).toHaveBeenCalledWith(image, 100, 160, 880, 440);
     expect(ctx.roundRect).toHaveBeenCalled();
     expect(ctx.texts).toContain('Bild: Adam Evans · CC BY 2.0');
-    expect(ctx.texts.at(-1)).toBe('DIE MILCHSTRASSE ERLEBEN');
+    expect(ctx.texts.at(-1)).toBe('BEYOND EARTH');
   });
 
   it('draws each paragraph on its own lines', () => {
@@ -137,8 +137,8 @@ describe('ShareCard', () => {
     });
     TestBed.inject(ShareCard).draw(ctx as unknown as CanvasRenderingContext2D, text, picture);
     const creditTop = Math.min(...ctx.texts.map((t, i) => (t.startsWith('Bild:') ? ctx.ys[i] : Infinity)));
-    const sentence = ctx.texts.map((t, i) => ({ t, y: ctx.ys[i] })).filter(({ t }) => !t.startsWith('Bild:') && t !== 'DIE MILCHSTRASSE ERLEBEN');
-    const credits = ctx.texts.filter((t, i) => ctx.ys[i] >= creditTop && t !== 'DIE MILCHSTRASSE ERLEBEN');
+    const sentence = ctx.texts.map((t, i) => ({ t, y: ctx.ys[i] })).filter(({ t }) => !t.startsWith('Bild:') && t !== 'BEYOND EARTH');
+    const credits = ctx.texts.filter((t, i) => ctx.ys[i] >= creditTop && t !== 'BEYOND EARTH');
     expect(sentence.at(-1)?.t).toBe('Generationen.');
     // The last line of the sentence (about 70 px high) ends above the credit.
     expect((sentence.at(-1)?.y ?? Infinity) + 70).toBeLessThanOrEqual(creditTop);
@@ -334,10 +334,10 @@ describe('picture cards in English', () => {
     expect(cardFileName('', 'en')).toBe('milky-way.png');
   });
 
-  it('draws the English app name on an English card', () => {
+  it('draws "Beyond Earth" on an English card too', () => {
     const ctx = fakeCanvas();
     TestBed.inject(ShareCard).draw(ctx as unknown as CanvasRenderingContext2D, cardText('muenze', {}, 'en'), null, 'en');
-    expect(ctx.texts.at(-1)).toBe('EXPERIENCE THE MILKY WAY');
+    expect(ctx.texts.at(-1)).toBe('BEYOND EARTH');
   });
 
   it('builds the age card in English and downloads the default card as milky-way.png', async () => {
@@ -357,7 +357,7 @@ describe('picture cards in English', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('h2')?.textContent).toBe('Share a picture');
     expect(el.querySelector('img')?.getAttribute('alt')).toContain('On Mars I would be 16.');
-    expect(el.querySelector('img')?.getAttribute('alt')).toContain('Experience the Milky Way.');
+    expect(el.querySelector('img')?.getAttribute('alt')).toContain('Beyond Earth.');
     ([...el.querySelectorAll('button')].find((b) => b.textContent === 'Bottle cap') as HTMLButtonElement).click();
     await fixture.whenStable();
     ([...el.querySelectorAll('button')].find((b) => b.textContent === 'Download') as HTMLButtonElement).click();
@@ -439,7 +439,7 @@ describe('telescope picture card', () => {
 
   it('names the English card after the picture in English', async () => {
     const { el, download } = await render('en', { name: 'Stephan’s Quintet', sentence: 'Five galaxies, four of them dancing.' });
-    expect(el.querySelector('img')?.getAttribute('alt')).toContain('Experience the Milky Way');
+    expect(el.querySelector('img')?.getAttribute('alt')).toContain('Beyond Earth');
     expect(download).toHaveBeenCalledWith(expect.any(Blob), 'stephans-quintet.png');
   });
 });

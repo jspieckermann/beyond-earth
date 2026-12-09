@@ -14,6 +14,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Language, localized } from '../../core/language';
 import { SettingsChrome } from '../../core/settings-chrome';
+import { loadBodyPicture } from '../data/body-picture';
 import { Body, MoonId, moons } from '../data/planets';
 import { STAGES } from '../data/stages';
 import { namesLightYears } from '../engine/format';
@@ -147,10 +148,12 @@ export class PlanetCloseup {
     this.drag = null;
   }
 
-  protected shareAge(): void {
+  /** "Als Bild teilen": loads the planet's picture first, so the preview shows the finished card at once. */
+  protected async shareAge(): Promise<void> {
     const planet = this.planet().planet;
     if (planet) {
-      this.ui.share.set({ kinds: ['alter'], planet: planet.id });
+      const picture = await loadBodyPicture(planet.id, this.ui.lang());
+      this.ui.share.set({ kinds: ['alter'], planet: planet.id, picture });
     }
   }
 

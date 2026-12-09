@@ -1,6 +1,6 @@
-import { CARD_SPHERE_RADIUS, loadDestinationPicture, pictureCredit } from './destination-picture';
+import { CARD_SPHERE_RADIUS, loadBodyPicture, pictureCredit } from './body-picture';
 
-describe('destination picture for the travel card', () => {
+describe('body picture for the cards', () => {
   /** jsdom has no HTMLImageElement.decode: stand in for it. */
   function decode(result: Promise<void>) {
     Object.defineProperty(HTMLImageElement.prototype, 'decode', { configurable: true, value: () => result });
@@ -27,17 +27,17 @@ describe('destination picture for the travel card', () => {
       putImageData: vi.fn(),
     };
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(ctx as unknown as CanvasRenderingContext2D);
-    const picture = await loadDestinationPicture('mars');
+    const picture = await loadBodyPicture('mars');
     expect(picture).toMatchObject({ name: 'Mars', round: true, width: CARD_SPHERE_RADIUS * 2, height: CARD_SPHERE_RADIUS * 2 });
     expect(ctx.putImageData).toHaveBeenCalledTimes(1);
-    expect(await loadDestinationPicture('sirius')).toMatchObject({ name: 'Sirius', round: true });
+    expect(await loadBodyPicture('sirius')).toMatchObject({ name: 'Sirius', round: true });
   });
 
   it('uses the photo of galaxies, far places and Voyager 1', async () => {
     decode(Promise.resolve());
     vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockReturnValue(960);
     vi.spyOn(HTMLImageElement.prototype, 'naturalHeight', 'get').mockReturnValue(631);
-    const picture = await loadDestinationPicture('andromeda');
+    const picture = await loadBodyPicture('andromeda');
     expect(picture).toMatchObject({ name: 'Andromeda', round: false, width: 960, height: 631 });
     expect(plain(picture?.credit)).toBe('Bild: Adam Evans · CC BY 2.0');
     expect((picture?.image as HTMLImageElement).getAttribute('src')).toBe('journey/img/andromeda-960.webp');
@@ -45,8 +45,8 @@ describe('destination picture for the travel card', () => {
 
   it('gives no picture when it cannot be made', async () => {
     decode(Promise.reject(new Error('offline')));
-    expect(await loadDestinationPicture('voyager')).toBeNull();
+    expect(await loadBodyPicture('voyager')).toBeNull();
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
-    expect(await loadDestinationPicture('mond')).toBeNull();
+    expect(await loadBodyPicture('mond')).toBeNull();
   });
 });

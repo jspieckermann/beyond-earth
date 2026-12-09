@@ -86,7 +86,6 @@ const de = {
     clamped: 'Auf 99,9999 % gesetzt: Schneller als das geht es hier nicht.',
     unreadable: 'Bitte eine Zahl eingeben, zum Beispiel 0,5.',
   },
-  pictureCredit: 'Bild',
   facts: {
     kicker: 'Reisen mit Lichtgeschwindigkeit',
     facts: [
@@ -191,7 +190,6 @@ const en: LightSpeedTexts = {
     clamped: 'Set to 99.9999 %: it does not get any faster than that here.',
     unreadable: 'Please enter a number, for example 0.5.',
   },
-  pictureCredit: 'Picture',
   facts: {
     kicker: 'Travelling at the speed of light',
     facts: [

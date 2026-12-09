@@ -16,6 +16,8 @@ const de = {
   birthStarFile: 'geburtsstern',
   telescopePictureTitle: 'Teleskopbild',
   defaultFile: 'milchstrasse.png',
+  /** Label of the credit line under a card's picture. */
+  pictureCredit: 'Bild',
   kinds: {
     kronkorken: 'Kronkorken',
     muenze: 'Münze',
@@ -55,6 +57,7 @@ const en: ShareTexts = {
   birthStarFile: 'birth-star',
   telescopePictureTitle: 'Telescope picture',
   defaultFile: 'milky-way.png',
+  pictureCredit: 'Picture',
   kinds: {
     kronkorken: 'Bottle cap',
     muenze: 'Coin',
