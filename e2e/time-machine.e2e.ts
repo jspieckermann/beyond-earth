@@ -112,7 +112,7 @@ test.describe('Modul D: Licht als Zeitmaschine', () => {
     await expect(page.locator('.facts-opener')).toBeInViewport();
   });
 
-  test('has no axe violations without and with a birth year, with the facts open and in night mode', async ({ page }) => {
+  test('has no axe violations without and with a birth year, with the facts open and in night mode', { tag: '@layout' }, async ({ page }) => {
     await open(page);
     expect(await axe(page)).toEqual([]);
     await field(page).fill('1989');
@@ -123,7 +123,7 @@ test.describe('Modul D: Licht als Zeitmaschine', () => {
     expect(await axe(page)).toEqual([]);
   });
 
-  test('has no axe violations in night mode', async ({ page }) => {
+  test('has no axe violations in night mode', { tag: '@layout' }, async ({ page }) => {
     await seed(page, { birthYear: 1989, night: true });
     await open(page);
     await expect(page.locator('html')).toHaveClass(/night/);

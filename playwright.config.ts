@@ -17,13 +17,17 @@ export default defineConfig({
     // The suites find elements by their German text; English is tested by choosing it explicitly.
     locale: 'de-DE',
   },
+  // Every test runs on the desktop. Phone and tablet run only the tests tagged @layout: those whose result depends on
+  // the project's window (positions, layout-specific controls, axe). Tests that set their own window size need no tag.
   projects: [
     {
       name: 'phone',
+      grep: /@layout/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, hasTouch: true },
     },
     {
       name: 'tablet',
+      grep: /@layout/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 834, height: 1194 }, hasTouch: true },
     },
     {

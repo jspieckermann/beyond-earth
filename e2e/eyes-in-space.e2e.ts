@@ -80,7 +80,7 @@ test.describe('Modul F: Die Augen im All', () => {
     });
   }
 
-  test('starts the gallery, pages by button, key and swipe, and goes back through the addresses', async ({ page }) => {
+  test('starts the gallery, pages by button, key and swipe, and goes back through the addresses', { tag: '@layout' }, async ({ page }) => {
     await open(page, '');
     await page.getByRole('link', { name: 'Zu den 20 Bildern' }).click();
     await expect(page).toHaveURL(/\/augen-im-all\/1$/);
@@ -125,7 +125,7 @@ test.describe('Modul F: Die Augen im All', () => {
     }
   });
 
-  test('zooms with the keys and the wheel, and hides the controls while zoomed', async ({ page }) => {
+  test('zooms with the keys and the wheel, and hides the controls while zoomed', { tag: '@layout' }, async ({ page }) => {
     await open(page, '/14');
     await page.locator('h1').focus();
     for (let i = 0; i < 3; i++) await page.keyboard.press('+');
@@ -146,7 +146,7 @@ test.describe('Modul F: Die Augen im All', () => {
     await expect.poll(() => scaleOf(page)).toBe(1);
   });
 
-  test('a click on the picture leaves the text alone', async ({ page }) => {
+  test('a click on the picture leaves the text alone', { tag: '@layout' }, async ({ page }) => {
     await open(page, '/11');
     const frame = await box(page.locator('.frame'));
     await page.mouse.click(frame.x + frame.width / 2, frame.y + frame.height / 3);
@@ -155,7 +155,7 @@ test.describe('Modul F: Die Augen im All', () => {
     await expect(page.getByRole('switch')).toHaveCount(0);
   });
 
-  test('opens the facts, shares the picture and compares both pictures of a place', async ({ page }) => {
+  test('opens the facts, shares the picture and compares both pictures of a place', { tag: '@layout' }, async ({ page }) => {
     await open(page, '/8');
     await page.getByRole('button', { name: 'Wie genau weiss man das?' }).click();
     await expect(page.getByRole('heading', { name: 'Wie genau weiss man das?' })).toBeFocused();

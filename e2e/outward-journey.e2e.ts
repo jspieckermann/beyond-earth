@@ -94,7 +94,7 @@ test.describe('Modul A: Die Reise nach draussen', () => {
     expect(elapsed).toBeLessThan(5000);
   });
 
-  test('jumps via the scale bar and zooms with the wheel', async ({ page }) => {
+  test('jumps via the scale bar and zooms with the wheel', { tag: '@layout' }, async ({ page }) => {
     await open(page);
     await bar(page, 'Lokale Gruppe').click();
     await expect(stageTitle(page)).toHaveText('Die Lokale Gruppe', { timeout: 30_000 });
@@ -104,7 +104,7 @@ test.describe('Modul A: Die Reise nach draussen', () => {
     await expect(stageTitle(page)).toHaveText('Die ganze Milchstrasse', { timeout: 10_000 });
   });
 
-  test('opens the facts and closes them with Escape', async ({ page }) => {
+  test('opens the facts and closes them with Escape', { tag: '@layout' }, async ({ page }) => {
     await open(page);
     await bar(page, 'Milchstrasse').click();
     await expect(stageTitle(page)).toHaveText('Die ganze Milchstrasse', { timeout: 30_000 });
@@ -117,7 +117,7 @@ test.describe('Modul A: Die Reise nach draussen', () => {
     await expect(page.getByRole('button', { name: 'Wie genau weiss man das?' })).toBeFocused();
   });
 
-  test('shows Mars up close with the age on Mars', async ({ page }) => {
+  test('shows Mars up close with the age on Mars', { tag: '@layout' }, async ({ page }) => {
     await open(page);
     await bar(page, 'Sonnensystem').click();
     await page.getByRole('button', { name: 'Mars ansehen' }).click();
@@ -144,7 +144,7 @@ test.describe('Modul A: Die Reise nach draussen', () => {
     await expect(stageTitle(page)).toHaveText('Das Sonnensystem');
   });
 
-  test('shows the Moon, the Sun and Voyager 1 up close', async ({ page }) => {
+  test('shows the Moon, the Sun and Voyager 1 up close', { tag: '@layout' }, async ({ page }) => {
     await open(page);
     await bar(page, 'Mond').click();
     await expect(stageTitle(page)).toHaveText('Erde und Mond');
@@ -210,7 +210,7 @@ test.describe('Modul A: Die Reise nach draussen', () => {
     await expect(page.getByRole('link', { name: /Licht als Zeitmaschine/ })).toHaveCount(0);
   });
 
-  test('has no axe violations at the key states', async ({ page }) => {
+  test('has no axe violations at the key states', { tag: '@layout' }, async ({ page }) => {
     await open(page);
     expect(await axe(page)).toEqual([]);
     await bar(page, 'Sonnensystem').click();
@@ -490,7 +490,7 @@ test.describe('Modul A: Die Reise nach draussen', () => {
   });
 });
 
-test('hides the settings while a close-up is open, and shows them again afterwards', async ({ page }) => {
+test('hides the settings while a close-up is open, and shows them again afterwards', { tag: '@layout' }, async ({ page }) => {
   await page.goto('/module/reise-nach-draussen');
   const settings = page.getByRole('link', { name: 'Einstellungen', exact: true });
   await expect(settings).toBeVisible();

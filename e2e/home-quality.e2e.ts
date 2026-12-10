@@ -13,7 +13,7 @@ test.describe('home screen quality', () => {
     await page.addInitScript(() => localStorage.setItem('be.moments', '2'));
   });
 
-  test('has no axe violations, with and without an open preview', async ({ page }) => {
+  test('has no axe violations, with and without an open preview', { tag: '@layout' }, async ({ page }) => {
     await page.goto('/');
     await page.locator('button.star').first().waitFor();
     expect(await axe(page)).toEqual([]);
@@ -23,13 +23,13 @@ test.describe('home screen quality', () => {
     expect(await axe(page)).toEqual([]);
   });
 
-  test('placeholder pages have no axe violations', async ({ page }) => {
+  test('placeholder pages have no axe violations', { tag: '@layout' }, async ({ page }) => {
     await page.goto('/meine-sterne');
     await page.getByRole('heading', { level: 1 }).waitFor();
     expect(await axe(page)).toEqual([]);
   });
 
-  test('keyboard order follows settings, stars, card and actions', async ({ page }) => {
+  test('keyboard order follows settings, stars, card and actions', { tag: '@layout' }, async ({ page }) => {
     await page.goto('/');
     await page.locator('button.star').first().waitFor();
     const order: string[] = [];
@@ -56,7 +56,7 @@ test.describe('home screen quality', () => {
     ]);
   });
 
-  test('shows a visible focus indicator', async ({ page }) => {
+  test('shows a visible focus indicator', { tag: '@layout' }, async ({ page }) => {
     await page.goto('/');
     await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
@@ -64,7 +64,7 @@ test.describe('home screen quality', () => {
     expect(outline).not.toBe('none');
   });
 
-  test('controls have touch targets of at least 44 px', async ({ page }) => {
+  test('controls have touch targets of at least 44 px', { tag: '@layout' }, async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Das Unsichtbare' }).click();
     const small = await page.locator('main a, main button').evaluateAll((els) =>

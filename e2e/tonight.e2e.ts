@@ -73,7 +73,7 @@ function foreignRequests(page: Page, origin: string): string[] {
 test.describe('Heute Nacht', () => {
   test.setTimeout(90_000);
 
-  test('opens from the home card with the place question and no location request', async ({ page, baseURL }) => {
+  test('opens from the home card with the place question and no location request', { tag: '@layout' }, async ({ page, baseURL }) => {
     const foreign = foreignRequests(page, baseURL!);
     await page.clock.setFixedTime(MOON_NIGHT);
     await page.goto('/');
@@ -88,7 +88,7 @@ test.describe('Heute Nacht', () => {
     expect(foreign).toEqual([]);
   });
 
-  test('chooses a place with the suggested darkness, shows what is visible and keeps it', async ({ page, baseURL }) => {
+  test('chooses a place with the suggested darkness, shows what is visible and keeps it', { tag: '@layout' }, async ({ page, baseURL }) => {
     const foreign = foreignRequests(page, baseURL!);
     await open(page);
     await placeField(page).fill('Rhön');
@@ -152,7 +152,7 @@ test.describe('Heute Nacht', () => {
     await expect(page.locator('app-object-card').filter({ hasText: 'Plejaden' }).locator('.position')).toHaveText(/^Süden/);
   });
 
-  test('opens a card in place: it pushes what follows down, closes nothing and does not scroll', async ({ page }) => {
+  test('opens a card in place: it pushes what follows down, closes nothing and does not scroll', { tag: '@layout' }, async ({ page }) => {
     await open(page);
     await chooseHamburg(page);
     await loadPictures(page);
@@ -180,7 +180,7 @@ test.describe('Heute Nacht', () => {
     await expect(page.locator('app-tonight-card .title')).toHaveText(/zum Beispiel die Milchstrasse\.$/);
   });
 
-  test('opens the facts and returns focus on Escape', async ({ page }) => {
+  test('opens the facts and returns focus on Escape', { tag: '@layout' }, async ({ page }) => {
     await open(page);
     await chooseHamburg(page);
     const opener = page.getByRole('button', { name: 'Wie genau weiss man das?' });

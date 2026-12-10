@@ -52,7 +52,7 @@ test.describe('home screen', () => {
     await expect(page.locator('button.star.explored')).toHaveCount(1);
   });
 
-  test('selects, switches and closes the preview', async ({ page }) => {
+  test('selects, switches and closes the preview', { tag: '@layout' }, async ({ page }) => {
     await page.goto('/');
     await star(page, 'Das Unsichtbare').click();
     await expect(preview(page)).toContainText('Das Unsichtbare');

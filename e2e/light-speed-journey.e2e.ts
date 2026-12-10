@@ -69,7 +69,7 @@ test.describe('Modul B: Reisen mit Lichtgeschwindigkeit', () => {
     await expect(arrival(page).getByText('„Du kommst an. Aber zu Hause kennt dich niemand mehr.“')).toBeVisible();
   });
 
-  test('labels 10 % exactly where the slider stands at 10 %', async ({ page }) => {
+  test('labels 10 % exactly where the slider stands at 10 %', { tag: '@layout' }, async ({ page }) => {
     await open(page);
     const slider = await page.getByRole('slider', { name: 'Tempo' }).boundingBox();
     const label = await page.locator('.scale .mark').boundingBox();
@@ -141,7 +141,7 @@ test.describe('Modul B: Reisen mit Lichtgeschwindigkeit', () => {
     await expect(page.getByRole('button', { name: 'Zurück zur Stufe Lokale Gruppe' })).toBeFocused();
   });
 
-  test('has no axe violations, also with the destination list and the facts open', async ({ page }) => {
+  test('has no axe violations, also with the destination list and the facts open', { tag: '@layout' }, async ({ page }) => {
     await open(page);
     expect(await axe(page)).toEqual([]);
     await page.getByRole('button', { name: /Ziel ändern/ }).click();

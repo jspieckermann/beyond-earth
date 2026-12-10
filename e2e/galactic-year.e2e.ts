@@ -78,7 +78,7 @@ test.describe('Modul C: Das galaktische Jahr', () => {
     await expect(page.locator('.ring')).toHaveCount(20);
   });
 
-  test('turns the Sun back by dragging it in the picture', async ({ page }) => {
+  test('turns the Sun back by dragging it in the picture', { tag: '@layout' }, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await open(page);
     const handle = await page.locator('.handle').boundingBox();
@@ -136,7 +136,7 @@ test.describe('Modul C: Das galaktische Jahr', () => {
     ).toHaveClass(/explored/);
   });
 
-  test('has no axe violations, also with the facts open', async ({ page }) => {
+  test('has no axe violations, also with the facts open', { tag: '@layout' }, async ({ page }) => {
     await open(page);
     expect(await axe(page)).toEqual([]);
     const facts = part(page, 'Eine Runde').getByRole('button', {
@@ -155,7 +155,7 @@ test.describe('Modul C: Das galaktische Jahr', () => {
     expect(await axe(page)).toEqual([]);
   });
 
-  test('shows one round, then the picture, then turning back on phones and tablets', async ({
+  test('shows one round, then the picture, then turning back on phones and tablets', { tag: '@layout' }, async ({
     page,
   }, info) => {
     test.skip(info.project.name === 'desktop', 'phones and tablets only');

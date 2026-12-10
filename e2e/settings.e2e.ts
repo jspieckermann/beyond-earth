@@ -14,7 +14,7 @@ test.describe('Einstellungen', () => {
     ['Heute Nacht', '/heute-nacht'],
     ['a placeholder', '/meine-sterne'],
   ]) {
-    test(`are reachable from ${name}, with the gear at the home screen's place`, async ({ page }) => {
+    test(`are reachable from ${name}, with the gear at the home screen's place`, { tag: '@layout' }, async ({ page }) => {
       await page.goto('/');
       const home = await page.getByRole('link', { name: 'Einstellungen', exact: true }).boundingBox();
       await page.goto(url);

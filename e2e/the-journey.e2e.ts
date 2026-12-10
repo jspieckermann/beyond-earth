@@ -128,7 +128,7 @@ test.describe('Die Reise', () => {
     expect(foreign).toEqual([]);
   });
 
-  test('has no axe violations on cards 1, 2, 6 and 7, by day and night, in English', async ({ page }) => {
+  test('has no axe violations on cards 1, 2, 6 and 7, by day and night, in English', { tag: '@layout' }, async ({ page }) => {
     for (const url of ['/reise', '/reise/lichtgeschwindigkeit', '/reise/augen-im-all', '/reise/heute-nacht']) {
       await page.goto(url);
       await heading(page).waitFor();

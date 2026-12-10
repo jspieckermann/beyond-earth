@@ -1,0 +1,10 @@
+/* The Playwright configs and suites run in Node, so they get Node's types (process, Buffer, fs, ...). */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["playwright*.ts", "e2e/**/*.ts"]
+}

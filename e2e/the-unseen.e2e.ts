@@ -93,7 +93,7 @@ test.describe('Modul E: Das Unsichtbare', () => {
     }
   });
 
-  test('has no axe violations with the visible view, with gamma and with the facts open, by day and night, in English', async ({ page }) => {
+  test('has no axe violations with the visible view, with gamma and with the facts open, by day and night, in English', { tag: '@layout' }, async ({ page }) => {
     await open(page);
     expect(await axe(page)).toEqual([]);
     await chooseView(page, 4);
