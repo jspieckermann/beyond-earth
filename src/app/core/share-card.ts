@@ -164,7 +164,7 @@ export type ShareResult = 'shared' | 'cancelled' | 'downloaded' | 'failed';
 @Service()
 export class ShareCard {
   /** Draws a card onto `ctx` (CARD_WIDTH × CARD_HEIGHT), with an optional picture above the sentence. */
-  draw(ctx: CanvasRenderingContext2D, text: string, picture: CardPicture | null = null, lang: Lang = 'de'): void {
+  draw(ctx: CanvasRenderingContext2D, text: string, picture: CardPicture | null = null): void {
     const sky = ctx.createLinearGradient(0, 0, CARD_WIDTH * 0.4, CARD_HEIGHT);
     sky.addColorStop(0, '#0b1124');
     sky.addColorStop(1, '#03050c');
@@ -249,7 +249,7 @@ export class ShareCard {
   }
 
   /** Renders a card to a PNG blob, or null where canvas is not available. */
-  async render(text: string, picture: CardPicture | null = null, lang: Lang = 'de'): Promise<Blob | null> {
+  async render(text: string, picture: CardPicture | null = null): Promise<Blob | null> {
     if (typeof document === 'undefined') {
       return null;
     }
@@ -261,7 +261,7 @@ export class ShareCard {
     if (!ctx) {
       return null;
     }
-    this.draw(ctx, text, picture, lang);
+    this.draw(ctx, text, picture);
     return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), 'image/png'));
   }
 

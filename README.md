@@ -215,7 +215,21 @@ The app is a static single-page app and is hosted on Cloudflare Workers as stati
 | Deploy command | `npx wrangler deploy` |
 | Node version | from `.nvmrc` |
 
-[wrangler.jsonc](wrangler.jsonc) uploads `dist/beyond-earth/browser` and answers unknown paths such as `/einstellungen` with `index.html`, so the Angular router can take over. Response headers (long caching for the hashed build files, a few security headers) are set in [public/_headers](public/_headers).
+[wrangler.jsonc](wrangler.jsonc) uploads `dist/beyond-earth/browser` and answers unknown paths such as `/einstellungen` with `index.html`, so the Angular router can take over. Response headers are set in [public/_headers](public/_headers):
+- a year, immutable, for the hashed build files;
+- a week plus `stale-while-revalidate` for the pictures;
+- `no-cache` for `index.html`, the manifest and the service worker files;
+- a few security headers.
+
+### Service worker (offline start)
+
+Production builds include the Angular service worker, configured in [ngsw-config.json](ngsw-config.json):
+- At the first visit it stores the app and the code of every module. After that, the app starts and every module opens without a network.
+- Pictures are stored the first time they are shown.
+- A new version is loaded in the background and used from the next start. The app never asks for a reload.
+- `ng serve` and development builds run without it.
+
+**Rollback:** to remove the service worker from users' browsers, remove `serviceWorker` from `angular.json` and `provideServiceWorker` from [src/app/app.config.ts](src/app/app.config.ts). Then publish one release with `node_modules/@angular/service-worker/safety-worker.js` copied to `public/ngsw-worker.js`. That worker unregisters itself and deletes its caches.
 
 ## Running unit tests
 
@@ -227,13 +241,17 @@ ng test
 
 ## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+The e2e tests use [Playwright](https://playwright.dev/) and run against the development server:
 
 ```bash
-ng e2e
+npm run e2e
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+The suites in `e2e/prod` need the production build, because only it has the service worker. They cover the cache headers, the offline start, quiet updates and preloading. This command builds the app, serves it with [scripts/serve-dist.mjs](scripts/serve-dist.mjs) on port 4310 and runs them:
+
+```bash
+npm run e2e:prod
+```
 
 ## Additional Resources
 

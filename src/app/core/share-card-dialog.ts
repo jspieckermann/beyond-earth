@@ -143,7 +143,7 @@ export class ShareCardDialog {
       const text = this.text();
       const picture = this.picture();
       let cancelled = false;
-      void this.cards.render(text, picture, this.lang()).then((blob) => {
+      void this.cards.render(text, picture).then((blob) => {
         if (cancelled) {
           return;
         }

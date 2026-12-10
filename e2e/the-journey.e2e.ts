@@ -199,6 +199,8 @@ test.describe('Die Reise', () => {
     await page.goto('/reise');
     await expect(picture).toHaveCount(1);
     await expect(picture).toHaveAttribute('src', /a-erde-desktop/);
+    // Measure the loaded picture, as on the phone above: before it loads it has no size of its own.
+    await expect(picture).toHaveJSProperty('complete', true);
     const words = await page.locator('.words').boundingBox();
     const desk = await picture.boundingBox();
     expect(words && desk && desk.x >= words.x + words.width).toBe(true);

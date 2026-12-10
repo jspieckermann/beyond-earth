@@ -5,6 +5,8 @@ const port = 4300;
 export default defineConfig({
   testDir: './e2e',
   testMatch: '**/*.e2e.ts',
+  // The suites in e2e/prod need the production build: npm run e2e:prod (playwright.prod.config.ts).
+  testIgnore: 'prod/**',
   fullyParallel: true,
   forbidOnly: !!process.env['CI'],
   retries: process.env['CI'] ? 1 : 0,

@@ -294,7 +294,7 @@ describe('ShareCardDialog', () => {
     const picture = { image: {} as CanvasImageSource, width: 960, height: 631, round: false, name: 'Andromeda', credit: 'Bild: Adam Evans · CC BY 2.0' };
     const { el } = await render(['reise'], null, journey, picture);
     expect(el.querySelector('img')?.getAttribute('alt')).toMatch(/^Bildkarte mit einem Bild von Andromeda: Nach Andromeda mit 99 %/);
-    expect(TestBed.inject(ShareCard).render).toHaveBeenCalledWith(expect.stringContaining('Nach Andromeda'), picture, 'de');
+    expect(TestBed.inject(ShareCard).render).toHaveBeenCalledWith(expect.stringContaining('Nach Andromeda'), picture);
   });
 
   it('closes on request', async () => {
@@ -336,7 +336,7 @@ describe('picture cards in English', () => {
 
   it('draws "Beyond Earth" on an English card too', () => {
     const ctx = fakeCanvas();
-    TestBed.inject(ShareCard).draw(ctx as unknown as CanvasRenderingContext2D, cardText('muenze', {}, 'en'), null, 'en');
+    TestBed.inject(ShareCard).draw(ctx as unknown as CanvasRenderingContext2D, cardText('muenze', {}, 'en'));
     expect(ctx.texts.at(-1)).toBe('BEYOND EARTH');
   });
 
