@@ -1,21 +1,109 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="52 136 400 400">
   <defs>
-    <radialGradient id="shade" cx="38%" cy="32%" r="70%">
-      <stop offset="0" stop-color="#fff" stop-opacity=".25"/>
-      <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000" stop-opacity=".45"/>
+    <!-- Weltraum -->
+    <radialGradient id="space" cx="0.35" cy="0.4" r="0.85">
+      <stop offset="0" stop-color="#16285a"/>
+      <stop offset="0.55" stop-color="#0a1433"/>
+      <stop offset="1" stop-color="#03050c"/>
     </radialGradient>
-    <clipPath id="globe"><circle cx="32" cy="32" r="29"/></clipPath>
+    <!-- Sonne links oben, außerhalb des Bildes -->
+    <radialGradient id="sun" cx="0" cy="0" r="1">
+      <stop offset="0" stop-color="#fff6c8" stop-opacity="0.95"/>
+      <stop offset="0.18" stop-color="#ffd166" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#ff9e3d" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#ff9e3d" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Erde: Licht von links oben -->
+    <radialGradient id="ocean" cx="0.32" cy="0.25" r="0.9">
+      <stop offset="0" stop-color="#4fa3e6"/>
+      <stop offset="0.45" stop-color="#1f6bb8"/>
+      <stop offset="1" stop-color="#0b2f5c"/>
+    </radialGradient>
+    <radialGradient id="land" cx="0.32" cy="0.25" r="0.9">
+      <stop offset="0" stop-color="#a9cf5a"/>
+      <stop offset="0.5" stop-color="#6f9a30"/>
+      <stop offset="1" stop-color="#34501a"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="0.3" cy="0.22" r="0.85">
+      <stop offset="0.5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.6"/>
+    </radialGradient>
+    <radialGradient id="atmo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.86" stop-color="#7cc4ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7cc4ff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Mond -->
+    <radialGradient id="moon" cx="0.32" cy="0.28" r="0.9">
+      <stop offset="0" stop-color="#f2efe8"/>
+      <stop offset="0.5" stop-color="#bdb7ad"/>
+      <stop offset="1" stop-color="#5e5850"/>
+    </radialGradient>
+    <!-- Mars -->
+    <radialGradient id="mars" cx="0.32" cy="0.28" r="0.9">
+      <stop offset="0" stop-color="#ffab76"/>
+      <stop offset="0.5" stop-color="#d4572a"/>
+      <stop offset="1" stop-color="#6e2412"/>
+    </radialGradient>
+    <!-- Saturn -->
+    <radialGradient id="saturn" cx="0.32" cy="0.28" r="0.9">
+      <stop offset="0" stop-color="#fbe7b0"/>
+      <stop offset="0.5" stop-color="#d9b46a"/>
+      <stop offset="1" stop-color="#7a5a26"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6e2b4"/>
+      <stop offset="1" stop-color="#9c7a44"/>
+    </linearGradient>
+    <!-- Jupiter -->
+    <radialGradient id="jupiter" cx="0.32" cy="0.28" r="0.9">
+      <stop offset="0" stop-color="#f5dcc0"/>
+      <stop offset="0.5" stop-color="#c9936a"/>
+      <stop offset="1" stop-color="#5e3c26"/>
+    </radialGradient>
+    <clipPath id="earthClip"><circle cx="210" cy="300" r="140"/></clipPath>
+    <clipPath id="moonClip"><circle cx="411" cy="244" r="36"/></clipPath>
+    <clipPath id="jupClip"><circle cx="446" cy="424" r="26"/></clipPath>
+    <!-- vordere Ringhälfte (unterhalb des Planetenmittelpunkts) -->
+    <clipPath id="ringFront"><rect x="300" y="96" width="200" height="80" transform="rotate(-18 392 96)"/></clipPath>
   </defs>
-  <circle cx="32" cy="32" r="29" fill="#1f6fd1"/>
-  <g clip-path="url(#globe)" fill="#3aa655">
-    <path d="M14 10c6-3 13-2 16 2 2 3-1 6 1 9 2 4-2 7-6 7-3 0-4 4-7 5-4 1-7-3-8-7-1-5-1-12 4-16z"/>
-    <path d="M36 6c5 0 11 3 14 7-2 2-6 1-8 3-2 3 1 6-1 9-2 2-5 0-6-3-1-4-4-6-2-10 1-3 1-5 3-6z"/>
-    <path d="M38 30c4-2 9 0 11 4 2 5-1 10-3 15-2 4-6 8-9 6-3-3-1-8-3-12-2-5 0-11 4-13z"/>
-    <path d="M18 40c3-1 6 1 7 4 1 4-2 8-5 10-3 1-6-1-7-4-1-4 1-9 5-10z"/>
+
+  <!-- Hintergrund -->
+  <rect x="52" y="136" width="400" height="400" rx="88" fill="url(#space)"/>
+  
+
+  <!-- Mondbahn (hinter der Erde) -->
+  <ellipse cx="210" cy="300" rx="215" ry="62" transform="rotate(-20 210 300)" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="6" stroke-dasharray="14 14"/>
+
+  <!-- Erde -->
+  <circle cx="210" cy="300" r="152" fill="url(#atmo)"/>
+  <circle cx="210" cy="300" r="140" fill="url(#ocean)"/>
+  <g clip-path="url(#earthClip)" fill="url(#land)">
+    <!-- Europa/Afrika-artig -->
+    <path d="M170 176 Q206 164 236 180 Q252 196 240 212 Q262 214 280 236 Q302 264 290 300 Q280 332 256 350 Q244 384 226 420 Q210 386 214 350 Q196 326 186 300 Q176 280 156 270 Q144 248 160 228 Q150 206 170 176 Z"/>
+    <!-- Südamerika-artig links -->
+    <path d="M70 300 Q96 292 116 310 Q128 336 112 368 Q104 400 92 440 L60 440 L60 300 Z"/>
+    <!-- Asien-artig rechts oben -->
+    <path d="M286 188 Q320 180 350 210 L350 280 Q330 262 312 252 Q296 230 286 188 Z"/>
+    <!-- Inseln -->
+    <path d="M312 336 Q328 330 336 344 Q326 360 312 352 Z"/>
   </g>
-  <g clip-path="url(#globe)" fill="#fff" opacity=".7">
-    <path d="M4 26c8-2 14 1 22-1s12-4 20-2 14 2 16 1v3c-4 2-9 1-15 0-7-1-12 2-20 3S10 29 4 30z"/>
+  <!-- Wolken -->
+  <g clip-path="url(#earthClip)" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-opacity="0.6">
+    <path d="M98 230 Q130 214 168 222" stroke-width="7"/>
+    <path d="M250 260 Q290 248 330 258" stroke-width="6"/>
+    <path d="M130 378 Q170 392 210 384" stroke-width="6"/>
+    <path d="M262 400 Q290 394 312 380" stroke-width="5"/>
   </g>
-  <circle cx="32" cy="32" r="29" fill="url(#shade)"/>
+  <!-- Schatten + Glanzlicht -->
+  <circle cx="210" cy="300" r="140" fill="url(#shade)"/>
+  <path d="M104 242 Q118 196 160 176" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Mond -->
+  <circle cx="411" cy="244" r="36" fill="url(#moon)"/>
+  <g clip-path="url(#moonClip)" fill="#6e675e" fill-opacity="0.45">
+    <ellipse cx="400" cy="234" rx="9" ry="7"/>
+    <ellipse cx="424" cy="256" rx="7" ry="6"/>
+    <ellipse cx="404" cy="262" rx="4" ry="3.5"/>
+    <ellipse cx="426" cy="228" rx="4" ry="3"/>
+  </g>
 </svg>
